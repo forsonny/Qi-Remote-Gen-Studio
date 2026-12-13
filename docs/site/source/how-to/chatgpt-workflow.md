@@ -4,14 +4,14 @@ title: "Generate an image through ChatGPT"
 type: "how-to"
 summary: "Start the dedicated ChatGPT browser, complete sign-in, generate an image, and inspect the saved result."
 audience: ["MCP users", "operators"]
-status: "needs-review"
+status: "verified"
 sources: ["src/index.ts", "src/config.ts", "src/backends/chatgptClient.ts", "src/backends/chatgptWeb.ts", "src/backends/chatgptWorker.ts", "scripts/web-session-test.mjs"]
 related: ["connect-client", "configuration", "mcp-tools", "continue-and-collect", "troubleshooting", "architecture"]
 ---
 
 # Generate an image through ChatGPT
 
-Use this guide to generate an image in a dedicated ChatGPT browser profile and save it on the computer running QRGS. The tool arguments below describe the version 1.0.3 implementation. The live signed-in workflow has not been exercised for this documentation update.
+Use a dedicated ChatGPT browser profile to generate an image and save it on the computer running QRGS. The live check covers an already signed-in profile, browser visibility, generation and a saved PNG. First-time sign-in and verification prompts require manual interaction.
 
 ## Before you begin
 
@@ -48,7 +48,7 @@ Call `browser_visibility` with:
 
 QRGS opens the dedicated profile. Sign in and complete any verification in that browser window. The call can return after opening the window while sign-in is still pending. Inspect `browser_open` and the returned `message`; opening a window is not a completed readiness check.
 
-Call `backend_status` again. `ready: true` requires an open page, a signed-in session, and an available chat composer. If a verification check interrupts later work, use `browser_visibility` with `"action": "show"` and complete the check manually.
+Wait for the composer to appear, then call `backend_status` again. The browser can be open while `ready` is still false. `ready: true` requires an open page, a signed-in session, and an available chat composer. If a verification check interrupts later work, use `browser_visibility` with `"action": "show"` and complete the check manually.
 
 The `show` action keeps this browser session visible. To restore automatic hiding after readiness, call `browser_visibility` with `"action": "hide"`. Visibility changes last until the browser closes; the next launch uses `CHATGPT_HIDE_WINDOW` again. The setting defaults to enabled, but sign-in and verification keep the window visible when needed.
 

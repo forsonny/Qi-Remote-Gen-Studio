@@ -1,8 +1,9 @@
 {
   "name": "qrgs",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Qi Remote Gen Studio (QRGS) generates and edits images over MCP using the OpenAI API, ChatGPT web or Gemini web.",
   "author": "forsonny (https://github.com/forsonny)",
+  "contributors": ["Low Nam Lee (https://github.com/lownamlee)"],
   "keywords": ["mcp", "mcp-server", "image-generation", "image-editing", "openai", "chatgpt", "gemini"],
   "type": "module",
   "bin": {

@@ -62,7 +62,7 @@
 <p>Use relative Markdown links between listed pages. Keep code samples and their expected outcomes together. Leave unrelated files and existing public URLs intact when a page needs no change.</p>
 <h2 id="3-record-the-review-status-honestly">3. Record the review status honestly</h2>
 <p>Use <code>verified</code> for content whose assertions and applicable checks have been reviewed. Use <code>needs-review</code> when an important check remains open, and state that limitation in the page. Use <code>draft</code> for unfinished content.</p>
-<p>The web-provider guides currently identify their live verification limits. A local documentation build does not establish that a signed-in website workflow works. Complete the relevant review before changing those pages' status.</p>
+<p>For client registration, check discovery and backend status in a real MCP client. For web workflows, check the relevant operations with signed-in profiles. Distinguish live results from fixture coverage and identify any manual account steps.</p>
 <h2 id="4-validate-build-and-check-freshness">4. Validate, build, and check freshness</h2>
 <pre><code class="language-sh">python3 docs/_tooling/docs.py validate --repo .
 python3 docs/_tooling/docs.py build --repo .

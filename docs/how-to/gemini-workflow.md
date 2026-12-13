@@ -4,14 +4,14 @@ title: "Generate an image through Gemini"
 type: "how-to"
 summary: "Sign in to the dedicated Gemini profile, select the Gemini backend, and verify downloaded images."
 audience: ["MCP users", "operators"]
-status: "needs-review"
+status: "verified"
 sources: ["src/index.ts", "src/config.ts", "src/backends/geminiWeb.ts", "src/backends/geminiClient.ts", "src/backends/geminiWorker.ts", "scripts/gemini-fixture-test.mjs", "README.md"]
 related: ["connect-client", "configuration", "choose-backend", "mcp-tools", "continue-and-collect", "troubleshooting", "architecture"]
 ---
 
 # Generate an image through Gemini
 
-Use this guide to prepare the dedicated Gemini profile and save images through `gemini-web`. These instructions are reviewed against version 1.0.3 source. The live signed-in workflow has not been exercised for this documentation update.
+Use the dedicated Gemini profile to generate and download images through `gemini-web`. The live check covers an already signed-in profile, a saved JPEG and a follow-up with a local image reference. First-time sign-in requires manual interaction.
 
 ## Before you begin
 

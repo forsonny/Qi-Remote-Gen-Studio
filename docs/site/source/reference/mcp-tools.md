@@ -11,7 +11,7 @@ related: ["configuration", "output-files", "connect-client", "choose-backend", "
 
 # MCP tool reference
 
-QRGS 1.0.3 exposes five tools through MCP over standard input and output. This reference describes the checked repository implementation. Live provider availability and website compatibility require separate checks.
+QRGS 1.0.4 exposes five tools through MCP over standard input and output. This reference describes the checked repository implementation. Live provider availability and website compatibility require separate checks.
 
 | Tool | Purpose | Relevant side effects |
 | --- | --- | --- |

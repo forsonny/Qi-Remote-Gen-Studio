@@ -56,7 +56,7 @@ Use relative Markdown links between listed pages. Keep code samples and their ex
 
 Use `verified` for content whose assertions and applicable checks have been reviewed. Use `needs-review` when an important check remains open, and state that limitation in the page. Use `draft` for unfinished content.
 
-The web-provider guides currently identify their live verification limits. A local documentation build does not establish that a signed-in website workflow works. Complete the relevant review before changing those pages' status.
+For client registration, check discovery and backend status in a real MCP client. For web workflows, check the relevant operations with signed-in profiles. Distinguish live results from fixture coverage and identify any manual account steps.
 
 ## 4. Validate, build, and check freshness
 

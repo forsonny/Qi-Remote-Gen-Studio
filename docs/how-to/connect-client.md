@@ -4,14 +4,14 @@ title: Connect an MCP client
 type: how-to
 summary: Install or build QRGS and register its stdio entry point with an MCP client.
 audience: [users, maintainers]
-status: needs-review
+status: verified
 sources: [README.md, package.json, package-lock.json, mcp_config.example.json, src/index.ts, src/config.ts]
 related: [local-walkthrough, choose-backend, chatgpt-workflow, gemini-workflow, configuration, troubleshooting]
 ---
 
 # Connect an MCP client
 
-Install the release or build the server, register its command, and check that your client discovers QRGS's tools. This guide follows the configuration example and implementation in QRGS 1.0.3. Registration in a real MCP client was not exercised during this documentation pass.
+Install the release or build the server, register its command, and check that your client discovers QRGS's tools. The verified Codex configuration uses Node.js with an absolute path to `dist/index.js` and a 600-second tool timeout. Other clients can use different configuration formats.
 
 ## Before you begin
 

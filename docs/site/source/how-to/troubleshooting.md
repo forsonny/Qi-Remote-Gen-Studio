@@ -4,14 +4,14 @@ title: "Troubleshoot a call"
 type: "how-to"
 summary: "Use backend status, returned warnings, and specific error messages to choose a recovery step."
 audience: ["MCP users", "operators", "maintainers"]
-status: "needs-review"
+status: "verified"
 sources: ["src/index.ts", "src/config.ts", "src/backends/api.ts", "src/backends/resolve.ts", "src/backends/chatgptWeb.ts", "src/backends/chatgptClient.ts", "src/backends/geminiWeb.ts", "src/backends/geminiWorker.ts"]
 related: ["configuration", "mcp-tools", "output-files", "chatgpt-workflow", "gemini-workflow", "continue-and-collect", "development"]
 ---
 
 # Troubleshoot a call
 
-Start with the selected backend, its status, and the exact returned error. These recovery steps follow version 1.0.3 code. Live provider sign-in and browser recovery have not been exercised in this documentation update.
+Start with the selected backend, its status, and the exact returned error. Live checks cover startup with signed-in profiles, ChatGPT window visibility, readiness and recovery of completed images on both websites. Signed-out states and verification interruptions are covered by local fixtures. A fresh account login remains a manual step.
 
 ## Establish which backend handled the request
 
@@ -22,7 +22,7 @@ Call `backend_status` with the backend you intended to use. Inspect `selected_ba
 | An unexpected backend is selected | A per-call `backend` overrides the configured default. Check `QRGS_BACKEND`, its legacy fallback, and any configuration warning. Restart the MCP server after changing its environment. |
 | `auto` returns an API error instead of using ChatGPT | Fallback happens only for `BackendUnavailableError`. The implemented API route raises that error when no API key is configured. Provider errors, timeouts, and rejected requests propagate without automatic fallback. |
 | API status is ready but a request fails | API readiness only checks that a key value is configured. It does not authenticate the key, check model access, or perform a generation. Review the returned provider error. |
-| Gemini status says the profile is present but is not ready | Profile existence is not a sign-in check. Complete [Gemini setup](gemini-workflow.md), close the manual window, and try the intended call. |
+| Gemini status says the profile is present but is not ready | An existing profile can show `ready: false` until the first successful call. If you have already signed in, close the manual window and try the intended call. Follow [Gemini setup](gemini-workflow.md) if Gemini requests sign-in. |
 
 Do not share API keys, profile contents, or browser session data when reporting a problem. Supply the version, backend, non-secret settings, and the relevant error text.
 

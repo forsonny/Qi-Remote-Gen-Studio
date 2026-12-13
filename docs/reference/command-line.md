@@ -11,7 +11,7 @@ related: ["configuration", "connect-client", "development", "local-walkthrough"]
 
 # Command line and package reference
 
-The checkout and release archive use the package name `qrgs`. The executable is `qrgs` for all distributions. The checked package version is `1.0.3`, and its declared application runtime requirement is Node.js 20 or newer. The optional Chrome sign-in import command requires Node.js 22 or newer.
+The checkout and release archive use the package name `qrgs`. The executable is `qrgs` for all distributions. The checked package version is `1.0.4`, and its declared application runtime requirement is Node.js 20 or newer. The optional Chrome sign-in import command requires Node.js 22 or newer.
 
 ## Server entry point
 

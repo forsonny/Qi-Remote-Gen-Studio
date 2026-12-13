@@ -4,14 +4,14 @@ title: "Continue a conversation or collect its images"
 type: "how-to"
 summary: "Refine an earlier image, recover a completed web result, and locate saved generations without unnecessary new prompts."
 audience: ["MCP users", "agent authors"]
-status: "needs-review"
+status: "verified"
 sources: ["src/index.ts", "src/backends/chatgptWeb.ts", "src/backends/geminiWeb.ts", "src/backends/geminiWorker.ts", "src/backends/resolve.ts", "scripts/web-fixture-test.mjs", "scripts/gemini-fixture-test.mjs"]
 related: ["mcp-tools", "output-files", "chatgpt-workflow", "gemini-workflow", "troubleshooting", "architecture"]
 ---
 
 # Continue a conversation or collect its images
 
-Use a returned conversation URL to select an existing web conversation. Use `collect_images` when the provider has already received the prompt and you only need to save its image. The source behavior below is reviewed for version 1.0.3; live signed-in continuation and collection remain unverified in this documentation update.
+Use a returned conversation URL to select an existing web conversation. Use `collect_images` when the provider has already received the prompt and you only need to save its image. For a completed reply, compare the collected file with the follow-up image using a SHA-256 checksum. This check covers ChatGPT continuation in the same client and Gemini continuation by explicit URL.
 
 ## Find the previous result
 

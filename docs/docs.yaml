@@ -1,7 +1,7 @@
 schema_version: "1.0"
 project:
   name: "Qi Remote Gen Studio"
-  description: "Documentation for QRGS 1.0.3: local MCP image workflows, exact interfaces, and backend architecture."
+  description: "Documentation for QRGS 1.0.4: local MCP image workflows, exact interfaces, and backend architecture."
 pages:
   - index.md
   - tutorials/local-walkthrough.md

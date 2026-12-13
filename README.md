@@ -313,4 +313,6 @@ The public MCP surface stays intentionally small while backend-specific behavior
 
 ## Contributors
 
+Qi Remote Gen Studio is a fork of [gpt-image-2-mcp](https://github.com/lownamlee/gpt-image-2-mcp) by [Low Nam Lee (@lownamlee)](https://github.com/lownamlee). Thank you, Low Nam Lee, for creating the original MCP server and sharing it under the MIT license.
+
 Maintained by [@forsonny](https://github.com/forsonny). See the [contribution history](https://github.com/forsonny/Qi-Remote-Gen-Studio/graphs/contributors) and [MIT license](./LICENSE).

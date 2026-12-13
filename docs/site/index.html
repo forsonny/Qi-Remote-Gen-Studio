@@ -18,7 +18,7 @@
 <section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
 <article><p class="eyebrow">Home</p><h1 id="qi-remote-gen-studio-documentation">Qi Remote Gen Studio documentation</h1>
 <p>Qi Remote Gen Studio (QRGS) is a local TypeScript MCP server for generating, editing, collecting, and listing images. It connects to the OpenAI API, ChatGPT website, or Gemini website, saves results on the server's filesystem, and returns image paths and metadata to its MCP client.</p>
-<p>These pages describe QRGS <strong>1.0.3</strong>, with application source matching revision <code>54e96995bd23cbb5ef4841c73e574ac069da3319</code>. The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires Node 22 or newer.</p>
+<p>These pages describe QRGS <strong>1.0.4</strong>, with application source matching revision <code>54e96995bd23cbb5ef4841c73e574ac069da3319</code>. The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires Node 22 or newer.</p>
 <h2 id="start-with-your-goal">Start with your goal</h2>
 <table>
 <thead>
@@ -70,7 +70,7 @@
 <p>Read <a href="explanation/architecture.html">Architecture and backend lifecycle</a> for the relationship between MCP clients, backend selection, shared browser workers, conversation state, and saved files.</p>
 <p>For changes, follow <a href="how-to/development.html">Local development and testing</a> and <a href="how-to/docs-maintenance.html">Update and rebuild the documentation</a>.</p>
 <h2 id="review-and-execution-status">Review and execution status</h2>
-<p>The documentation distinguishes implementation facts from checks requiring a live account. The build and browser-free mock tests exercise local behavior. Source-reviewed guides that still need a real MCP client or signed-in provider session are marked <code>needs-review</code> and state what remains unrun.</p>
+<p>The live checks use Codex with the local stdio server and existing signed-in ChatGPT and Gemini profiles. They cover discovery of all five tools, status, generation, follow-ups and collection. For each provider, the collected image matches the SHA-256 digest of the follow-up image. First-time sign-in, account challenges and third-party client setup remain outside these checks.</p>
 <p>A successful local mock test does not establish current compatibility with the live ChatGPT or Gemini website. Similarly, API <code>ready</code> means a key is configured, not that the provider accepted it. Model names and request options described here are the repository's configuration and request behavior; account access and service availability remain separate checks.</p>
 <h2 id="read-as-an-agent">Read as an agent</h2>
 <p>Start with <code>docs/manifest.json</code> or <code>docs/manifest.yaml</code>. Select a stable page ID using its type, summary, and audience, then read that page's complete <code>body_markdown</code> in <code>docs/content.json</code> or <code>docs/content.yaml</code>. You can also read the canonical Markdown directly.</p>

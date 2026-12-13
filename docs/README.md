@@ -17,7 +17,7 @@ python docs/_tooling/docs.py build --repo . --check
 
 Open `docs/site/index.html` from the repository root in a browser. The entire `docs/site/` directory is standalone and may be hosted at any path. Publishing it requires your normal release process. Search uses a local script and works without a server. Reading and navigation work without JavaScript.
 
-Five workflow pages currently have `needs-review` status because real client registration or signed-in provider steps were not exercised. Normal validation preserves those warnings while checking the source structure and generated artifacts. Add `--strict` when all included pages are verified; it intentionally fails while those review statuses remain.
+Use `--strict` for validation, building and freshness checks. A page marked `needs-review` or `draft` prevents strict verification.
 
 ## Authoring contract
 

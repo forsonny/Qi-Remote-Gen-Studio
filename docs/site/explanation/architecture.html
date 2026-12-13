@@ -17,7 +17,7 @@
 <main id="main-content" tabindex="-1">
 <section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
 <article><p class="eyebrow">Explanation</p><h1 id="how-the-server-and-browser-workers-fit-together">How the server and browser workers fit together</h1>
-<p>QRGS presents one MCP interface over three execution routes. The server validates requests and returns a common result shape, while each backend handles the provider-specific work. This account describes the version 1.0.3 source structure. It does not establish live provider compatibility or claim an undocumented reason for a design choice.</p>
+<p>QRGS presents one MCP interface over three execution routes. The server validates requests and returns a common result shape, while each backend handles the provider-specific work. This account describes the version 1.0.4 source structure. It does not establish live provider compatibility or claim an undocumented reason for a design choice.</p>
 <h2 id="the-request-and-result-boundaries">The request and result boundaries</h2>
 <p><code>src/index.ts</code> registers five tools on a stdio MCP server. Zod schemas define their public arguments. Generation validates any reference-file paths, selects a backend, passes cancellation to that backend, and formats the result for the MCP client.</p>
 <table>

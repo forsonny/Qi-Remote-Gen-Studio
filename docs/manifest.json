@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": {
     "name": "Qi Remote Gen Studio",
-    "description": "Documentation for QRGS 1.0.3: local MCP image workflows, exact interfaces, and backend architecture."
+    "description": "Documentation for QRGS 1.0.4: local MCP image workflows, exact interfaces, and backend architecture."
   },
   "pages": [
     {
@@ -35,7 +35,7 @@
       ],
       "path": "index.md",
       "html_path": "index.html",
-      "source_sha256": "72e7301dff8510808daed12562359b335625aa60e5c95fcd87f0d6a2c62da64f",
+      "source_sha256": "40d4abef942da319a1105df768af6b0855ed19bdf651023f2f568cb84381759d",
       "headings": [
         {
           "level": 1,
@@ -150,7 +150,7 @@
         "users",
         "maintainers"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sources": [
         "README.md",
         "package.json",
@@ -169,7 +169,7 @@
       ],
       "path": "how-to/connect-client.md",
       "html_path": "how-to/connect-client.html",
-      "source_sha256": "ef11410d04c1ab82f1a7e4898761d2794b19b19d91a2fa9cbb48b38c376c8d92",
+      "source_sha256": "c1fc7f31b8f4b6b4cc11f86a9f087418247a45b4625821bb773051c5dc0fab29",
       "headings": [
         {
           "level": 1,
@@ -284,7 +284,7 @@
         "MCP users",
         "operators"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sources": [
         "src/index.ts",
         "src/config.ts",
@@ -303,7 +303,7 @@
       ],
       "path": "how-to/chatgpt-workflow.md",
       "html_path": "how-to/chatgpt-workflow.html",
-      "source_sha256": "874ff979960850a912bc0be471a0cf518f0a69d29b2b7974b2c47a4bf1af5d49",
+      "source_sha256": "2e531cdd80a01d1ebcbd5c90dd20ccd561727620a2f92fd9c030ca881159d3b4",
       "headings": [
         {
           "level": 1,
@@ -351,7 +351,7 @@
         "MCP users",
         "operators"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sources": [
         "src/index.ts",
         "src/config.ts",
@@ -372,7 +372,7 @@
       ],
       "path": "how-to/gemini-workflow.md",
       "html_path": "how-to/gemini-workflow.html",
-      "source_sha256": "44a1dbb04fa9e1296a3636464f1560ba9119d9cefa225c98d3fd5d8c183baaa8",
+      "source_sha256": "47e76b942a3a1a77a8a2d4076d8fb5c4b4552f9a4de844ecc13fd4fc996dfe9e",
       "headings": [
         {
           "level": 1,
@@ -420,7 +420,7 @@
         "MCP users",
         "agent authors"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sources": [
         "src/index.ts",
         "src/backends/chatgptWeb.ts",
@@ -440,7 +440,7 @@
       ],
       "path": "how-to/continue-and-collect.md",
       "html_path": "how-to/continue-and-collect.html",
-      "source_sha256": "e12282b8a65a227a2f5329c34215d4a100ceb6d6f44003f3085c1e0cde342d38",
+      "source_sha256": "692a242eb3d51f3e1a9599334eab2acb50a43f525178eae5022e836d1e683dcb",
       "headings": [
         {
           "level": 1,
@@ -484,7 +484,7 @@
         "operators",
         "maintainers"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sources": [
         "src/index.ts",
         "src/config.ts",
@@ -506,7 +506,7 @@
       ],
       "path": "how-to/troubleshooting.md",
       "html_path": "how-to/troubleshooting.html",
-      "source_sha256": "b3d2d5ce444c428e6e31319a383a0a7f95cb7f76e6ba02ac09c506def3281b42",
+      "source_sha256": "ea4eb102dbaed370ad48fa30189273a7308f9a93ae10b59df8ded6750fc6bfb9",
       "headings": [
         {
           "level": 1,
@@ -637,7 +637,7 @@
       ],
       "path": "how-to/docs-maintenance.md",
       "html_path": "how-to/docs-maintenance.html",
-      "source_sha256": "ea3a9ceb1bd3e5ad438b6395eac0bfb2124084cbd5e32cbcc7f4c32262e1883e",
+      "source_sha256": "d6152fbddadf2676e234a47466ada9983eb6ad7df8797ea34d320642238105be",
       "headings": [
         {
           "level": 1,
@@ -707,7 +707,7 @@
       ],
       "path": "reference/mcp-tools.md",
       "html_path": "reference/mcp-tools.html",
-      "source_sha256": "dc1e3587f7b2490312a5908e651fbc61fee02a9c86fbacbec54ae332c13323ea",
+      "source_sha256": "9c25afc67b5b760bebd7deabe0ae2107b5ccd946dca191247723853546fffaf7",
       "headings": [
         {
           "level": 1,
@@ -947,7 +947,7 @@
       ],
       "path": "reference/command-line.md",
       "html_path": "reference/command-line.html",
-      "source_sha256": "f7902a15537a947eab84aa46bd18eb4658e87a51334b2549ed66a8b4de8362f7",
+      "source_sha256": "01fa3d0db341771954bbddfa53e73789adf59559bb5a3307463c94b428751493",
       "headings": [
         {
           "level": 1,
@@ -1018,7 +1018,7 @@
       ],
       "path": "explanation/architecture.md",
       "html_path": "explanation/architecture.html",
-      "source_sha256": "faa74cb39c9f5b524b5021896d720cbd95403c1ebad23c851f8fa6330ee79114",
+      "source_sha256": "6b2f474e5926af61b9fa17c7a8c13fb3660583d64747515d6eda155b3bba9880",
       "headings": [
         {
           "level": 1,

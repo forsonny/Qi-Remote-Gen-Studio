@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- The README and npm metadata credit Low Nam Lee as the creator of the upstream gpt-image-2-mcp project.
+
+### Fixed
+
+- Client and web workflow guides distinguish live checks with existing signed-in profiles from manual sign-in and fixture coverage.
+- Troubleshooting explains when browser startup and Gemini profile detection can report a pending readiness check.
+
 ## [1.0.3] - 2026-12-13
 
 ### Added

@@ -13,7 +13,7 @@ related: [local-walkthrough, connect-client, choose-backend, mcp-tools, configur
 
 Qi Remote Gen Studio (QRGS) is a local TypeScript MCP server for generating, editing, collecting, and listing images. It connects to the OpenAI API, ChatGPT website, or Gemini website, saves results on the server's filesystem, and returns image paths and metadata to its MCP client.
 
-These pages describe QRGS **1.0.3**, with application source matching revision `54e96995bd23cbb5ef4841c73e574ac069da3319`. The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires Node 22 or newer.
+These pages describe QRGS **1.0.4**, with application source matching revision `54e96995bd23cbb5ef4841c73e574ac069da3319`. The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires Node 22 or newer.
 
 ## Start with your goal
 
@@ -44,7 +44,7 @@ For changes, follow [Local development and testing](how-to/development.md) and [
 
 ## Review and execution status
 
-The documentation distinguishes implementation facts from checks requiring a live account. The build and browser-free mock tests exercise local behavior. Source-reviewed guides that still need a real MCP client or signed-in provider session are marked `needs-review` and state what remains unrun.
+The live checks use Codex with the local stdio server and existing signed-in ChatGPT and Gemini profiles. They cover discovery of all five tools, status, generation, follow-ups and collection. For each provider, the collected image matches the SHA-256 digest of the follow-up image. First-time sign-in, account challenges and third-party client setup remain outside these checks.
 
 A successful local mock test does not establish current compatibility with the live ChatGPT or Gemini website. Similarly, API `ready` means a key is configured, not that the provider accepted it. Model names and request options described here are the repository's configuration and request behavior; account access and service availability remain separate checks.
 
