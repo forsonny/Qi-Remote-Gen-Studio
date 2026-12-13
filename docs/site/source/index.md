@@ -13,7 +13,7 @@ related: [local-walkthrough, connect-client, choose-backend, mcp-tools, configur
 
 Qi Remote Gen Studio (QRGS) is a local TypeScript MCP server for generating, editing, collecting, and listing images. It connects to the OpenAI API, ChatGPT website, or Gemini website, saves results on the server's filesystem, and returns image paths and metadata to its MCP client.
 
-These pages describe QRGS **1.0.2**, checked against application revision `54e96995bd23cbb5ef4841c73e574ac069da3319`. The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires Node 22 or newer.
+These pages describe QRGS **1.0.3**, with application source matching revision `54e96995bd23cbb5ef4841c73e574ac069da3319`. The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires Node 22 or newer.
 
 ## Start with your goal
 

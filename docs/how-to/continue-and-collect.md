@@ -11,7 +11,7 @@ related: ["mcp-tools", "output-files", "chatgpt-workflow", "gemini-workflow", "t
 
 # Continue a conversation or collect its images
 
-Use a returned conversation URL to select an existing web conversation. Use `collect_images` when the provider has already received the prompt and you only need to save its image. The source behavior below is reviewed for version 1.0.2; live signed-in continuation and collection remain unverified in this documentation update.
+Use a returned conversation URL to select an existing web conversation. Use `collect_images` when the provider has already received the prompt and you only need to save its image. The source behavior below is reviewed for version 1.0.3; live signed-in continuation and collection remain unverified in this documentation update.
 
 ## Find the previous result
 

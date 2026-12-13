@@ -11,7 +11,7 @@ related: ["choose-backend", "mcp-tools", "configuration", "output-files", "chatg
 
 # How the server and browser workers fit together
 
-QRGS presents one MCP interface over three execution routes. The server validates requests and returns a common result shape, while each backend handles the provider-specific work. This account describes the version 1.0.2 source structure. It does not establish live provider compatibility or claim an undocumented reason for a design choice.
+QRGS presents one MCP interface over three execution routes. The server validates requests and returns a common result shape, while each backend handles the provider-specific work. This account describes the version 1.0.3 source structure. It does not establish live provider compatibility or claim an undocumented reason for a design choice.
 
 ## The request and result boundaries
 

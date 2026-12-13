@@ -11,7 +11,7 @@ related: ["connect-client", "configuration", "choose-backend", "mcp-tools", "con
 
 # Generate an image through Gemini
 
-Use this guide to prepare the dedicated Gemini profile and save images through `gemini-web`. These instructions are reviewed against version 1.0.2 source. The live signed-in workflow has not been exercised for this documentation update.
+Use this guide to prepare the dedicated Gemini profile and save images through `gemini-web`. These instructions are reviewed against version 1.0.3 source. The live signed-in workflow has not been exercised for this documentation update.
 
 ## Before you begin
 

@@ -11,7 +11,7 @@ related: ["configuration", "mcp-tools", "output-files", "chatgpt-workflow", "gem
 
 # Troubleshoot a call
 
-Start with the selected backend, its status, and the exact returned error. These recovery steps follow version 1.0.2 code. Live provider sign-in and browser recovery have not been exercised in this documentation update.
+Start with the selected backend, its status, and the exact returned error. These recovery steps follow version 1.0.3 code. Live provider sign-in and browser recovery have not been exercised in this documentation update.
 
 ## Establish which backend handled the request
 

@@ -17,7 +17,7 @@
 <main id="main-content" tabindex="-1">
 <section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
 <article><p class="eyebrow">How-to guides</p><p class="status" role="note">Documentation status: needs-review. Review the stated limitations before relying on this page.</p><h1 id="troubleshoot-a-call">Troubleshoot a call</h1>
-<p>Start with the selected backend, its status, and the exact returned error. These recovery steps follow version 1.0.2 code. Live provider sign-in and browser recovery have not been exercised in this documentation update.</p>
+<p>Start with the selected backend, its status, and the exact returned error. These recovery steps follow version 1.0.3 code. Live provider sign-in and browser recovery have not been exercised in this documentation update.</p>
 <h2 id="establish-which-backend-handled-the-request">Establish which backend handled the request</h2>
 <p>Call <code>backend_status</code> with the backend you intended to use. Inspect <code>selected_backend</code>, <code>default_backend</code>, <code>server_version</code>, top-level configuration <code>warnings</code>, and the individual <code>statuses</code> entries. A successful generation also reports <code>requested_backend</code> and the actual <code>backend</code>.</p>
 <table>

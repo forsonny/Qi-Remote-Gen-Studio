@@ -11,7 +11,7 @@ related: [local-walkthrough, choose-backend, chatgpt-workflow, gemini-workflow, 
 
 # Connect an MCP client
 
-Build the server, register its absolute entry-point path, and check that your client discovers QRGS's tools. This guide follows the configuration example and implementation in QRGS 1.0.2. Registration in a real MCP client was not exercised during this documentation pass.
+Build the server, register its absolute entry-point path, and check that your client discovers QRGS's tools. This guide follows the configuration example and implementation in QRGS 1.0.3. Registration in a real MCP client was not exercised during this documentation pass.
 
 ## Before you begin
 

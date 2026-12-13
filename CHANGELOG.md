@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-13
+
+### Added
+
+- The release includes an installable npm archive and a SHA-256 checksum.
+- GitHub releases trigger publication of `@forsonny/qrgs` to GitHub Packages.
+- The README links to releases, packages, contributors, Node.js and the MIT license.
+- The documentation includes local guides, a static site and JSON and YAML exports.
+
+### Fixed
+
+- Git checks out documentation with LF line endings so generated file hashes match on Windows.
+
+## [1.0.2]
+
 ### Added
 
 - The `gemini-web` backend supports Gemini Images generation, reference uploads, conversation continuation and collection of the latest reply.

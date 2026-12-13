@@ -1,5 +1,11 @@
 # Qi Remote Gen Studio (QRGS)
 
+[![Latest release](https://img.shields.io/github/v/release/forsonny/Qi-Remote-Gen-Studio)](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/latest)
+[![GitHub Packages](https://img.shields.io/badge/GitHub_Packages-%40forsonny%2Fqrgs-24292f)](https://github.com/forsonny/Qi-Remote-Gen-Studio/packages)
+[![Node.js 20 or newer](https://img.shields.io/badge/Node.js-20%2B-417e38)](https://nodejs.org/en/download)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![Contributors](https://img.shields.io/github/contributors/forsonny/Qi-Remote-Gen-Studio)](https://github.com/forsonny/Qi-Remote-Gen-Studio/graphs/contributors)
+
 ![Qi Remote Gen Studio (QRGS)](./assets/qrgs.svg)
 
 Generate and edit images from an MCP client using the OpenAI API, ChatGPT web, or Gemini Images. QRGS saves the files locally and returns their paths and metadata.
@@ -12,7 +18,9 @@ The `docs/` folder includes Markdown sources, equivalent JSON/YAML indexes and f
 
 ## Quick Start
 
-Use Node.js 20 or newer. For a new installation, clone the repository and build the server.
+Use Node.js 20 or newer. Download the `qrgs-*.tgz` file from the [latest release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/latest). From the download directory, run `npm install -g ./qrgs-1.0.3.tgz` with the filename you downloaded. Set your MCP client's command to `qrgs` with no arguments.
+
+For a source installation, clone the repository and build the server.
 
 ```sh
 git clone https://github.com/forsonny/Qi-Remote-Gen-Studio.git qrgs
@@ -303,3 +311,7 @@ The ChatGPT and Gemini fixture suites require Google Chrome. They use local test
 - `src/importChromeCookies.ts` implements the `import-chrome-cookies` command
 
 The public MCP surface stays intentionally small while backend-specific behavior remains isolated in the backend layer.
+
+## Contributors
+
+Maintained by [@forsonny](https://github.com/forsonny). See the [contribution history](https://github.com/forsonny/Qi-Remote-Gen-Studio/graphs/contributors) and [MIT license](./LICENSE).

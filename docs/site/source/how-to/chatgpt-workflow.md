@@ -11,7 +11,7 @@ related: ["connect-client", "configuration", "mcp-tools", "continue-and-collect"
 
 # Generate an image through ChatGPT
 
-Use this guide to generate an image in a dedicated ChatGPT browser profile and save it on the computer running QRGS. The tool arguments below describe the version 1.0.2 implementation. The live signed-in workflow has not been exercised for this documentation update.
+Use this guide to generate an image in a dedicated ChatGPT browser profile and save it on the computer running QRGS. The tool arguments below describe the version 1.0.3 implementation. The live signed-in workflow has not been exercised for this documentation update.
 
 ## Before you begin
 
