@@ -2,24 +2,36 @@
 id: connect-client
 title: Connect an MCP client
 type: how-to
-summary: Build QRGS and register its stdio entry point with an MCP client.
+summary: Install or build QRGS and register its stdio entry point with an MCP client.
 audience: [users, maintainers]
 status: needs-review
-sources: [package.json, package-lock.json, mcp_config.example.json, src/index.ts, src/config.ts]
+sources: [README.md, package.json, package-lock.json, mcp_config.example.json, src/index.ts, src/config.ts]
 related: [local-walkthrough, choose-backend, chatgpt-workflow, gemini-workflow, configuration, troubleshooting]
 ---
 
 # Connect an MCP client
 
-Build the server, register its absolute entry-point path, and check that your client discovers QRGS's tools. This guide follows the configuration example and implementation in QRGS 1.0.3. Registration in a real MCP client was not exercised during this documentation pass.
+Install the release or build the server, register its command, and check that your client discovers QRGS's tools. This guide follows the configuration example and implementation in QRGS 1.0.3. Registration in a real MCP client was not exercised during this documentation pass.
 
 ## Before you begin
 
-Use Node.js 20 or newer, npm, Git, and an MCP client that supports local stdio servers. Confirm the runtime with `node --version`. Browser-backed generation also needs the browser and account setup described in the relevant backend guide.
+Use Node.js 20 or newer, npm, and an MCP client that supports local stdio servers. Confirm the runtime with `node --version`. Browser-backed generation also needs the browser and account setup described in the relevant backend guide.
+
+## Install the release
+
+To install the compiled server globally, run this command from any directory with write access to npm's global installation location.
+
+```sh
+npm install -g https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/download/v1.0.3/qrgs-1.0.3.tgz
+```
+
+For a manual checksum check, download the archive and its `.sha256` file from the [release page](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3) first. Compare the archive's SHA-256 digest with the file. If they match, run `npm install -g ./qrgs-1.0.3.tgz` in the download directory instead of using the URL.
+
+Skip the checkout step and continue with step 2. The MCP client needs npm's global executable directory on its search path.
 
 ## 1. Build the checkout
 
-Clone the repository:
+For a source installation, use Git to clone the repository and build QRGS.
 
 ```sh
 git clone https://github.com/forsonny/Qi-Remote-Gen-Studio.git qrgs
@@ -34,7 +46,9 @@ The server communicates over standard input and standard output. It does not lau
 
 ## 2. Register the server
 
-For clients that accept a `mcpServers` JSON configuration, use this entry and replace the example path with the absolute path to your checkout:
+For a global installation, set `"command": "qrgs"` and `"args": []` in the example below. Keep the same environment settings.
+
+For a source installation, replace the example path with the absolute path to your checkout.
 
 ```json
 {
@@ -54,7 +68,7 @@ On Windows, forward slashes keep the JSON path readable, for example `C:/project
 
 This example selects ChatGPT website generation. The application default, when no backend is configured, is `api`. Choose deliberately using [Choose a backend](choose-backend.md).
 
-The `node` command must be visible in the environment used by the MCP client. If it is not, use the absolute path to the intended Node executable in `command`.
+For a source installation, the `node` command must be visible in the environment used by the MCP client. If it is not, use the absolute path to the intended Node executable in `command`.
 
 ## 3. Check discovery before generating
 

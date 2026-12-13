@@ -5,13 +5,13 @@ type: "reference"
 summary: "QRGS executable behavior, package scripts, runtime requirements, and the optional sign-in import command."
 audience: ["MCP client users", "maintainers"]
 status: "verified"
-sources: ["package.json", "src/index.ts", "src/importChromeCookies.ts", "src/config.ts", "scripts/live-web-test.mjs"]
+sources: [".github/workflows/publish.yml", "package.json", "src/index.ts", "src/importChromeCookies.ts", "src/config.ts", "scripts/live-web-test.mjs"]
 related: ["configuration", "connect-client", "development", "local-walkthrough"]
 ---
 
 # Command line and package reference
 
-The package name and executable name are `qrgs`. The checked package version is `1.0.3`, and its declared application runtime requirement is Node.js 20 or newer. The optional Chrome sign-in import command requires Node.js 22 or newer.
+The checkout and release archive use the package name `qrgs`. The executable is `qrgs` for all distributions. The checked package version is `1.0.3`, and its declared application runtime requirement is Node.js 20 or newer. The optional Chrome sign-in import command requires Node.js 22 or newer.
 
 ## Server entry point
 
@@ -28,6 +28,12 @@ The package's executable mapping points `qrgs` to `dist/index.js`. When a built 
 The entry point recognizes `import-chrome-cookies` as a special first positional argument. It does not implement a general command parser or standalone `--help` and `--version` modes; other arguments enter the normal MCP-server startup path.
 
 On `SIGINT`, `SIGTERM`, or closure of standard input, the server asks its web clients to close and exits. Startup failure writes a fatal-error message and exits with status `1`.
+
+## Distribution
+
+The [v1.0.3 release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3) provides the compiled npm archive `qrgs-1.0.3.tgz` and its SHA-256 checksum. See [Connect an MCP client](../how-to/connect-client.md) for installation and registration.
+
+Publishing a GitHub release triggers the package workflow. It checks that the tag matches `v` followed by the package version, runs `npm ci`, sets the package name to `@forsonny/qrgs` on the runner, publishes to [GitHub Packages](https://github.com/forsonny/Qi-Remote-Gen-Studio/pkgs/npm/qrgs), and queries that version with `npm view`. The registry is `https://npm.pkg.github.com`.
 
 ## Package scripts
 

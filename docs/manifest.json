@@ -145,13 +145,14 @@
       "id": "connect-client",
       "title": "Connect an MCP client",
       "type": "how-to",
-      "summary": "Build QRGS and register its stdio entry point with an MCP client.",
+      "summary": "Install or build QRGS and register its stdio entry point with an MCP client.",
       "audience": [
         "users",
         "maintainers"
       ],
       "status": "needs-review",
       "sources": [
+        "README.md",
         "package.json",
         "package-lock.json",
         "mcp_config.example.json",
@@ -168,7 +169,7 @@
       ],
       "path": "how-to/connect-client.md",
       "html_path": "how-to/connect-client.html",
-      "source_sha256": "5d29bcd4ee88e42dc1160c174da8da97309a5d13f2685c5746089f2b6aa98206",
+      "source_sha256": "ef11410d04c1ab82f1a7e4898761d2794b19b19d91a2fa9cbb48b38c376c8d92",
       "headings": [
         {
           "level": 1,
@@ -179,6 +180,11 @@
           "level": 2,
           "text": "Before you begin",
           "id": "before-you-begin"
+        },
+        {
+          "level": 2,
+          "text": "Install the release",
+          "id": "install-the-release"
         },
         {
           "level": 2,
@@ -617,6 +623,7 @@
       ],
       "status": "verified",
       "sources": [
+        ".gitattributes",
         "docs/_tooling/docs.py",
         "docs/_tooling/requirements.txt",
         "docs/_tooling/schemas/page.schema.json",
@@ -630,7 +637,7 @@
       ],
       "path": "how-to/docs-maintenance.md",
       "html_path": "how-to/docs-maintenance.html",
-      "source_sha256": "d37eb9938322f2598419176dd74a3e8763a786898c002e3aedbee383d46ed0b1",
+      "source_sha256": "ea3a9ceb1bd3e5ad438b6395eac0bfb2124084cbd5e32cbcc7f4c32262e1883e",
       "headings": [
         {
           "level": 1,
@@ -925,6 +932,7 @@
       ],
       "status": "verified",
       "sources": [
+        ".github/workflows/publish.yml",
         "package.json",
         "src/index.ts",
         "src/importChromeCookies.ts",
@@ -939,7 +947,7 @@
       ],
       "path": "reference/command-line.md",
       "html_path": "reference/command-line.html",
-      "source_sha256": "0748f066c1b3f9e5e3784e3b3aaf1fc26cc3a578ebfd5303eff842a489fde9c4",
+      "source_sha256": "f7902a15537a947eab84aa46bd18eb4658e87a51334b2549ed66a8b4de8362f7",
       "headings": [
         {
           "level": 1,
@@ -950,6 +958,11 @@
           "level": 2,
           "text": "Server entry point",
           "id": "server-entry-point"
+        },
+        {
+          "level": 2,
+          "text": "Distribution",
+          "id": "distribution"
         },
         {
           "level": 2,

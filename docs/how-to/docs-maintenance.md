@@ -5,7 +5,7 @@ type: how-to
 summary: Edit canonical Markdown, regenerate the machine exports and static website, and check the result.
 audience: [maintainers, agents]
 status: verified
-sources: [docs/_tooling/docs.py, docs/_tooling/requirements.txt, docs/_tooling/schemas/page.schema.json, docs/_tooling/schemas/manifest.schema.json, docs/_tooling/schemas/content.schema.json]
+sources: [.gitattributes, docs/_tooling/docs.py, docs/_tooling/requirements.txt, docs/_tooling/schemas/page.schema.json, docs/_tooling/schemas/manifest.schema.json, docs/_tooling/schemas/content.schema.json]
 related: [development, architecture, home]
 ---
 
@@ -75,6 +75,8 @@ Generated destinations are:
 - `docs/manifest.json` and `docs/manifest.yaml`: equivalent navigation and metadata.
 - `docs/content.json` and `docs/content.yaml`: equivalent records including complete Markdown bodies.
 - `docs/site/`: standalone HTML, local CSS/JavaScript, exports, schemas, and Markdown downloads.
+
+Keep text files under `docs/` in LF format, including on Windows. The repository sets this rule in `.gitattributes`. Converting generated files to CRLF changes their hashes and can trigger the manual edit check.
 
 Keep `docs/.diataxis-generated.json` with the generated files. It records ownership and hashes for overwrite checks. Edit canonical Markdown or the local tooling, then rebuild; do not hand-edit generated HTML or exports.
 
