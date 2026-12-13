@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose the checks for a QRGS change and distinguish local mock tests, browser fixtures, and live provider tests.">
+<title>Build and test a project change | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html" aria-current="page">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><h1 id="build-and-test-a-project-change">Build and test a project change</h1>
+<p>Use this guide after changing QRGS code or while checking a contribution. Run commands from the repository root. The project declares Node.js 20 or newer and uses the dependency versions resolved in <code>package-lock.json</code>.</p>
+<h2 id="install-and-compile">Install and compile</h2>
+<p>For a fresh checkout:</p>
+<pre><code class="language-sh">npm ci --ignore-scripts
+npm run typecheck
+npm run build
+</code></pre>
+<p><code>typecheck</code> runs TypeScript with <code>--noEmit</code>. <code>build</code> compiles <code>src/**/*.ts</code> into <code>dist/</code> and emits JavaScript, declarations, and source maps. The explicit build is sufficient after the installation above.</p>
+<p><code>npm run start</code> runs <code>node dist/index.js</code>. It starts the stdio MCP server and waits for protocol messages; it does not provide an interactive image prompt. Use an MCP client to call its tools.</p>
+<h2 id="run-the-checks-available-without-chrome">Run the checks available without Chrome</h2>
+<p>After building, run:</p>
+<pre><code class="language-sh">node scripts/smoke-test.mjs
+</code></pre>
+<p>The smoke suite connects to the actual server over MCP stdio. Its image endpoint is a local HTTP mock, and its images, reference file, and metadata live in a temporary directory. It supplies empty or dummy keys and does not require a provider account.</p>
+<p>The suite covers tool discovery, readiness, schema rejection, file saving, output-folder uniqueness, API request fields, editing with references, inline versus metadata-only results, unavailable backends, ignored conversation settings, API error behavior, timeouts, cancellation, progress notifications, generation history, and configuration warnings.</p>
+<p>Let it finish rather than treating the deliberate timeout check as a hung test. Require every check to pass and the process to exit with status zero. Test results are printed at the end.</p>
+<p>Run tests in a terminal without unrelated QRGS settings or Node preload hooks. The smoke clients inherit the test process environment before applying their test overrides. In particular, a custom model or eager browser startup setting can change an expected default. Do not use a production service process as the test runner.</p>
+<h2 id="run-browser-fixtures-when-chrome-is-available">Run browser fixtures when Chrome is available</h2>
+<p>The complete offline test command is:</p>
+<pre><code class="language-sh">npm test
+</code></pre>
+<p>It builds first, then runs the following suites in order:</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>What it checks</th>
+<th>Additional requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/smoke-test.mjs</code></td>
+<td>MCP contract and local mock API behavior</td>
+<td>Loopback networking and temporary file access</td>
+</tr>
+<tr>
+<td><code>scripts/web-fixture-test.mjs</code></td>
+<td>ChatGPT page readiness, response selection, uploads, collection, cancellation, and deadlines</td>
+<td>Google Chrome</td>
+</tr>
+<tr>
+<td><code>scripts/web-session-test.mjs</code></td>
+<td>ChatGPT session lifecycle, queues, idle close, multiple clients, handoff, and visibility</td>
+<td>Google Chrome</td>
+</tr>
+<tr>
+<td><code>scripts/gemini-fixture-test.mjs</code></td>
+<td>Gemini generation, collection, reference use, shared workers, and conversation conflicts</td>
+<td>Google Chrome</td>
+</tr>
+</tbody>
+</table>
+<p>The browser suites use test profiles and local fixtures. The ChatGPT fixtures route the browser's ChatGPT requests to test pages. The Gemini fixture injects a test browser environment. A passing fixture run checks the assumptions represented by those fixtures; it does not establish that a live website still matches them.</p>
+<p>For a focused rerun after building, invoke the relevant script directly:</p>
+<pre><code class="language-sh">node scripts/web-fixture-test.mjs
+node scripts/web-session-test.mjs
+node scripts/gemini-fixture-test.mjs
+</code></pre>
+<p>These scripts use the Chrome channel. A shell wrapper named <code>chromium</code> is insufficient when its browser binary is missing. The application's <code>CHROME_PATH</code> setting does not replace the explicit Chrome-channel launch in every fixture script.</p>
+<h2 id="select-live-checks-deliberately">Select live checks deliberately</h2>
+<p>The package also provides:</p>
+<pre><code class="language-sh">npm run test:live
+</code></pre>
+<p>This command builds the server, then uses a signed-in ChatGPT profile to send four real image prompts. It creates conversations and output files and consumes the signed-in account's service usage. Close other QRGS sessions using that profile before running it. Its checks also cover collection, history, and idle browser closure.</p>
+<p>Run it when live ChatGPT behavior is the intended subject of the check and the account owner has authorized those actions. A successful mock or fixture test does not imply a successful live run. This script is not a live Gemini or live OpenAI API test.</p>
+<h2 id="review-the-documentation-impact">Review the documentation impact</h2>
+<p>For a public behavior change, check the relevant input schema, default, returned field, error, or lifecycle description in the docs. Update canonical Markdown and rebuild the exports and site using <a href="docs-maintenance.html">Maintain the documentation</a>.</p>
+<p>Use the <a href="../reference/mcp-tools.html">tool reference</a> for the public MCP surface and the <a href="../reference/configuration.html">configuration reference</a> for environment-driven behavior. The <a href="../explanation/architecture.html">architecture explanation</a> identifies the source modules responsible for each layer.</p>
+<h2 id="verification-recorded-for-these-docs">Verification recorded for these docs</h2>
+<p>Checks ran on Linux with Node.js 24.24.0 and npm 11.21.3:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm ci --ignore-scripts</code></td>
+<td>Passed</td>
+</tr>
+<tr>
+<td><code>npm run typecheck</code></td>
+<td>Passed</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Exact client example in the <a href="../tutorials/local-walkthrough.html">local tutorial</a></td>
+<td>Passed: five tools, API unavailable without a key, expected tool error, empty history</td>
+</tr>
+<tr>
+<td><code>node scripts/smoke-test.mjs</code></td>
+<td>26 of 30 checks passed; four worker-related checks failed because of a local socket restriction</td>
+</tr>
+</tbody>
+</table>
+<p>The four failed smoke checks cover automatic-backend status, browser visibility without an open browser, automatic-backend model configuration, and web-setting warnings. Their underlying MCP error was <code>connect EPERM</code> on the ChatGPT worker's Unix-domain socket. The execution environment refused that local connection before browser startup; the error does not establish a live-provider failure. Local mock API generation, editing, persistence, timeouts, cancellation, and progress checks passed. The complete smoke suite did not pass.</p>
+<p>The three browser fixture suites and <code>npm test</code> as a whole were not run because no usable Chrome binary was available. No live provider calls were made. The Node.js 20 minimum and Windows/macOS workflows were not separately exercised during this documentation pass.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>package.json</code></li><li><code>package-lock.json</code></li><li><code>tsconfig.json</code></li><li><code>scripts/smoke-test.mjs</code></li><li><code>scripts/web-fixture-test.mjs</code></li><li><code>scripts/web-session-test.mjs</code></li><li><code>scripts/gemini-fixture-test.mjs</code></li><li><code>scripts/fixture/chatgpt-fixture.mjs</code></li><li><code>scripts/fixture/preload.mjs</code></li><li><code>scripts/fixture/gemini.mjs</code></li><li><code>scripts/live-web-test.mjs</code></li><li><code>src/index.ts</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/development.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

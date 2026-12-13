@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generation directory naming, image records, metadata files, and the differences between saved and returned data.">
+<title>Output files and metadata | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html" aria-current="page">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">Reference</p><h1 id="output-files-and-metadata">Output files and metadata</h1>
+<p>A saved generation or collection produces an output directory with numbered image files and a <code>metadata.json</code> record. <code>return_images: &quot;none&quot;</code> changes the MCP response size; it does not disable file saving.</p>
+<h2 id="directory-and-image-names">Directory and image names</h2>
+<p>The configured output root is reported by <code>backend_status</code> and <code>list_generations</code>. Platform defaults and overrides are listed in <a href="configuration.html">Configuration</a>.</p>
+<p>Generation directory names have the form <code>YYYYMMDD-HHMMSS-&lt;prompt-slug&gt;</code>. The timestamp uses the server's local time. The slug replaces runs of non-ASCII-alphanumeric characters with hyphens, removes leading and trailing hyphens, lowercases the result, and limits it to 42 characters. An empty result becomes <code>image</code>.</p>
+<p>If that directory already exists, QRGS tries suffixes <code>-2</code>, <code>-3</code>, and so on. It creates a new directory rather than replacing a previous generation. ChatGPT collection uses the slug <code>collected</code>; Gemini collection derives its slug from <code>Collected Gemini images</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Image media type</th>
+<th>File extension</th>
+<th>First image name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNG</td>
+<td><code>.png</code></td>
+<td><code>image-01.png</code></td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td><code>.jpg</code></td>
+<td><code>image-01.jpg</code></td>
+</tr>
+<tr>
+<td>WebP</td>
+<td><code>.webp</code></td>
+<td><code>image-01.webp</code></td>
+</tr>
+</tbody>
+</table>
+<p>Numbering starts at one and is padded to at least two digits. The API branch chooses the MIME type from <code>output_format</code>; web branches save the fetched or downloaded format. Gemini checks that its download has a recognized JPEG, PNG, or WebP signature. The shared file writer selects <code>.png</code> for any MIME type it does not map explicitly.</p>
+<p>Each image record contains <code>path</code> and <code>mimeType</code>. ChatGPT also records the browser image's natural <code>width</code> and <code>height</code>. API and Gemini output records currently contain no dimensions. Paths identify files on the machine running QRGS; a remote MCP client does not gain direct filesystem access from a returned path.</p>
+<h2 id="common-metadata">Common metadata</h2>
+<p>All successful backends write these fields to <code>metadata.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Stored value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend</code></td>
+<td><code>api</code>, <code>chatgpt-web</code>, or <code>gemini-web</code></td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>Original generation prompt or a description of a collection operation</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>UTC ISO timestamp written when the metadata is prepared</td>
+</tr>
+<tr>
+<td><code>images</code></td>
+<td>Saved image records</td>
+</tr>
+</tbody>
+</table>
+<p>The UTC <code>created_at</code> timestamp and the local-time directory name serve different purposes. Use <code>created_at</code> when a consumer needs a recorded UTC time. <code>list_generations</code> orders directory names; it does not sort this field.</p>
+<h2 id="api-metadata">API metadata</h2>
+<p>The saved API record additionally contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td>Configured API model string</td>
+</tr>
+<tr>
+<td><code>request.n</code></td>
+<td>Requested image count</td>
+</tr>
+<tr>
+<td><code>request.size</code></td>
+<td>Size sent to the provider, including <code>auto</code> when defaulted</td>
+</tr>
+<tr>
+<td><code>request.quality</code></td>
+<td>Quality sent to the provider, including <code>auto</code> when defaulted</td>
+</tr>
+<tr>
+<td><code>request.output_format</code></td>
+<td>Requested <code>png</code>, <code>jpeg</code>, or <code>webp</code> format</td>
+</tr>
+<tr>
+<td><code>request.reference_images</code></td>
+<td>Array of resolved reference-image paths</td>
+</tr>
+<tr>
+<td><code>revised_prompts</code></td>
+<td>Nonempty revised prompts supplied by response items</td>
+</tr>
+<tr>
+<td><code>openai_created</code></td>
+<td>Provider response timestamp when present</td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td>Provider usage data when present</td>
+</tr>
+</tbody>
+</table>
+<p>The tool response's <code>metadata</code> object contains only <code>model</code>, <code>openai_created</code>, and <code>usage</code>. Other saved API fields remain in the disk record. Fields whose values are undefined are omitted by JSON serialization.</p>
+<p>The implementation writes provider bytes to the selected output format's file extension. It does not perform an additional image conversion step.</p>
+<h2 id="chatgpt-metadata">ChatGPT metadata</h2>
+<p>The saved ChatGPT record additionally contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>direct-typescript-browser</code></td>
+</tr>
+<tr>
+<td><code>conversation_mode</code></td>
+<td>Effective <code>new</code>, <code>continue</code>, or <code>collect</code> mode</td>
+</tr>
+<tr>
+<td><code>conversation_url</code></td>
+<td>Conversation containing the saved image</td>
+</tr>
+<tr>
+<td><code>reference_images</code></td>
+<td>Reference-image paths, or an empty array for collection</td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>Warnings produced by the web backend while selecting or collecting the result</td>
+</tr>
+</tbody>
+</table>
+<p>The tool response's <code>metadata</code> contains <code>mode</code>, <code>conversation_mode</code>, and <code>conversation_url</code>. The prompt and image records are available in the response's top-level summary.</p>
+<p>When ChatGPT collection saves an earlier image because the latest reply has none, its saved warning records that distinction. A generation's ignored API-only parameter warnings are added by the MCP handler after the backend writes <code>metadata.json</code>; read the response's top-level <code>warnings</code> array for those messages.</p>
+<h2 id="gemini-metadata">Gemini metadata</h2>
+<p>The saved Gemini record additionally contains <code>conversation_url</code>, effective <code>conversation_mode</code>, and <code>reference_images</code>. The returned <code>metadata</code> object is that same Gemini record.</p>
+<p>Gemini's warnings are returned separately. For example, continuing without a remembered conversation produces a warning that a new chat was started. That warning and the MCP handler's ignored-parameter warnings are not added to the saved Gemini metadata record.</p>
+<h2 id="collection-and-repeated-calls">Collection and repeated calls</h2>
+<p><code>collect_images</code> writes a new directory even when it collects an image that was saved previously. ChatGPT's stored prompt identifies the source conversation, while Gemini uses <code>Collected Gemini images</code>. Both record <code>conversation_mode: &quot;collect&quot;</code> and an empty reference-image array.</p>
+<p><code>generate_image</code> and <code>collect_images</code> return <code>image_path</code> for the first image and an <code>images</code> array for the whole saved set. With inline return enabled, the MCP handler rereads those local files and adds image content blocks to the response.</p>
+<p>The tool response and a disk record can therefore differ without being inconsistent: the response contains call-level fields such as <code>requested_backend</code> and <code>fallback_from</code>, while the disk record holds backend-specific persisted details. The current disk schema does not store the original <code>auto</code> selection or its fallback field.</p>
+<h2 id="failures-and-incomplete-output">Failures and incomplete output</h2>
+<p>Successful results have <code>status: &quot;saved&quot;</code>. An API image-download/write failure inside its image loop removes that attempt's output directory. A later API metadata-write failure can leave image files without a usable metadata record. Gemini removes its output directory if saving or metadata creation fails. ChatGPT removes the directory when exporting its images fails; a later metadata-write failure can leave files behind.</p>
+<p>The ChatGPT image-wait timeout path attempts to save <code>diagnostic-timeout.png</code> in a new directory and returns its path in the error. That attempt does not create normal generation metadata, and screenshot capture itself can fail. Other timeout paths do not necessarily create a screenshot.</p>
+<p><code>list_generations</code> skips directories without readable, parseable <code>metadata.json</code>, including a diagnostic-only directory. It returns saved image paths from the metadata without checking that the files still exist. Inspect the returned error and the actual files when recovering from an interrupted call.</p>
+<h2 id="related-tasks">Related tasks</h2>
+<p>See <a href="../how-to/continue-and-collect.html">Continue a conversation and collect results</a> for recovering an image after a timeout and <a href="mcp-tools.html">MCP tool reference</a> for return fields and argument limits.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/output.ts</code></li><li><code>src/config.ts</code></li><li><code>src/index.ts</code></li><li><code>src/backends/api.ts</code></li><li><code>src/backends/chatgptWeb.ts</code></li><li><code>src/backends/geminiWeb.ts</code></li><li><code>src/backends/types.ts</code></li><li><code>scripts/smoke-test.mjs</code></li></ul></details></article>
+<footer><p><a href="../source/reference/output-files.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

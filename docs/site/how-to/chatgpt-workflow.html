@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Start the dedicated ChatGPT browser, complete sign-in, generate an image, and inspect the saved result.">
+<title>Generate an image through ChatGPT | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html" aria-current="page">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><p class="status" role="note">Documentation status: needs-review. Review the stated limitations before relying on this page.</p><h1 id="generate-an-image-through-chatgpt">Generate an image through ChatGPT</h1>
+<p>Use this guide to generate an image in a dedicated ChatGPT browser profile and save it on the computer running QRGS. The tool arguments below describe the version 1.0.2 implementation. The live signed-in workflow has not been exercised for this documentation update.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>Complete <a href="connect-client.html">Connect an MCP client</a>. The computer running the server needs a browser that QRGS can launch and an interactive desktop for sign-in. The implementation first tries the installed Google Chrome channel. Its fallback supports <code>CHROME_PATH</code> and common Windows Chrome or Edge locations.</p>
+<p>Configure <code>QRGS_BACKEND=chatgpt-web</code> in the MCP server's environment, or pass <code>&quot;backend&quot;: &quot;chatgpt-web&quot;</code> in each generation call. This route uses the signed-in website account. No API key is required by this backend.</p>
+<p>Each JSON block below is the argument object for the named MCP tool, not a shell command.</p>
+<h2 id="1-inspect-the-profile-and-output-location">1. Inspect the profile and output location</h2>
+<p>Call <code>backend_status</code> with:</p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;chatgpt-web&quot;
+}
+</code></pre>
+<p>Read <code>statuses[0].details.profile_dir</code> and <code>statuses[0].details.output_root</code>. Use the reported paths rather than guessing from the operating system. A legacy installation can retain an older app-data directory.</p>
+<p><code>configured: true</code> means this backend is available in the server. Before the browser starts, <code>ready</code> can be false. A profile directory alone does not establish a signed-in, usable page.</p>
+<h2 id="2-open-the-sign-in-window">2. Open the sign-in window</h2>
+<p>Call <code>browser_visibility</code> with:</p>
+<pre><code class="language-json">{
+  &quot;action&quot;: &quot;show&quot;,
+  &quot;start_browser&quot;: true
+}
+</code></pre>
+<p>QRGS opens the dedicated profile. Sign in and complete any verification in that browser window. The call can return after opening the window while sign-in is still pending. Inspect <code>browser_open</code> and the returned <code>message</code>; opening a window is not a completed readiness check.</p>
+<p>Call <code>backend_status</code> again. <code>ready: true</code> requires an open page, a signed-in session, and an available chat composer. If a verification check interrupts later work, use <code>browser_visibility</code> with <code>&quot;action&quot;: &quot;show&quot;</code> and complete the check manually.</p>
+<p>The <code>show</code> action keeps this browser session visible. To restore automatic hiding after readiness, call <code>browser_visibility</code> with <code>&quot;action&quot;: &quot;hide&quot;</code>. Visibility changes last until the browser closes; the next launch uses <code>CHATGPT_HIDE_WINDOW</code> again. The setting defaults to enabled, but sign-in and verification keep the window visible when needed.</p>
+<h2 id="3-request-the-image">3. Request the image</h2>
+<p>Calling <code>generate_image</code> sends the prompt to the signed-in account and creates or continues a conversation there. For a new conversation, use:</p>
+<pre><code class="language-json">{
+  &quot;prompt&quot;: &quot;Create an image of a blue ceramic cup on a plain white table.&quot;,
+  &quot;backend&quot;: &quot;chatgpt-web&quot;,
+  &quot;conversation_mode&quot;: &quot;new&quot;,
+  &quot;n&quot;: 1,
+  &quot;return_images&quot;: &quot;none&quot;,
+  &quot;timeout_seconds&quot;: 420
+}
+</code></pre>
+<p><code>n</code> limits how many generated images QRGS saves from the reply. It does not instruct the website to produce that many images. The website route preserves the source image format. <code>size</code>, <code>quality</code>, and <code>output_format</code> apply to the API backend; passing them here produces warnings that they were ignored.</p>
+<p>Set the MCP client's own tool timeout longer than the requested operation time, allowing for startup and transport overhead. The QRGS operation deadline includes waiting behind an earlier generation in this client, browser startup, sign-in waits, and page work. <code>CHATGPT_WEB_LOGIN_TIMEOUT_SECONDS</code> controls the browser's startup sign-in wait, but it does not extend a shorter generation call.</p>
+<h2 id="4-check-the-saved-result">4. Check the saved result</h2>
+<p>A successful response has <code>status: &quot;saved&quot;</code>, <code>backend: &quot;chatgpt-web&quot;</code>, <code>output_dir</code>, <code>image_path</code>, an <code>images</code> array, and a <code>conversation_url</code> when the page has a conversation URL. The paths refer to the computer running QRGS. <code>return_images: &quot;none&quot;</code> omits inline image data while retaining these paths and metadata.</p>
+<p>Read <code>warnings</code> before treating the image as final. If an image is visible while the reply is still generating at the deadline, QRGS can save it with a warning that it may be a preview. A completed text-only reply, refusal, or usage-limit message produces an error containing the reply text.</p>
+<p>For a follow-up or a timeout, use <a href="continue-and-collect.html">Continue a conversation or collect its images</a>. For readiness and profile conflicts, use <a href="troubleshooting.html">Troubleshoot a call</a>.</p>
+<h2 id="after-the-call">After the call</h2>
+<p>The browser normally closes after 600 idle seconds. <code>CHATGPT_WEB_IDLE_CLOSE_SECONDS=0</code> keeps it open; an active call or startup postpones closing. The profile on disk remains available for later sessions.</p>
+<p>Multiple MCP clients can share this dedicated profile through the local worker and use separate tabs. Calls within one ChatGPT client are queued. Use separate conversations for concurrent work: another active call using the same selected conversation receives a busy error. See <a href="../explanation/architecture.html">How the server and browser workers fit together</a> for the state boundaries.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/index.ts</code></li><li><code>src/config.ts</code></li><li><code>src/backends/chatgptClient.ts</code></li><li><code>src/backends/chatgptWeb.ts</code></li><li><code>src/backends/chatgptWorker.ts</code></li><li><code>scripts/web-session-test.mjs</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/chatgpt-workflow.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

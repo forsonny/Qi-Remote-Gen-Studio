@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Edit canonical Markdown, regenerate the machine exports and static website, and check the result.">
+<title>Update and rebuild the documentation | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html" aria-current="page">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><h1 id="update-and-rebuild-the-documentation">Update and rebuild the documentation</h1>
+<p>Edit the Markdown pages and configuration, then regenerate the JSON, YAML, and HTML. Run the commands below from the repository root. The documentation tooling is independent of the application's Node dependencies.</p>
+<h2 id="1-set-up-the-documentation-environment">1. Set up the documentation environment</h2>
+<p>Use Python 3.10 or newer. Create a local environment outside the tracked documentation content:</p>
+<pre><code class="language-sh">python3 -m venv .venv-docs
+</code></pre>
+<p>On macOS and Linux, install the pinned build requirements with:</p>
+<pre><code class="language-sh">.venv-docs/bin/python -m pip install -r docs/_tooling/requirements.txt
+</code></pre>
+<p>On Windows, use:</p>
+<pre><code class="language-powershell">.venv-docs/Scripts/python.exe -m pip install -r docs/_tooling/requirements.txt
+</code></pre>
+<p>The following commands use <code>python3</code> to mean a Python environment containing those requirements. Substitute the environment's executable when necessary. Do not commit the environment directory.</p>
+<h2 id="2-edit-the-canonical-page">2. Edit the canonical page</h2>
+<p>Use the page whose purpose matches the reader's need:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn through an exercise</td>
+<td><code>docs/tutorials/</code></td>
+</tr>
+<tr>
+<td>Complete a task</td>
+<td><code>docs/how-to/</code></td>
+</tr>
+<tr>
+<td>Look up an exact fact</td>
+<td><code>docs/reference/</code></td>
+</tr>
+<tr>
+<td>Understand a design or relationship</td>
+<td><code>docs/explanation/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each public page has YAML frontmatter containing <code>id</code>, <code>title</code>, <code>type</code>, <code>summary</code>, <code>audience</code>, <code>status</code>, <code>sources</code>, and <code>related</code>. Keep the ID when a title changes. Add a new Markdown path to the ordered <code>pages</code> list in <code>docs/docs.yaml</code> before expecting it in the exports or navigation.</p>
+<p>Use <code>sources</code> to identify the repository files you inspected. A source path's existence does not prove a claim. When application behavior changes, compare those claims to the changed code and recheck affected examples. The exported source hash tracks the Markdown file, so it does not automatically detect a change in application behavior.</p>
+<p>Use relative Markdown links between listed pages. Keep code samples and their expected outcomes together. Leave unrelated files and existing public URLs intact when a page needs no change.</p>
+<h2 id="3-record-the-review-status-honestly">3. Record the review status honestly</h2>
+<p>Use <code>verified</code> for content whose assertions and applicable checks have been reviewed. Use <code>needs-review</code> when an important check remains open, and state that limitation in the page. Use <code>draft</code> for unfinished content.</p>
+<p>The web-provider guides currently identify their live verification limits. A local documentation build does not establish that a signed-in website workflow works. Complete the relevant review before changing those pages' status.</p>
+<h2 id="4-validate-build-and-check-freshness">4. Validate, build, and check freshness</h2>
+<pre><code class="language-sh">python3 docs/_tooling/docs.py validate --repo .
+python3 docs/_tooling/docs.py build --repo .
+python3 docs/_tooling/docs.py build --repo . --check
+</code></pre>
+<p>Validation checks metadata, source paths, page relationships, local links, and heading fragments. It reports outstanding author-review statuses as warnings. The build creates matching manifest and full-content exports plus the static website. The final command compares expected generated bytes without modifying any files.</p>
+<p>When all included pages are verified and authoring warnings have been resolved, use <code>--strict</code> on these commands to require that state. Do not mark untested pages verified just to pass strict mode.</p>
+<p>Generated destinations are:</p>
+<ul>
+<li><code>docs/manifest.json</code> and <code>docs/manifest.yaml</code>: equivalent navigation and metadata.</li>
+<li><code>docs/content.json</code> and <code>docs/content.yaml</code>: equivalent records including complete Markdown bodies.</li>
+<li><code>docs/site/</code>: standalone HTML, local CSS/JavaScript, exports, schemas, and Markdown downloads.</li>
+</ul>
+<p>Keep <code>docs/.diataxis-generated.json</code> with the generated files. It records ownership and hashes for overwrite checks. Edit canonical Markdown or the local tooling, then rebuild; do not hand-edit generated HTML or exports.</p>
+<h2 id="5-review-the-result">5. Review the result</h2>
+<p>Open <code>docs/site/index.html</code> in a browser. Keep the complete <code>docs/site/</code> folder together. Check the affected pages, navigation, headings, downloads, search, and narrow-screen layout. Reading and navigation should work without JavaScript; search uses it.</p>
+<p>Review the repository diff. Confirm the JSON and YAML counterparts describe the same records and that private notes, credentials, output images, or account information were not added to the public page list. Source-control review is also the place to decide whether a changed application claim needs another runtime check.</p>
+<h2 id="recover-from-an-overwrite-warning">Recover from an overwrite warning</h2>
+<p>The builder refuses to replace an unowned destination or a generated file whose bytes were changed manually. Preserve and inspect that change first. Move any intentional prose change back into canonical Markdown, then restore the affected generated file from the last consistent revision and rebuild.</p>
+<p>Do not remove an uninspected directory to get past the warning. The builder removes only unchanged, obsolete files it previously generated; it preserves other files. Individual file replacements are atomic, but the whole build is not one transaction, so interrupted builds may need a review before retrying.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>docs/_tooling/docs.py</code></li><li><code>docs/_tooling/requirements.txt</code></li><li><code>docs/_tooling/schemas/page.schema.json</code></li><li><code>docs/_tooling/schemas/manifest.schema.json</code></li><li><code>docs/_tooling/schemas/content.schema.json</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/docs-maintenance.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

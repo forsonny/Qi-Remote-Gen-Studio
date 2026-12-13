@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build QRGS and register its stdio entry point with an MCP client.">
+<title>Connect an MCP client | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html" aria-current="page">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><p class="status" role="note">Documentation status: needs-review. Review the stated limitations before relying on this page.</p><h1 id="connect-an-mcp-client">Connect an MCP client</h1>
+<p>Build the server, register its absolute entry-point path, and check that your client discovers QRGS's tools. This guide follows the configuration example and implementation in QRGS 1.0.2. Registration in a real MCP client was not exercised during this documentation pass.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>Use Node.js 20 or newer, npm, Git, and an MCP client that supports local stdio servers. Confirm the runtime with <code>node --version</code>. Browser-backed generation also needs the browser and account setup described in the relevant backend guide.</p>
+<h2 id="1-build-the-checkout">1. Build the checkout</h2>
+<p>Clone the repository:</p>
+<pre><code class="language-sh">git clone https://github.com/forsonny/Qi-Remote-Gen-Studio.git qrgs
+cd qrgs
+npm ci
+npm run build
+</code></pre>
+<p>Run subsequent project commands from this directory. A successful build creates <code>dist/index.js</code>. The package's <code>qrgs</code> executable points to that same entry point.</p>
+<p>The server communicates over standard input and standard output. It does not launch an application window or serve an HTTP dashboard when you run <code>node dist/index.js</code>. Your MCP client starts the process and exchanges MCP messages with it. Startup messages and configuration warnings go to standard error.</p>
+<h2 id="2-register-the-server">2. Register the server</h2>
+<p>For clients that accept a <code>mcpServers</code> JSON configuration, use this entry and replace the example path with the absolute path to your checkout:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;qrgs&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/absolute/path/to/qrgs/dist/index.js&quot;],
+      &quot;env&quot;: {
+        &quot;QRGS_BACKEND&quot;: &quot;chatgpt-web&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p>On Windows, forward slashes keep the JSON path readable, for example <code>C:/projects/qrgs/dist/index.js</code>. Use your client's current instructions to locate its configuration and reload or restart the connection. Clients with a different configuration format need the same command, argument, and environment values mapped into that format.</p>
+<p>This example selects ChatGPT website generation. The application default, when no backend is configured, is <code>api</code>. Choose deliberately using <a href="choose-backend.html">Choose a backend</a>.</p>
+<p>The <code>node</code> command must be visible in the environment used by the MCP client. If it is not, use the absolute path to the intended Node executable in <code>command</code>.</p>
+<h2 id="3-check-discovery-before-generating">3. Check discovery before generating</h2>
+<p>Confirm that the client lists these five tools:</p>
+<ul>
+<li><code>generate_image</code></li>
+<li><code>backend_status</code></li>
+<li><code>browser_visibility</code></li>
+<li><code>collect_images</code></li>
+<li><code>list_generations</code></li>
+</ul>
+<p>Call <code>backend_status</code> with the backend you intend to use. For the configuration above:</p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;chatgpt-web&quot;
+}
+</code></pre>
+<p>Inspect <code>server_version</code>, configuration <code>warnings</code>, and the backend's reported paths and readiness. A profile directory's existence alone does not establish a signed-in web session. Follow <a href="chatgpt-workflow.html">Use the ChatGPT backend</a> or <a href="gemini-workflow.html">Use the Gemini backend</a> to complete the appropriate setup.</p>
+<p>For an offline check of the server and MCP tool contract, follow <a href="../tutorials/local-walkthrough.html">Exercise QRGS locally</a>.</p>
+<h2 id="4-set-the-clients-tool-deadline">4. Set the client's tool deadline</h2>
+<p>QRGS accepts <code>timeout_seconds</code> on generation and collection calls. Generation defaults to 420 seconds and collection to 180 seconds. Your client's own tool deadline can end a request earlier. Configure it to accommodate the request you intend to run; the exact setting belongs to the client.</p>
+<p>For web backends, startup, sign-in waits, and time waiting behind another call can consume the request budget. Sending a larger server timeout does not automatically change a shorter client timeout. See <a href="../reference/mcp-tools.html">Tool reference</a> for bounds and backend-specific limitations.</p>
+<h2 id="optional-use-the-package-executable">Optional: use the package executable</h2>
+<p>After building, <code>npm install -g .</code> installs the checkout's package and exposes <code>qrgs</code> through npm's global executable directory. This changes your global npm installation and requires that directory on the client's executable search path. You can then register <code>qrgs</code> as the command with no entry-point argument.</p>
+<p>Using <code>node</code> with an absolute <code>dist/index.js</code> path avoids a global installation and ties the client to the checkout you built. Rebuild after changing TypeScript source and restart the affected MCP connection.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>package.json</code></li><li><code>package-lock.json</code></li><li><code>mcp_config.example.json</code></li><li><code>src/index.ts</code></li><li><code>src/config.ts</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/connect-client.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

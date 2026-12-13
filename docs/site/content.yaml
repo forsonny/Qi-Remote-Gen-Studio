@@ -1,0 +1,2481 @@
+schema_version: '1.0'
+project:
+  name: Qi Remote Gen Studio
+  description: 'Documentation for QRGS 1.0.2: local MCP image workflows, exact interfaces, and backend
+    architecture.'
+pages:
+- id: home
+  title: Qi Remote Gen Studio documentation
+  type: index
+  summary: Learn QRGS, complete image workflows, look up its MCP contract, and understand its backend
+    design.
+  audience:
+  - users
+  - agent authors
+  - maintainers
+  status: verified
+  sources:
+  - package.json
+  - src/index.ts
+  - src/config.ts
+  - src/importChromeCookies.ts
+  - src/backends/resolve.ts
+  related:
+  - local-walkthrough
+  - connect-client
+  - choose-backend
+  - mcp-tools
+  - configuration
+  - output-files
+  - architecture
+  - docs-maintenance
+  path: index.md
+  html_path: index.html
+  source_sha256: d84d183971c7e3af818f1a4df42d058392434bb68e06984d3127a40ad6e7ed3b
+  headings:
+  - level: 1
+    text: Qi Remote Gen Studio documentation
+    id: qi-remote-gen-studio-documentation
+  - level: 2
+    text: Start with your goal
+    id: start-with-your-goal
+  - level: 2
+    text: Look up the contract
+    id: look-up-the-contract
+  - level: 2
+    text: Understand and maintain QRGS
+    id: understand-and-maintain-qrgs
+  - level: 2
+    text: Review and execution status
+    id: review-and-execution-status
+  - level: 2
+    text: Read as an agent
+    id: read-as-an-agent
+  - level: 2
+    text: Read in a browser
+    id: read-in-a-browser
+  body_markdown: '# Qi Remote Gen Studio documentation
+
+
+    Qi Remote Gen Studio (QRGS) is a local TypeScript MCP server for generating, editing, collecting,
+    and listing images. It connects to the OpenAI API, ChatGPT website, or Gemini website, saves results
+    on the server''s filesystem, and returns image paths and metadata to its MCP client.
+
+
+    These pages describe QRGS **1.0.2**, checked against application revision `54e96995bd23cbb5ef4841c73e574ac069da3319`.
+    The declared Node requirement is version 20 or newer. The optional Chrome sign-in import command requires
+    Node 22 or newer.
+
+
+    ## Start with your goal
+
+
+    | Your goal | Read |
+
+    | --- | --- |
+
+    | Learn the server and MCP result shape without a provider account | [Exercise QRGS locally](tutorials/local-walkthrough.md)
+    |
+
+    | Connect your MCP client | [Connect an MCP client](how-to/connect-client.md) |
+
+    | Select an execution path | [Choose a backend](how-to/choose-backend.md) |
+
+    | Use ChatGPT with its dedicated browser profile | [Use the ChatGPT backend](how-to/chatgpt-workflow.md)
+    |
+
+    | Use Gemini through its dedicated Chrome profile | [Use the Gemini backend](how-to/gemini-workflow.md)
+    |
+
+    | Continue an existing image conversation or recover a completed result | [Continue and collect images](how-to/continue-and-collect.md)
+    |
+
+    | Diagnose setup or generation problems | [Troubleshoot QRGS](how-to/troubleshooting.md) |
+
+
+    ## Look up the contract
+
+
+    - [MCP tools](reference/mcp-tools.md): arguments, defaults, bounds, results, warnings, and failure
+    behavior.
+
+    - [Configuration](reference/configuration.md): environment settings, legacy aliases, output roots,
+    and profiles.
+
+    - [Saved files](reference/output-files.md): filenames, metadata, listing behavior, and returned image
+    records.
+
+    - [Command line](reference/command-line.md): entry points and development commands.
+
+
+    The tool names are `generate_image`, `backend_status`, `browser_visibility`, `collect_images`, and
+    `list_generations`. They are MCP tools, not standalone shell subcommands.
+
+
+    ## Understand and maintain QRGS
+
+
+    Read [Architecture and backend lifecycle](explanation/architecture.md) for the relationship between
+    MCP clients, backend selection, shared browser workers, conversation state, and saved files.
+
+
+    For changes, follow [Local development and testing](how-to/development.md) and [Update and rebuild
+    the documentation](how-to/docs-maintenance.md).
+
+
+    ## Review and execution status
+
+
+    The documentation distinguishes implementation facts from checks requiring a live account. The build
+    and browser-free mock tests exercise local behavior. Source-reviewed guides that still need a real
+    MCP client or signed-in provider session are marked `needs-review` and state what remains unrun.
+
+
+    A successful local mock test does not establish current compatibility with the live ChatGPT or Gemini
+    website. Similarly, API `ready` means a key is configured, not that the provider accepted it. Model
+    names and request options described here are the repository''s configuration and request behavior;
+    account access and service availability remain separate checks.
+
+
+    ## Read as an agent
+
+
+    Start with `docs/manifest.json` or `docs/manifest.yaml`. Select a stable page ID using its type, summary,
+    and audience, then read that page''s complete `body_markdown` in `docs/content.json` or `docs/content.yaml`.
+    You can also read the canonical Markdown directly.
+
+
+    Records include review status, repository evidence paths, related page IDs, headings, and the SHA-256
+    of the Markdown source. JSON and YAML pairs describe the same values. A source hash identifies a documentation
+    revision; it does not certify a claim or automatically detect changed application behavior.
+
+
+    ## Read in a browser
+
+
+    Open `docs/site/index.html` and keep the complete `docs/site/` folder together. It contains HTML pages,
+    local CSS and search scripts, copies of the exports, schemas, and Markdown source downloads. Reading
+    and navigation are available before scripts run; search requires JavaScript.
+
+
+    The generated site is a local artifact. Hosting it is a separate project action.
+
+    '
+- id: local-walkthrough
+  title: Explore QRGS through a local MCP client
+  type: tutorial
+  summary: Build QRGS, discover its tools, observe readiness and errors, and verify image saving with
+    the local mock.
+  audience:
+  - first-time users
+  - contributors
+  status: verified
+  sources:
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - src/index.ts
+  - src/config.ts
+  - src/backends/api.ts
+  - scripts/smoke-test.mjs
+  related:
+  - connect-client
+  - choose-backend
+  - mcp-tools
+  - output-files
+  - development
+  path: tutorials/local-walkthrough.md
+  html_path: tutorials/local-walkthrough.html
+  source_sha256: 293fc4ced70ae40ca5ff33465a09ea735bc6cb2c27cbb822365da3bb47bf771b
+  headings:
+  - level: 1
+    text: Explore QRGS through a local MCP client
+    id: explore-qrgs-through-a-local-mcp-client
+  - level: 2
+    text: Before you begin
+    id: before-you-begin
+  - level: 2
+    text: 1. Build the server
+    id: 1-build-the-server
+  - level: 2
+    text: 2. Create a small client
+    id: 2-create-a-small-client
+  - level: 2
+    text: 3. Observe the tool boundary
+    id: 3-observe-the-tool-boundary
+  - level: 2
+    text: 4. Exercise successful image saving locally
+    id: 4-exercise-successful-image-saving-locally
+  - level: 2
+    text: Check the result
+    id: check-the-result
+  body_markdown: "# Explore QRGS through a local MCP client\n\nIn this exercise you will build the server,\
+    \ connect a small MCP client, discover the five tools, and distinguish a working connection from a\
+    \ backend that is ready to generate. You will then exercise image saving against the repository's\
+    \ local mock.\n\nThe exercise needs no provider account, API key, or browser. Dependency installation\
+    \ uses your npm registry. The MCP calls in the exercise use local processes and temporary files.\n\
+    \n## Before you begin\n\nStart with a local checkout of QRGS and a terminal in its root directory,\
+    \ where `package.json` and `src/` are located. The project declares Node.js 20 or newer. The commands\
+    \ and client example below were exercised on Linux with Node.js 24.24.0 and npm 11.21.3.\n\n## 1.\
+    \ Build the server\n\nInstall the locked dependencies and compile the TypeScript source:\n\n```sh\n\
+    npm ci --ignore-scripts\nnpm run build\n```\n\nThe build should finish with exit status zero and create\
+    \ `dist/index.js`. The `--ignore-scripts` installation was sufficient for this exercise; the build\
+    \ runs explicitly in the second command.\n\nQRGS communicates over standard input and output. Starting\
+    \ `node dist/index.js` alone leaves it waiting for an MCP client, so the next step provides one.\n\
+    \n## 2. Create a small client\n\nSave the following as a new file named `qrgs-intro.mjs` in the checkout\
+    \ root. Choose a different unused filename if that name already belongs to your work.\n\n```js\nimport\
+    \ { mkdtemp, rm } from \"node:fs/promises\";\nimport os from \"node:os\";\nimport path from \"node:path\"\
+    ;\nimport { Client } from \"@modelcontextprotocol/sdk/client/index.js\";\nimport { StdioClientTransport\
+    \ } from \"@modelcontextprotocol/sdk/client/stdio.js\";\n\nconst scratch = await mkdtemp(path.join(os.tmpdir(),\
+    \ \"qrgs-intro-\"));\nconst client = new Client({ name: \"qrgs-intro\", version: \"1.0.0\" });\nconst\
+    \ transport = new StdioClientTransport({\n  command: process.execPath,\n  args: [path.resolve(\"dist/index.js\"\
+    )],\n  env: {\n    QRGS_BACKEND: \"api\",\n    OPENAI_API_KEY: \"\",\n    QRGS_OUTPUT_DIR: path.join(scratch,\
+    \ \"images\"),\n    CHATGPT_WEB_PROFILE_DIR: path.join(scratch, \"profile\"),\n    CHATGPT_WEB_EAGER_START:\
+    \ \"0\"\n  },\n  stderr: \"pipe\"\n});\n\ntry {\n  await client.connect(transport);\n  const { tools\
+    \ } = await client.listTools();\n  console.log(\"Tools:\", tools.map(tool => tool.name).sort().join(\"\
+    , \"));\n\n  const status = await client.callTool({ name: \"backend_status\", arguments: {} });\n\
+    \  console.log(\"API ready:\", status.structuredContent.statuses[0].ready);\n\n  const attempt = await\
+    \ client.callTool({\n    name: \"generate_image\",\n    arguments: { prompt: \"A red cube\", backend:\
+    \ \"api\", return_images: \"none\" }\n  });\n  console.log(\"Tool error:\", attempt.isError === true);\n\
+    \  console.log(attempt.content.find(item => item.type === \"text\").text);\n\n  const history = await\
+    \ client.callTool({ name: \"list_generations\", arguments: {} });\n  console.log(\"Saved generations:\"\
+    , history.structuredContent.generations.length);\n} finally {\n  await client.close();\n  await rm(scratch,\
+    \ { recursive: true, force: true });\n}\n```\n\nThis client explicitly selects `api` and supplies\
+    \ an empty key. The server rejects generation before making an API request. Its output root and ChatGPT\
+    \ profile path point into a temporary directory created for this exercise.\n\n## 3. Observe the tool\
+    \ boundary\n\nRun the new client from the checkout root:\n\n```sh\nnode qrgs-intro.mjs\n```\n\nThe\
+    \ expected output is:\n\n```text\nTools: backend_status, browser_visibility, collect_images, generate_image,\
+    \ list_generations\nAPI ready: false\nTool error: true\nOPENAI_API_KEY is not set.\nSaved generations:\
+    \ 0\n```\n\nThe connection and tool discovery succeeded. The selected backend then reported that it\
+    \ lacked a required setting, and `generate_image` returned an MCP tool error. No generation was saved.\
+    \ The client closes the connection and removes only the temporary directory it created.\n\n## 4. Exercise\
+    \ successful image saving locally\n\nRun the repository's smoke suite:\n\n```sh\nnode scripts/smoke-test.mjs\n\
+    ```\n\nIt starts a loopback image endpoint, supplies a dummy key to its test clients, and returns\
+    \ fixture image data. It drives the real QRGS server through MCP and checks generated files, metadata,\
+    \ inline image responses, reference uploads, timeouts, cancellation, and history.\n\nThe suite deliberately\
+    \ waits for timeout and cancellation checks, so allow roughly a minute. A successful run prints `PASS`\
+    \ for each check and a final count with every check passed. Its temporary outputs are removed after\
+    \ the run.\n\nOne of those checks requests two images and confirms that QRGS creates `image-01.png`,\
+    \ `image-02.png`, and `metadata.json` in a generation directory. These are fixture images. This exercise\
+    \ establishes the local request and persistence path; live image quality and provider compatibility\
+    \ require separate checks.\n\nDuring the documentation check, the suite passed 26 of 30 checks. All\
+    \ local mock API generation and file checks passed. Four ChatGPT worker status or visibility checks\
+    \ failed because the execution environment returned `connect EPERM` on the worker's Unix-domain socket.\
+    \ This was a partial suite result. See [Build and test a project change](../how-to/development.md#verification-recorded-for-these-docs)\
+    \ for the exact boundary.\n\n## Check the result\n\nYou have now observed tool discovery, backend\
+    \ readiness, a controlled tool error, and the local image-saving path. Remove the `qrgs-intro.mjs`\
+    \ file you created when you no longer need it. Keep `dist/` and `node_modules/` if you plan to continue\
+    \ working with this checkout.\n\nTo connect your normal MCP client, follow [Connect an MCP client](../how-to/connect-client.md).\
+    \ Then [choose a backend](../how-to/choose-backend.md) for an actual generation workflow. Consult\
+    \ the [tool reference](../reference/mcp-tools.md) for exact parameters and the [output reference](../reference/output-files.md)\
+    \ for saved-file details.\n"
+- id: connect-client
+  title: Connect an MCP client
+  type: how-to
+  summary: Build QRGS and register its stdio entry point with an MCP client.
+  audience:
+  - users
+  - maintainers
+  status: needs-review
+  sources:
+  - package.json
+  - package-lock.json
+  - mcp_config.example.json
+  - src/index.ts
+  - src/config.ts
+  related:
+  - local-walkthrough
+  - choose-backend
+  - chatgpt-workflow
+  - gemini-workflow
+  - configuration
+  - troubleshooting
+  path: how-to/connect-client.md
+  html_path: how-to/connect-client.html
+  source_sha256: 7ad3b6a9046d5c18a6dabac13bdd9f7d6eccbd849f3f8b4ef24b82a094e30675
+  headings:
+  - level: 1
+    text: Connect an MCP client
+    id: connect-an-mcp-client
+  - level: 2
+    text: Before you begin
+    id: before-you-begin
+  - level: 2
+    text: 1. Build the checkout
+    id: 1-build-the-checkout
+  - level: 2
+    text: 2. Register the server
+    id: 2-register-the-server
+  - level: 2
+    text: 3. Check discovery before generating
+    id: 3-check-discovery-before-generating
+  - level: 2
+    text: 4. Set the client's tool deadline
+    id: 4-set-the-clients-tool-deadline
+  - level: 2
+    text: 'Optional: use the package executable'
+    id: optional-use-the-package-executable
+  body_markdown: "# Connect an MCP client\n\nBuild the server, register its absolute entry-point path,\
+    \ and check that your client discovers QRGS's tools. This guide follows the configuration example\
+    \ and implementation in QRGS 1.0.2. Registration in a real MCP client was not exercised during this\
+    \ documentation pass.\n\n## Before you begin\n\nUse Node.js 20 or newer, npm, Git, and an MCP client\
+    \ that supports local stdio servers. Confirm the runtime with `node --version`. Browser-backed generation\
+    \ also needs the browser and account setup described in the relevant backend guide.\n\n## 1. Build\
+    \ the checkout\n\nClone the repository:\n\n```sh\ngit clone https://github.com/forsonny/Qi-Remote-Gen-Studio.git\
+    \ qrgs\ncd qrgs\nnpm ci\nnpm run build\n```\n\nRun subsequent project commands from this directory.\
+    \ A successful build creates `dist/index.js`. The package's `qrgs` executable points to that same\
+    \ entry point.\n\nThe server communicates over standard input and standard output. It does not launch\
+    \ an application window or serve an HTTP dashboard when you run `node dist/index.js`. Your MCP client\
+    \ starts the process and exchanges MCP messages with it. Startup messages and configuration warnings\
+    \ go to standard error.\n\n## 2. Register the server\n\nFor clients that accept a `mcpServers` JSON\
+    \ configuration, use this entry and replace the example path with the absolute path to your checkout:\n\
+    \n```json\n{\n  \"mcpServers\": {\n    \"qrgs\": {\n      \"command\": \"node\",\n      \"args\":\
+    \ [\"/absolute/path/to/qrgs/dist/index.js\"],\n      \"env\": {\n        \"QRGS_BACKEND\": \"chatgpt-web\"\
+    \n      }\n    }\n  }\n}\n```\n\nOn Windows, forward slashes keep the JSON path readable, for example\
+    \ `C:/projects/qrgs/dist/index.js`. Use your client's current instructions to locate its configuration\
+    \ and reload or restart the connection. Clients with a different configuration format need the same\
+    \ command, argument, and environment values mapped into that format.\n\nThis example selects ChatGPT\
+    \ website generation. The application default, when no backend is configured, is `api`. Choose deliberately\
+    \ using [Choose a backend](choose-backend.md).\n\nThe `node` command must be visible in the environment\
+    \ used by the MCP client. If it is not, use the absolute path to the intended Node executable in `command`.\n\
+    \n## 3. Check discovery before generating\n\nConfirm that the client lists these five tools:\n\n-\
+    \ `generate_image`\n- `backend_status`\n- `browser_visibility`\n- `collect_images`\n- `list_generations`\n\
+    \nCall `backend_status` with the backend you intend to use. For the configuration above:\n\n```json\n\
+    {\n  \"backend\": \"chatgpt-web\"\n}\n```\n\nInspect `server_version`, configuration `warnings`, and\
+    \ the backend's reported paths and readiness. A profile directory's existence alone does not establish\
+    \ a signed-in web session. Follow [Use the ChatGPT backend](chatgpt-workflow.md) or [Use the Gemini\
+    \ backend](gemini-workflow.md) to complete the appropriate setup.\n\nFor an offline check of the server\
+    \ and MCP tool contract, follow [Exercise QRGS locally](../tutorials/local-walkthrough.md).\n\n##\
+    \ 4. Set the client's tool deadline\n\nQRGS accepts `timeout_seconds` on generation and collection\
+    \ calls. Generation defaults to 420 seconds and collection to 180 seconds. Your client's own tool\
+    \ deadline can end a request earlier. Configure it to accommodate the request you intend to run; the\
+    \ exact setting belongs to the client.\n\nFor web backends, startup, sign-in waits, and time waiting\
+    \ behind another call can consume the request budget. Sending a larger server timeout does not automatically\
+    \ change a shorter client timeout. See [Tool reference](../reference/mcp-tools.md) for bounds and\
+    \ backend-specific limitations.\n\n## Optional: use the package executable\n\nAfter building, `npm\
+    \ install -g .` installs the checkout's package and exposes `qrgs` through npm's global executable\
+    \ directory. This changes your global npm installation and requires that directory on the client's\
+    \ executable search path. You can then register `qrgs` as the command with no entry-point argument.\n\
+    \nUsing `node` with an absolute `dist/index.js` path avoids a global installation and ties the client\
+    \ to the checkout you built. Rebuild after changing TypeScript source and restart the affected MCP\
+    \ connection.\n"
+- id: choose-backend
+  title: Choose a backend
+  type: how-to
+  summary: Select API, ChatGPT, Gemini, or API-first fallback based on the request you need to run.
+  audience:
+  - users
+  - agent authors
+  status: verified
+  sources:
+  - src/config.ts
+  - src/index.ts
+  - src/backends/resolve.ts
+  - src/backends/api.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/geminiWeb.ts
+  related:
+  - connect-client
+  - configuration
+  - mcp-tools
+  - chatgpt-workflow
+  - gemini-workflow
+  - architecture
+  path: how-to/choose-backend.md
+  html_path: how-to/choose-backend.html
+  source_sha256: 13626574d73ed743124b0255433c1d2de7cded7760e0329e101337f98302fcd7
+  headings:
+  - level: 1
+    text: Choose a backend
+    id: choose-a-backend
+  - level: 2
+    text: Select the execution path
+    id: select-the-execution-path
+  - level: 2
+    text: Use the API for explicit image parameters
+    id: use-the-api-for-explicit-image-parameters
+  - level: 2
+    text: Use a web backend for a website conversation
+    id: use-a-web-backend-for-a-website-conversation
+  - level: 2
+    text: Understand the auto boundary
+    id: understand-the-auto-boundary
+  - level: 2
+    text: Interpret readiness in context
+    id: interpret-readiness-in-context
+  body_markdown: "# Choose a backend\n\nSelect a backend for the operation you want, then inspect its\
+    \ configuration before sending a generation request. The behavior below is verified against the repository\
+    \ implementation. Provider availability, account access, and live image quality were not tested.\n\
+    \n## Select the execution path\n\n| Backend | Required setup | Request behavior |\n| --- | --- | ---\
+    \ |\n| `api` | An API key available to the QRGS process as `OPENAI_API_KEY` | Sends image generation\
+    \ or image-edit requests through the OpenAI SDK. Applies `size`, `quality`, and `output_format`. |\n\
+    | `chatgpt-web` | Supported browser installation and a signed-in dedicated ChatGPT profile | Uses\
+    \ the ChatGPT website. Saves the returned image format and can continue a web conversation. |\n| `gemini-web`\
+    \ | Google Chrome and a dedicated profile signed in to Gemini | Uses Gemini through a headless worker.\
+    \ Saves downloaded images and can continue a Gemini conversation. |\n| `auto` | API configuration,\
+    \ or a usable ChatGPT setup for the fallback | Tries the API and switches to ChatGPT only for the\
+    \ backend-unavailable condition described below. |\n\nSet `QRGS_BACKEND` in the MCP server's environment\
+    \ to choose its default. An individual `generate_image` or `backend_status` call can override that\
+    \ default with `backend`.\n\n`collect_images` selects ChatGPT or Gemini from the conversation URL\
+    \ instead of the configured default. `browser_visibility` controls only the ChatGPT browser.\n\n##\
+    \ Use the API for explicit image parameters\n\nChoose `api` when the request depends on API image\
+    \ options or when you want to use the configured API endpoint directly. Configure the key through\
+    \ your client's secret or environment mechanism; do not put a real key in committed documentation\
+    \ or configuration examples.\n\nThe repository's default model setting is `gpt-image-2`. `QRGS_MODEL`\
+    \ changes the model string sent to the SDK. This setting does not prove that a particular account\
+    \ or endpoint supports that model or every requested option.\n\nFor example, this MCP argument object\
+    \ asks QRGS to pass image parameters to the API:\n\n```json\n{\n  \"prompt\": \"A blue ceramic cup\
+    \ on a plain cream background\",\n  \"backend\": \"api\",\n  \"n\": 1,\n  \"size\": \"1024x1024\"\
+    ,\n  \"quality\": \"medium\",\n  \"output_format\": \"png\",\n  \"return_images\": \"none\"\n}\n```\n\
+    \nThis is a request example, not a claim that a live generation was executed. A real call uses the\
+    \ configured provider account and its limits.\n\nIf you supply `reference_images`, QRGS uses the image\
+    \ edit endpoint. For another edit, pass local image paths again; the API has no QRGS-managed web conversation\
+    \ to continue. It reports a warning when conversation settings are ignored.\n\n## Use a web backend\
+    \ for a website conversation\n\nChoose the website explicitly and use the corresponding setup guide:\n\
+    \n- [Use the ChatGPT backend](chatgpt-workflow.md).\n- [Use the Gemini backend](gemini-workflow.md).\n\
+    \nOn both web backends, `n` caps how many generated images QRGS saves. It does not force the website\
+    \ to produce that many images. The web backends ignore API-only `size`, `quality`, and `output_format`\
+    \ arguments and report those ignored arguments in `warnings`.\n\nKeep the returned `conversation_url`\
+    \ when a later request needs the same context. Use the matching backend when continuing the conversation.\n\
+    \n## Understand the `auto` boundary\n\nThe resolver catches `BackendUnavailableError` from the API\
+    \ backend. In the current implementation, the API throws that error when `OPENAI_API_KEY` is absent.\
+    \ That condition triggers a ChatGPT request and records `fallback_from` in the returned result.\n\n\
+    Other errors, including API request failures, propagate instead of triggering the fallback. `auto`\
+    \ never selects Gemini. A configured but invalid or unusable key therefore does not make QRGS switch\
+    \ automatically to a website session.\n\nUse explicit `api` or `chatgpt-web` when you need one predictable\
+    \ path. Inspect `requested_backend`, `backend`, `fallback_from` when present, and `warnings` in the\
+    \ tool result to see what actually ran.\n\n## Interpret readiness in context\n\n`backend_status` has\
+    \ different evidence behind each backend's `ready` value. The API checks whether a nonempty key is\
+    \ configured; it does not validate that key against the provider. Web readiness depends on the backend's\
+    \ current or last checked browser state. Read the backend-specific details and warning text instead\
+    \ of treating every `ready` flag as the same kind of health check.\n\nThe [configuration reference](../reference/configuration.md)\
+    \ lists defaults, legacy aliases, and profile locations. The [architecture explanation](../explanation/architecture.md)\
+    \ describes the client and worker boundaries that affect web state.\n"
+- id: chatgpt-workflow
+  title: Generate an image through ChatGPT
+  type: how-to
+  summary: Start the dedicated ChatGPT browser, complete sign-in, generate an image, and inspect the saved
+    result.
+  audience:
+  - MCP users
+  - operators
+  status: needs-review
+  sources:
+  - src/index.ts
+  - src/config.ts
+  - src/backends/chatgptClient.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/chatgptWorker.ts
+  - scripts/web-session-test.mjs
+  related:
+  - connect-client
+  - configuration
+  - mcp-tools
+  - continue-and-collect
+  - troubleshooting
+  - architecture
+  path: how-to/chatgpt-workflow.md
+  html_path: how-to/chatgpt-workflow.html
+  source_sha256: 017ac955c87354835317a44e81090fe5f99b414bec89b3ef1b0c63b6d3269d50
+  headings:
+  - level: 1
+    text: Generate an image through ChatGPT
+    id: generate-an-image-through-chatgpt
+  - level: 2
+    text: Before you begin
+    id: before-you-begin
+  - level: 2
+    text: 1. Inspect the profile and output location
+    id: 1-inspect-the-profile-and-output-location
+  - level: 2
+    text: 2. Open the sign-in window
+    id: 2-open-the-sign-in-window
+  - level: 2
+    text: 3. Request the image
+    id: 3-request-the-image
+  - level: 2
+    text: 4. Check the saved result
+    id: 4-check-the-saved-result
+  - level: 2
+    text: After the call
+    id: after-the-call
+  body_markdown: "# Generate an image through ChatGPT\n\nUse this guide to generate an image in a dedicated\
+    \ ChatGPT browser profile and save it on the computer running QRGS. The tool arguments below describe\
+    \ the version 1.0.2 implementation. The live signed-in workflow has not been exercised for this documentation\
+    \ update.\n\n## Before you begin\n\nComplete [Connect an MCP client](connect-client.md). The computer\
+    \ running the server needs a browser that QRGS can launch and an interactive desktop for sign-in.\
+    \ The implementation first tries the installed Google Chrome channel. Its fallback supports `CHROME_PATH`\
+    \ and common Windows Chrome or Edge locations.\n\nConfigure `QRGS_BACKEND=chatgpt-web` in the MCP\
+    \ server's environment, or pass `\"backend\": \"chatgpt-web\"` in each generation call. This route\
+    \ uses the signed-in website account. No API key is required by this backend.\n\nEach JSON block below\
+    \ is the argument object for the named MCP tool, not a shell command.\n\n## 1. Inspect the profile\
+    \ and output location\n\nCall `backend_status` with:\n\n```json\n{\n  \"backend\": \"chatgpt-web\"\
+    \n}\n```\n\nRead `statuses[0].details.profile_dir` and `statuses[0].details.output_root`. Use the\
+    \ reported paths rather than guessing from the operating system. A legacy installation can retain\
+    \ an older app-data directory.\n\n`configured: true` means this backend is available in the server.\
+    \ Before the browser starts, `ready` can be false. A profile directory alone does not establish a\
+    \ signed-in, usable page.\n\n## 2. Open the sign-in window\n\nCall `browser_visibility` with:\n\n\
+    ```json\n{\n  \"action\": \"show\",\n  \"start_browser\": true\n}\n```\n\nQRGS opens the dedicated\
+    \ profile. Sign in and complete any verification in that browser window. The call can return after\
+    \ opening the window while sign-in is still pending. Inspect `browser_open` and the returned `message`;\
+    \ opening a window is not a completed readiness check.\n\nCall `backend_status` again. `ready: true`\
+    \ requires an open page, a signed-in session, and an available chat composer. If a verification check\
+    \ interrupts later work, use `browser_visibility` with `\"action\": \"show\"` and complete the check\
+    \ manually.\n\nThe `show` action keeps this browser session visible. To restore automatic hiding after\
+    \ readiness, call `browser_visibility` with `\"action\": \"hide\"`. Visibility changes last until\
+    \ the browser closes; the next launch uses `CHATGPT_HIDE_WINDOW` again. The setting defaults to enabled,\
+    \ but sign-in and verification keep the window visible when needed.\n\n## 3. Request the image\n\n\
+    Calling `generate_image` sends the prompt to the signed-in account and creates or continues a conversation\
+    \ there. For a new conversation, use:\n\n```json\n{\n  \"prompt\": \"Create an image of a blue ceramic\
+    \ cup on a plain white table.\",\n  \"backend\": \"chatgpt-web\",\n  \"conversation_mode\": \"new\"\
+    ,\n  \"n\": 1,\n  \"return_images\": \"none\",\n  \"timeout_seconds\": 420\n}\n```\n\n`n` limits how\
+    \ many generated images QRGS saves from the reply. It does not instruct the website to produce that\
+    \ many images. The website route preserves the source image format. `size`, `quality`, and `output_format`\
+    \ apply to the API backend; passing them here produces warnings that they were ignored.\n\nSet the\
+    \ MCP client's own tool timeout longer than the requested operation time, allowing for startup and\
+    \ transport overhead. The QRGS operation deadline includes waiting behind an earlier generation in\
+    \ this client, browser startup, sign-in waits, and page work. `CHATGPT_WEB_LOGIN_TIMEOUT_SECONDS`\
+    \ controls the browser's startup sign-in wait, but it does not extend a shorter generation call.\n\
+    \n## 4. Check the saved result\n\nA successful response has `status: \"saved\"`, `backend: \"chatgpt-web\"\
+    `, `output_dir`, `image_path`, an `images` array, and a `conversation_url` when the page has a conversation\
+    \ URL. The paths refer to the computer running QRGS. `return_images: \"none\"` omits inline image\
+    \ data while retaining these paths and metadata.\n\nRead `warnings` before treating the image as final.\
+    \ If an image is visible while the reply is still generating at the deadline, QRGS can save it with\
+    \ a warning that it may be a preview. A completed text-only reply, refusal, or usage-limit message\
+    \ produces an error containing the reply text.\n\nFor a follow-up or a timeout, use [Continue a conversation\
+    \ or collect its images](continue-and-collect.md). For readiness and profile conflicts, use [Troubleshoot\
+    \ a call](troubleshooting.md).\n\n## After the call\n\nThe browser normally closes after 600 idle\
+    \ seconds. `CHATGPT_WEB_IDLE_CLOSE_SECONDS=0` keeps it open; an active call or startup postpones closing.\
+    \ The profile on disk remains available for later sessions.\n\nMultiple MCP clients can share this\
+    \ dedicated profile through the local worker and use separate tabs. Calls within one ChatGPT client\
+    \ are queued. Use separate conversations for concurrent work: another active call using the same selected\
+    \ conversation receives a busy error. See [How the server and browser workers fit together](../explanation/architecture.md)\
+    \ for the state boundaries.\n"
+- id: gemini-workflow
+  title: Generate an image through Gemini
+  type: how-to
+  summary: Sign in to the dedicated Gemini profile, select the Gemini backend, and verify downloaded images.
+  audience:
+  - MCP users
+  - operators
+  status: needs-review
+  sources:
+  - src/index.ts
+  - src/config.ts
+  - src/backends/geminiWeb.ts
+  - src/backends/geminiClient.ts
+  - src/backends/geminiWorker.ts
+  - scripts/gemini-fixture-test.mjs
+  - README.md
+  related:
+  - connect-client
+  - configuration
+  - choose-backend
+  - mcp-tools
+  - continue-and-collect
+  - troubleshooting
+  - architecture
+  path: how-to/gemini-workflow.md
+  html_path: how-to/gemini-workflow.html
+  source_sha256: 53f41a0e6d52f967d8772da8049f01dd27c8391e47703355f2180a53df58fb9a
+  headings:
+  - level: 1
+    text: Generate an image through Gemini
+    id: generate-an-image-through-gemini
+  - level: 2
+    text: Before you begin
+    id: before-you-begin
+  - level: 2
+    text: 1. Obtain the correct profile path
+    id: 1-obtain-the-correct-profile-path
+  - level: 2
+    text: 2. Sign in manually
+    id: 2-sign-in-manually
+  - level: 2
+    text: 3. Generate and download an image
+    id: 3-generate-and-download-an-image
+  - level: 2
+    text: 4. Verify the result
+    id: 4-verify-the-result
+  - level: 2
+    text: Concurrency and failures
+    id: concurrency-and-failures
+  body_markdown: "# Generate an image through Gemini\n\nUse this guide to prepare the dedicated Gemini\
+    \ profile and save images through `gemini-web`. These instructions are reviewed against version 1.0.2\
+    \ source. The live signed-in workflow has not been exercised for this documentation update.\n\n##\
+    \ Before you begin\n\nComplete [Connect an MCP client](connect-client.md) and install Google Chrome\
+    \ on the computer running QRGS. The Gemini worker launches the Chrome channel in headless mode. It\
+    \ does not use the ChatGPT window controls or the ChatGPT `CHROME_PATH` fallback.\n\nSelect Gemini\
+    \ explicitly with `QRGS_BACKEND=gemini-web`, or pass `\"backend\": \"gemini-web\"` to `generate_image`.\
+    \ `auto` selects between the API and ChatGPT routes and does not select Gemini.\n\n## 1. Obtain the\
+    \ correct profile path\n\nCall `backend_status` with:\n\n```json\n{\n  \"backend\": \"gemini-web\"\
+    \n}\n```\n\nCopy `statuses[0].details.profile_dir`. The profile is derived from the QRGS app-data\
+    \ location and is separate from the ChatGPT profile. Changing `CHATGPT_WEB_PROFILE_DIR` does not move\
+    \ it.\n\nThe status has limited scope: `configured` reports whether the profile directory exists.\
+    \ Before a successful call in this server process, `ready` can remain false even after you sign in\
+    \ manually. The first operation checks the page; a directory on disk does not establish authentication.\n\
+    \n## 2. Sign in manually\n\nOpen Google Chrome in a separate window with `--user-data-dir` set to\
+    \ the exact path from the status response. Open the Gemini image page in that window:\n\nhttps://gemini.google.com/image\n\
+    \nOn Windows with Chrome installed in the standard `Program Files` location, this PowerShell example\
+    \ prompts for the observed profile directory:\n\n```powershell\n$profileDir = Read-Host \"Gemini profile\
+    \ directory from backend_status\"\n& \"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\"\
+    \ \"--user-data-dir=$profileDir\" --no-first-run --no-default-browser-check\n```\n\nOn other systems,\
+    \ use the installed Chrome executable with the same `--user-data-dir` option. Complete sign-in in\
+    \ that window, then close the window before calling QRGS so the worker can open the profile. Repeat\
+    \ this step if a later call reports that sign-in is required.\n\nThe automation targets English interface\
+    \ labels such as the composer and download menu. This is a requirement of the current selectors, not\
+    \ a guarantee that every future Gemini interface revision will work.\n\n## 3. Generate and download\
+    \ an image\n\nCall `generate_image` with the following argument object:\n\n```json\n{\n  \"prompt\"\
+    : \"Create an image of a yellow teapot on a pale blue table.\",\n  \"backend\": \"gemini-web\",\n\
+    \  \"conversation_mode\": \"new\",\n  \"n\": 1,\n  \"return_images\": \"none\",\n  \"timeout_seconds\"\
+    : 420\n}\n```\n\nThis sends the prompt to the signed-in Gemini account. The worker opens a headless\
+    \ tab and downloads images from the new response. QRGS preserves a downloaded JPEG, PNG, or WebP file;\
+    \ `size`, `quality`, and `output_format` are ignored with warnings. `n` caps the number of images\
+    \ saved from that response.\n\nFor image editing, add `reference_images` containing existing local\
+    \ PNG, JPEG, or WebP paths on the QRGS computer. Each file must be at most 50 MiB, with up to 10 files\
+    \ per call. The server uploads those references to the provider.\n\n## 4. Verify the result\n\nA saved\
+    \ response includes `status: \"saved\"`, `backend: \"gemini-web\"`, `image_path`, `images`, `output_dir`,\
+    \ and the conversation URL. Check that the listed local files exist and inspect any warnings.\n\n\
+    The conversation URL is an HTTPS Gemini app URL. Reuse the returned value exactly in a later call,\
+    \ or use `conversation_mode: \"continue\"` in the same MCP server process. An explicit URL is the\
+    \ dependable way to select a conversation after restarting the client. See [Continue a conversation\
+    \ or collect its images](continue-and-collect.md).\n\nAfter a successful call, `backend_status` records\
+    \ that sign-in succeeded on that call. It is not a fresh network sign-in check. When the client is\
+    \ busy, `ready` is false.\n\n## Concurrency and failures\n\nUse one active Gemini operation per MCP\
+    \ client. A second operation in that client is rejected as busy. Separate clients can share the profile\
+    \ through the worker and run in separate tabs, while retaining their own output directory and last\
+    \ conversation.\n\nDo not target one conversation from overlapping calls. The worker rejects the second\
+    \ active call using the same conversation URL. Its browser closes after the final active call finishes,\
+    \ while the signed-in profile remains on disk.\n\nIf the latest reply contains only text, the call\
+    \ fails instead of selecting an image from an older Gemini reply. If Chrome cannot start, check the\
+    \ installed Chrome channel and close any window still holding the dedicated profile. Use [Troubleshoot\
+    \ a call](troubleshooting.md) for the supported recovery steps.\n"
+- id: continue-and-collect
+  title: Continue a conversation or collect its images
+  type: how-to
+  summary: Refine an earlier image, recover a completed web result, and locate saved generations without
+    unnecessary new prompts.
+  audience:
+  - MCP users
+  - agent authors
+  status: needs-review
+  sources:
+  - src/index.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/geminiWeb.ts
+  - src/backends/geminiWorker.ts
+  - src/backends/resolve.ts
+  - scripts/web-fixture-test.mjs
+  - scripts/gemini-fixture-test.mjs
+  related:
+  - mcp-tools
+  - output-files
+  - chatgpt-workflow
+  - gemini-workflow
+  - troubleshooting
+  - architecture
+  path: how-to/continue-and-collect.md
+  html_path: how-to/continue-and-collect.html
+  source_sha256: 4bcb92e73590a1ac2f7cde5d795cbb593b51f8337a37eb927cf77ef8f589fbc1
+  headings:
+  - level: 1
+    text: Continue a conversation or collect its images
+    id: continue-a-conversation-or-collect-its-images
+  - level: 2
+    text: Find the previous result
+    id: find-the-previous-result
+  - level: 2
+    text: Send a follow-up in a chosen conversation
+    id: send-a-follow-up-in-a-chosen-conversation
+  - level: 2
+    text: Edit a saved image through the API
+    id: edit-a-saved-image-through-the-api
+  - level: 2
+    text: Save images without sending another prompt
+    id: save-images-without-sending-another-prompt
+  - level: 2
+    text: Recover after a timeout or cancellation
+    id: recover-after-a-timeout-or-cancellation
+  body_markdown: "# Continue a conversation or collect its images\n\nUse a returned conversation URL to\
+    \ select an existing web conversation. Use `collect_images` when the provider has already received\
+    \ the prompt and you only need to save its image. The source behavior below is reviewed for version\
+    \ 1.0.2; live signed-in continuation and collection remain unverified in this documentation update.\n\
+    \n## Find the previous result\n\nCall `list_generations` with:\n\n```json\n{\n  \"limit\": 10\n}\n\
+    ```\n\nThe result lists saved outputs in the current `output_root`, including their image paths and\
+    \ any recorded `conversation_url`. It reads local metadata and does not ask a provider to generate\
+    \ another image. The list is limited to the configured output directory, which can differ between\
+    \ clients.\n\nAn unsuccessful generation might not have a saved metadata record. For a timed-out ChatGPT\
+    \ call, check the error for a conversation URL and inspect `statuses[0].details.session.last_conversation_url`\
+    \ from `backend_status` with `\"backend\": \"chatgpt-web\"`. Gemini status uses `statuses[0].details.last_conversation_url`,\
+    \ when one has been recorded. Preserve a returned URL with the work that uses it.\n\n## Send a follow-up\
+    \ in a chosen conversation\n\nCall `generate_image` with the original web backend, the new prompt,\
+    \ and `conversation_url` set to the exact URL returned earlier. An explicit URL selects that conversation\
+    \ even when `conversation_mode` is omitted or is `new`.\n\nFor example, after a successful ChatGPT\
+    \ call in the same client, the following argument object requests a refinement of its current or last\
+    \ conversation:\n\n```json\n{\n  \"prompt\": \"Keep the composition and make the cup green.\",\n \
+    \ \"backend\": \"chatgpt-web\",\n  \"conversation_mode\": \"continue\",\n  \"return_images\": \"none\"\
+    ,\n  \"timeout_seconds\": 420\n}\n```\n\nUse `\"backend\": \"gemini-web\"` for the equivalent Gemini\
+    \ call. To select a particular earlier conversation rather than the client's remembered one, add its\
+    \ actual `conversation_url` to the argument object. Use a URL from the matching provider. Do not pass\
+    \ a Gemini URL to `auto`, which validates web conversation URLs for ChatGPT.\n\nWithout an explicit\
+    \ URL, `continue` uses the current or last conversation known to this web client. If none is available,\
+    \ the backend starts a new conversation and returns a warning. This remembered state is separate for\
+    \ each MCP client and backend. Do not rely on it surviving a client process restart.\n\nChatGPT waits\
+    \ for an earlier reply to finish before sending a follow-up. If that reply is still generating when\
+    \ the call's deadline expires, QRGS returns an error stating that the new prompt was not sent. Collect\
+    \ the earlier result before trying another follow-up.\n\n## Edit a saved image through the API\n\n\
+    The API backend does not continue website conversations. Pass the saved local image path in `reference_images`,\
+    \ together with a new prompt and `\"backend\": \"api\"`. The implementation then uses the API image-edit\
+    \ route. Conversation settings on an API call are ignored with a warning.\n\nThe same `reference_images`\
+    \ option can provide local files to either website backend. The paths must be accessible on the server's\
+    \ computer. See [MCP tool reference](../reference/mcp-tools.md) for accepted formats and limits.\n\
+    \n## Save images without sending another prompt\n\nCall `collect_images` with the following fields:\n\
+    \n| Argument | Value for this task |\n| --- | --- |\n| `conversation_url` | The exact URL returned\
+    \ by the earlier web call or included in its error |\n| `n` | Maximum number of images to save, from\
+    \ 1 to 4; default 1 |\n| `return_images` | `none` for paths and metadata, or `inline` for those fields\
+    \ plus image content |\n| `timeout_seconds` | Time allowed for this operation, from 30 to 1800 seconds;\
+    \ default 180 |\n\nThere is no `backend` argument for collection. The URL selects Gemini or ChatGPT.\
+    \ Collection opens the chosen conversation and saves images to a new output directory without submitting\
+    \ a prompt.\n\n| Conversation state | ChatGPT collection | Gemini collection |\n| --- | --- | ---\
+    \ |\n| Latest reply has images | Saves the most recent available generated images, up to `n` | Downloads\
+    \ up to `n` images from the latest reply |\n| Latest reply is still generating | Waits; if it remains\
+    \ unfinished at the deadline, returns an error asking you to collect later | Waits for the latest\
+    \ reply to finish within the operation deadline |\n| Latest completed reply has no image | May save\
+    \ the most recent earlier generated image and returns a warning | Returns an error when the latest\
+    \ reply contains text without an image |\n| No generated image is available | Returns an error | Cannot\
+    \ produce a saved result |\n\nAlways inspect `warnings` to determine whether ChatGPT collected an\
+    \ older image. Repeating collection can create another local copy; it is not a request for a new generation.\n\
+    \n## Recover after a timeout or cancellation\n\nKeep any available conversation URL and inspect the\
+    \ existing conversation before sending the prompt again. Cancelling a QRGS call stops its local work;\
+    \ the code does not establish that a provider has stopped a prompt already submitted to the website.\n\
+    \nIf ChatGPT saved an image with a preview warning, collect again after the reply finishes to obtain\
+    \ the later result. A ChatGPT timeout without an available image can create a diagnostic directory\
+    \ containing `diagnostic-timeout.png`; that directory is not a successful saved generation. For access,\
+    \ profile conflicts, and client timeout settings, use [Troubleshoot a call](troubleshooting.md).\n"
+- id: troubleshooting
+  title: Troubleshoot a call
+  type: how-to
+  summary: Use backend status, returned warnings, and specific error messages to choose a recovery step.
+  audience:
+  - MCP users
+  - operators
+  - maintainers
+  status: needs-review
+  sources:
+  - src/index.ts
+  - src/config.ts
+  - src/backends/api.ts
+  - src/backends/resolve.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/chatgptClient.ts
+  - src/backends/geminiWeb.ts
+  - src/backends/geminiWorker.ts
+  related:
+  - configuration
+  - mcp-tools
+  - output-files
+  - chatgpt-workflow
+  - gemini-workflow
+  - continue-and-collect
+  - development
+  path: how-to/troubleshooting.md
+  html_path: how-to/troubleshooting.html
+  source_sha256: 1b14a4c97fee55c9833ee1f68d741ca563227d98198fa39f2948335a8aa2e599
+  headings:
+  - level: 1
+    text: Troubleshoot a call
+    id: troubleshoot-a-call
+  - level: 2
+    text: Establish which backend handled the request
+    id: establish-which-backend-handled-the-request
+  - level: 2
+    text: Resolve browser startup and sign-in failures
+    id: resolve-browser-startup-and-sign-in-failures
+  - level: 2
+    text: Resolve busy profiles and conversations
+    id: resolve-busy-profiles-and-conversations
+  - level: 2
+    text: Resolve timeouts and image-free replies
+    id: resolve-timeouts-and-image-free-replies
+  - level: 2
+    text: Resolve input and output problems
+    id: resolve-input-and-output-problems
+  body_markdown: '# Troubleshoot a call
+
+
+    Start with the selected backend, its status, and the exact returned error. These recovery steps follow
+    version 1.0.2 code. Live provider sign-in and browser recovery have not been exercised in this documentation
+    update.
+
+
+    ## Establish which backend handled the request
+
+
+    Call `backend_status` with the backend you intended to use. Inspect `selected_backend`, `default_backend`,
+    `server_version`, top-level configuration `warnings`, and the individual `statuses` entries. A successful
+    generation also reports `requested_backend` and the actual `backend`.
+
+
+    | Observation | Check and action |
+
+    | --- | --- |
+
+    | An unexpected backend is selected | A per-call `backend` overrides the configured default. Check
+    `QRGS_BACKEND`, its legacy fallback, and any configuration warning. Restart the MCP server after changing
+    its environment. |
+
+    | `auto` returns an API error instead of using ChatGPT | Fallback happens only for `BackendUnavailableError`.
+    The implemented API route raises that error when no API key is configured. Provider errors, timeouts,
+    and rejected requests propagate without automatic fallback. |
+
+    | API status is ready but a request fails | API readiness only checks that a key value is configured.
+    It does not authenticate the key, check model access, or perform a generation. Review the returned
+    provider error. |
+
+    | Gemini status says the profile is present but is not ready | Profile existence is not a sign-in
+    check. Complete [Gemini setup](gemini-workflow.md), close the manual window, and try the intended
+    call. |
+
+
+    Do not share API keys, profile contents, or browser session data when reporting a problem. Supply
+    the version, backend, non-secret settings, and the relevant error text.
+
+
+    ## Resolve browser startup and sign-in failures
+
+
+    | Symptom | Recovery |
+
+    | --- | --- |
+
+    | ChatGPT reports that Chrome or Edge was not found | Install a browser the code can locate, or set
+    `CHROME_PATH` to its executable. Restart the MCP server. ChatGPT first tries the Chrome channel, then
+    its executable fallback. |
+
+    | Gemini reports that it cannot start | Install Google Chrome and close other windows using the dedicated
+    Gemini profile. Gemini uses the Chrome channel; the ChatGPT `CHROME_PATH` fallback does not apply.
+    |
+
+    | ChatGPT is not signed in or requests verification | Call `browser_visibility` with `"action": "show"`
+    and `"start_browser": true`, complete the required step manually, then inspect `backend_status` again.
+    |
+
+    | ChatGPT reports no usable composer | Inspect the visible page for sign-in, verification, or a changed
+    page state. A signed-in page can still lack the composer required for readiness. |
+
+    | Gemini says sign-in is required | Use the exact `profile_dir` reported for Gemini to open a separate
+    Chrome window, sign in, then close that window before retrying. |
+
+    | `browser_visibility` does not affect Gemini | That tool controls only the ChatGPT browser. Use the
+    dedicated-profile sign-in procedure for Gemini. |
+
+    | ChatGPT visibility action reports an error | Inspect `hide_error`, `show_error`, and the returned
+    visibility fields. A requested change is not proof the window changed state. |
+
+
+    For complete setup instructions, follow the [ChatGPT](chatgpt-workflow.md) or [Gemini](gemini-workflow.md)
+    guide.
+
+
+    ## Resolve busy profiles and conversations
+
+
+    | Error or situation | Recovery |
+
+    | --- | --- |
+
+    | A conversation is already in use | Wait for the other call targeting that URL to finish, or choose
+    a separate conversation for concurrent work. Both website workers protect selected active conversations.
+    |
+
+    | This Gemini client is busy | Let the current call finish. This client rejects overlapping operations
+    instead of queuing them. |
+
+    | Timed out waiting for another image generation in this session | ChatGPT queues work within a client,
+    and queue time consumes the operation deadline. Submit the next call after the earlier one finishes
+    or adjust the permitted timeout. |
+
+    | A ChatGPT profile handoff is waiting | An active QRGS owner releases the profile after its active
+    tabs finish. Allow those calls to finish; a session waiting only for sign-in can release sooner. |
+
+    | The program holding the profile did not answer the QRGS handoff request | Close the other program
+    using the dedicated profile. If an older QRGS server is holding it, restart that client. The handoff
+    code reports this when it has no acknowledgement after about 10 seconds. |
+
+
+    Use ordinary client shutdown or close the identified browser window. Do not remove an active profile
+    or its lock files as a shortcut. `browser_visibility` with `start_browser` has its own opening/handoff
+    deadline of 30 seconds.
+
+
+    ## Resolve timeouts and image-free replies
+
+
+    `generate_image` defaults to 420 seconds and `collect_images` to 180 seconds; both accept 30 through
+    1800. The MCP client''s own timeout must also allow the operation to finish. A shorter client timeout
+    can cancel the QRGS call first. Progress notifications are sent every five seconds only when the client
+    requests progress.
+
+
+    If a website received the prompt, save the conversation URL from the response, error, or available
+    backend status. Use [Continue a conversation or collect its images](continue-and-collect.md) before
+    sending the same prompt again.
+
+
+    ChatGPT reports the provider''s completed text-only reply, including detected refusal or usage-limit
+    wording, instead of treating it as an image. Gemini reports an error when the latest completed reply
+    contains text without an image. Read that reply and address its stated requirement or limit. Increasing
+    the timeout does not change a completed text-only response into an image.
+
+
+    When ChatGPT saves an image at the deadline while the response is still generating, its warning says
+    the saved image may be a preview. Collect after completion if you need the final result. When no image
+    is available at that deadline, QRGS attempts a diagnostic screenshot and includes its location in
+    the error.
+
+
+    ## Resolve input and output problems
+
+
+    | Observation | Check and action |
+
+    | --- | --- |
+
+    | A reference image is rejected | Use a real PNG, JPG, JPEG, or WebP file accessible to the QRGS process.
+    The per-file limit is 50 MiB and the list limit is 10. Use absolute paths to avoid ambiguity about
+    the server working directory. |
+
+    | A conversation URL is rejected | Reuse the exact returned URL and select the matching web backend.
+    Gemini''s accepted URL has an HTTPS Gemini app path with no appended query or fragment. `collect_images`
+    selects its backend from the URL. |
+
+    | Requested size, quality, or format did not apply | Those settings are API options. The website routes
+    return warnings for them and preserve the saved image''s actual format. |
+
+    | Image files are not on the MCP client''s computer | Returned paths belong to the machine running
+    QRGS. Check the effective `output_root` and [output-file reference](../reference/output-files.md).
+    |
+
+    | `list_generations` omits a directory | The tool reads directories with parseable `metadata.json`
+    under the current output root. A timeout diagnostic directory is not a successful generation record.
+    |
+
+    | No inline image appears in the tool response | Check `return_images`. The value `none` deliberately
+    returns paths and metadata without image content. |
+
+
+    If the issue remains, preserve a sanitized error and the affected version, then use the repository''s
+    [development checks](development.md) to separate an application regression from a live website change.
+
+    '
+- id: development
+  title: Build and test a project change
+  type: how-to
+  summary: Choose the checks for a QRGS change and distinguish local mock tests, browser fixtures, and
+    live provider tests.
+  audience:
+  - contributors
+  - maintainers
+  status: verified
+  sources:
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - scripts/smoke-test.mjs
+  - scripts/web-fixture-test.mjs
+  - scripts/web-session-test.mjs
+  - scripts/gemini-fixture-test.mjs
+  - scripts/fixture/chatgpt-fixture.mjs
+  - scripts/fixture/preload.mjs
+  - scripts/fixture/gemini.mjs
+  - scripts/live-web-test.mjs
+  - src/index.ts
+  related:
+  - local-walkthrough
+  - architecture
+  - mcp-tools
+  - configuration
+  - docs-maintenance
+  path: how-to/development.md
+  html_path: how-to/development.html
+  source_sha256: 8cf8c9b23eee7f3ad3036c9d0a4aee4b183269f48a99004a4296c796e5561259
+  headings:
+  - level: 1
+    text: Build and test a project change
+    id: build-and-test-a-project-change
+  - level: 2
+    text: Install and compile
+    id: install-and-compile
+  - level: 2
+    text: Run the checks available without Chrome
+    id: run-the-checks-available-without-chrome
+  - level: 2
+    text: Run browser fixtures when Chrome is available
+    id: run-browser-fixtures-when-chrome-is-available
+  - level: 2
+    text: Select live checks deliberately
+    id: select-live-checks-deliberately
+  - level: 2
+    text: Review the documentation impact
+    id: review-the-documentation-impact
+  - level: 2
+    text: Verification recorded for these docs
+    id: verification-recorded-for-these-docs
+  body_markdown: '# Build and test a project change
+
+
+    Use this guide after changing QRGS code or while checking a contribution. Run commands from the repository
+    root. The project declares Node.js 20 or newer and uses the dependency versions resolved in `package-lock.json`.
+
+
+    ## Install and compile
+
+
+    For a fresh checkout:
+
+
+    ```sh
+
+    npm ci --ignore-scripts
+
+    npm run typecheck
+
+    npm run build
+
+    ```
+
+
+    `typecheck` runs TypeScript with `--noEmit`. `build` compiles `src/**/*.ts` into `dist/` and emits
+    JavaScript, declarations, and source maps. The explicit build is sufficient after the installation
+    above.
+
+
+    `npm run start` runs `node dist/index.js`. It starts the stdio MCP server and waits for protocol messages;
+    it does not provide an interactive image prompt. Use an MCP client to call its tools.
+
+
+    ## Run the checks available without Chrome
+
+
+    After building, run:
+
+
+    ```sh
+
+    node scripts/smoke-test.mjs
+
+    ```
+
+
+    The smoke suite connects to the actual server over MCP stdio. Its image endpoint is a local HTTP mock,
+    and its images, reference file, and metadata live in a temporary directory. It supplies empty or dummy
+    keys and does not require a provider account.
+
+
+    The suite covers tool discovery, readiness, schema rejection, file saving, output-folder uniqueness,
+    API request fields, editing with references, inline versus metadata-only results, unavailable backends,
+    ignored conversation settings, API error behavior, timeouts, cancellation, progress notifications,
+    generation history, and configuration warnings.
+
+
+    Let it finish rather than treating the deliberate timeout check as a hung test. Require every check
+    to pass and the process to exit with status zero. Test results are printed at the end.
+
+
+    Run tests in a terminal without unrelated QRGS settings or Node preload hooks. The smoke clients inherit
+    the test process environment before applying their test overrides. In particular, a custom model or
+    eager browser startup setting can change an expected default. Do not use a production service process
+    as the test runner.
+
+
+    ## Run browser fixtures when Chrome is available
+
+
+    The complete offline test command is:
+
+
+    ```sh
+
+    npm test
+
+    ```
+
+
+    It builds first, then runs the following suites in order:
+
+
+    | Suite | What it checks | Additional requirement |
+
+    | --- | --- | --- |
+
+    | `scripts/smoke-test.mjs` | MCP contract and local mock API behavior | Loopback networking and temporary
+    file access |
+
+    | `scripts/web-fixture-test.mjs` | ChatGPT page readiness, response selection, uploads, collection,
+    cancellation, and deadlines | Google Chrome |
+
+    | `scripts/web-session-test.mjs` | ChatGPT session lifecycle, queues, idle close, multiple clients,
+    handoff, and visibility | Google Chrome |
+
+    | `scripts/gemini-fixture-test.mjs` | Gemini generation, collection, reference use, shared workers,
+    and conversation conflicts | Google Chrome |
+
+
+    The browser suites use test profiles and local fixtures. The ChatGPT fixtures route the browser''s
+    ChatGPT requests to test pages. The Gemini fixture injects a test browser environment. A passing fixture
+    run checks the assumptions represented by those fixtures; it does not establish that a live website
+    still matches them.
+
+
+    For a focused rerun after building, invoke the relevant script directly:
+
+
+    ```sh
+
+    node scripts/web-fixture-test.mjs
+
+    node scripts/web-session-test.mjs
+
+    node scripts/gemini-fixture-test.mjs
+
+    ```
+
+
+    These scripts use the Chrome channel. A shell wrapper named `chromium` is insufficient when its browser
+    binary is missing. The application''s `CHROME_PATH` setting does not replace the explicit Chrome-channel
+    launch in every fixture script.
+
+
+    ## Select live checks deliberately
+
+
+    The package also provides:
+
+
+    ```sh
+
+    npm run test:live
+
+    ```
+
+
+    This command builds the server, then uses a signed-in ChatGPT profile to send four real image prompts.
+    It creates conversations and output files and consumes the signed-in account''s service usage. Close
+    other QRGS sessions using that profile before running it. Its checks also cover collection, history,
+    and idle browser closure.
+
+
+    Run it when live ChatGPT behavior is the intended subject of the check and the account owner has authorized
+    those actions. A successful mock or fixture test does not imply a successful live run. This script
+    is not a live Gemini or live OpenAI API test.
+
+
+    ## Review the documentation impact
+
+
+    For a public behavior change, check the relevant input schema, default, returned field, error, or
+    lifecycle description in the docs. Update canonical Markdown and rebuild the exports and site using
+    [Maintain the documentation](docs-maintenance.md).
+
+
+    Use the [tool reference](../reference/mcp-tools.md) for the public MCP surface and the [configuration
+    reference](../reference/configuration.md) for environment-driven behavior. The [architecture explanation](../explanation/architecture.md)
+    identifies the source modules responsible for each layer.
+
+
+    ## Verification recorded for these docs
+
+
+    Checks ran on Linux with Node.js 24.24.0 and npm 11.21.3:
+
+
+    | Check | Observed result |
+
+    | --- | --- |
+
+    | `npm ci --ignore-scripts` | Passed |
+
+    | `npm run typecheck` | Passed |
+
+    | `npm run build` | Passed |
+
+    | Exact client example in the [local tutorial](../tutorials/local-walkthrough.md) | Passed: five tools,
+    API unavailable without a key, expected tool error, empty history |
+
+    | `node scripts/smoke-test.mjs` | 26 of 30 checks passed; four worker-related checks failed because
+    of a local socket restriction |
+
+
+    The four failed smoke checks cover automatic-backend status, browser visibility without an open browser,
+    automatic-backend model configuration, and web-setting warnings. Their underlying MCP error was `connect
+    EPERM` on the ChatGPT worker''s Unix-domain socket. The execution environment refused that local connection
+    before browser startup; the error does not establish a live-provider failure. Local mock API generation,
+    editing, persistence, timeouts, cancellation, and progress checks passed. The complete smoke suite
+    did not pass.
+
+
+    The three browser fixture suites and `npm test` as a whole were not run because no usable Chrome binary
+    was available. No live provider calls were made. The Node.js 20 minimum and Windows/macOS workflows
+    were not separately exercised during this documentation pass.
+
+    '
+- id: docs-maintenance
+  title: Update and rebuild the documentation
+  type: how-to
+  summary: Edit canonical Markdown, regenerate the machine exports and static website, and check the result.
+  audience:
+  - maintainers
+  - agents
+  status: verified
+  sources:
+  - docs/_tooling/docs.py
+  - docs/_tooling/requirements.txt
+  - docs/_tooling/schemas/page.schema.json
+  - docs/_tooling/schemas/manifest.schema.json
+  - docs/_tooling/schemas/content.schema.json
+  related:
+  - development
+  - architecture
+  - home
+  path: how-to/docs-maintenance.md
+  html_path: how-to/docs-maintenance.html
+  source_sha256: d37eb9938322f2598419176dd74a3e8763a786898c002e3aedbee383d46ed0b1
+  headings:
+  - level: 1
+    text: Update and rebuild the documentation
+    id: update-and-rebuild-the-documentation
+  - level: 2
+    text: 1. Set up the documentation environment
+    id: 1-set-up-the-documentation-environment
+  - level: 2
+    text: 2. Edit the canonical page
+    id: 2-edit-the-canonical-page
+  - level: 2
+    text: 3. Record the review status honestly
+    id: 3-record-the-review-status-honestly
+  - level: 2
+    text: 4. Validate, build, and check freshness
+    id: 4-validate-build-and-check-freshness
+  - level: 2
+    text: 5. Review the result
+    id: 5-review-the-result
+  - level: 2
+    text: Recover from an overwrite warning
+    id: recover-from-an-overwrite-warning
+  body_markdown: '# Update and rebuild the documentation
+
+
+    Edit the Markdown pages and configuration, then regenerate the JSON, YAML, and HTML. Run the commands
+    below from the repository root. The documentation tooling is independent of the application''s Node
+    dependencies.
+
+
+    ## 1. Set up the documentation environment
+
+
+    Use Python 3.10 or newer. Create a local environment outside the tracked documentation content:
+
+
+    ```sh
+
+    python3 -m venv .venv-docs
+
+    ```
+
+
+    On macOS and Linux, install the pinned build requirements with:
+
+
+    ```sh
+
+    .venv-docs/bin/python -m pip install -r docs/_tooling/requirements.txt
+
+    ```
+
+
+    On Windows, use:
+
+
+    ```powershell
+
+    .venv-docs/Scripts/python.exe -m pip install -r docs/_tooling/requirements.txt
+
+    ```
+
+
+    The following commands use `python3` to mean a Python environment containing those requirements. Substitute
+    the environment''s executable when necessary. Do not commit the environment directory.
+
+
+    ## 2. Edit the canonical page
+
+
+    Use the page whose purpose matches the reader''s need:
+
+
+    | Need | Location |
+
+    | --- | --- |
+
+    | Learn through an exercise | `docs/tutorials/` |
+
+    | Complete a task | `docs/how-to/` |
+
+    | Look up an exact fact | `docs/reference/` |
+
+    | Understand a design or relationship | `docs/explanation/` |
+
+
+    Each public page has YAML frontmatter containing `id`, `title`, `type`, `summary`, `audience`, `status`,
+    `sources`, and `related`. Keep the ID when a title changes. Add a new Markdown path to the ordered
+    `pages` list in `docs/docs.yaml` before expecting it in the exports or navigation.
+
+
+    Use `sources` to identify the repository files you inspected. A source path''s existence does not
+    prove a claim. When application behavior changes, compare those claims to the changed code and recheck
+    affected examples. The exported source hash tracks the Markdown file, so it does not automatically
+    detect a change in application behavior.
+
+
+    Use relative Markdown links between listed pages. Keep code samples and their expected outcomes together.
+    Leave unrelated files and existing public URLs intact when a page needs no change.
+
+
+    ## 3. Record the review status honestly
+
+
+    Use `verified` for content whose assertions and applicable checks have been reviewed. Use `needs-review`
+    when an important check remains open, and state that limitation in the page. Use `draft` for unfinished
+    content.
+
+
+    The web-provider guides currently identify their live verification limits. A local documentation build
+    does not establish that a signed-in website workflow works. Complete the relevant review before changing
+    those pages'' status.
+
+
+    ## 4. Validate, build, and check freshness
+
+
+    ```sh
+
+    python3 docs/_tooling/docs.py validate --repo .
+
+    python3 docs/_tooling/docs.py build --repo .
+
+    python3 docs/_tooling/docs.py build --repo . --check
+
+    ```
+
+
+    Validation checks metadata, source paths, page relationships, local links, and heading fragments.
+    It reports outstanding author-review statuses as warnings. The build creates matching manifest and
+    full-content exports plus the static website. The final command compares expected generated bytes
+    without modifying any files.
+
+
+    When all included pages are verified and authoring warnings have been resolved, use `--strict` on
+    these commands to require that state. Do not mark untested pages verified just to pass strict mode.
+
+
+    Generated destinations are:
+
+
+    - `docs/manifest.json` and `docs/manifest.yaml`: equivalent navigation and metadata.
+
+    - `docs/content.json` and `docs/content.yaml`: equivalent records including complete Markdown bodies.
+
+    - `docs/site/`: standalone HTML, local CSS/JavaScript, exports, schemas, and Markdown downloads.
+
+
+    Keep `docs/.diataxis-generated.json` with the generated files. It records ownership and hashes for
+    overwrite checks. Edit canonical Markdown or the local tooling, then rebuild; do not hand-edit generated
+    HTML or exports.
+
+
+    ## 5. Review the result
+
+
+    Open `docs/site/index.html` in a browser. Keep the complete `docs/site/` folder together. Check the
+    affected pages, navigation, headings, downloads, search, and narrow-screen layout. Reading and navigation
+    should work without JavaScript; search uses it.
+
+
+    Review the repository diff. Confirm the JSON and YAML counterparts describe the same records and that
+    private notes, credentials, output images, or account information were not added to the public page
+    list. Source-control review is also the place to decide whether a changed application claim needs
+    another runtime check.
+
+
+    ## Recover from an overwrite warning
+
+
+    The builder refuses to replace an unowned destination or a generated file whose bytes were changed
+    manually. Preserve and inspect that change first. Move any intentional prose change back into canonical
+    Markdown, then restore the affected generated file from the last consistent revision and rebuild.
+
+
+    Do not remove an uninspected directory to get past the warning. The builder removes only unchanged,
+    obsolete files it previously generated; it preserves other files. Individual file replacements are
+    atomic, but the whole build is not one transaction, so interrupted builds may need a review before
+    retrying.
+
+    '
+- id: mcp-tools
+  title: MCP tool reference
+  type: reference
+  summary: Arguments, defaults, results, and limits for the five QRGS MCP tools.
+  audience:
+  - MCP client users
+  - agent authors
+  - maintainers
+  status: verified
+  sources:
+  - src/index.ts
+  - src/config.ts
+  - src/backends/types.ts
+  - src/backends/resolve.ts
+  - src/backends/api.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/chatgptClient.ts
+  - src/backends/geminiWeb.ts
+  - scripts/smoke-test.mjs
+  related:
+  - configuration
+  - output-files
+  - connect-client
+  - choose-backend
+  - continue-and-collect
+  path: reference/mcp-tools.md
+  html_path: reference/mcp-tools.html
+  source_sha256: 2c3c6eca3d05827d3a007ab1b9691c220ba6bb853546168c1199297fb54152b6
+  headings:
+  - level: 1
+    text: MCP tool reference
+    id: mcp-tool-reference
+  - level: 2
+    text: generate_image
+    id: generate_image
+  - level: 3
+    text: Arguments
+    id: arguments
+  - level: 3
+    text: Backend-specific behavior
+    id: backend-specific-behavior
+  - level: 3
+    text: Timing and cancellation
+    id: timing-and-cancellation
+  - level: 3
+    text: Successful result
+    id: successful-result
+  - level: 3
+    text: Errors
+    id: errors
+  - level: 2
+    text: backend_status
+    id: backend_status
+  - level: 2
+    text: browser_visibility
+    id: browser_visibility
+  - level: 2
+    text: collect_images
+    id: collect_images
+  - level: 2
+    text: list_generations
+    id: list_generations
+  - level: 2
+    text: Related reference
+    id: related-reference
+  body_markdown: "# MCP tool reference\n\nQRGS 1.0.2 exposes five tools through MCP over standard input\
+    \ and output. This reference describes the checked repository implementation. Live provider availability\
+    \ and website compatibility require separate checks.\n\n| Tool | Purpose | Relevant side effects |\n\
+    | --- | --- | --- |\n| `generate_image` | Generate or edit images through the selected backend | Sends\
+    \ a provider request and writes output files |\n| `backend_status` | Inspect effective configuration\
+    \ and backend readiness | May contact the existing ChatGPT session to refresh its state |\n| `browser_visibility`\
+    \ | Inspect or change the ChatGPT browser window | May open or change a browser window |\n| `collect_images`\
+    \ | Save images from a web conversation | Opens the conversation and writes output files; sends no\
+    \ prompt |\n| `list_generations` | Read earlier saved-generation metadata | Reads the configured output\
+    \ directory |\n\nClient calls provide the tool name and its JSON arguments. The argument examples\
+    \ below are the tool arguments, rather than a complete MCP protocol envelope.\n\n## generate_image\n\
+    \n### Arguments\n\n| Argument | Type and accepted values | Default or requirement |\n| --- | --- |\
+    \ --- |\n| `prompt` | String with at least one character | Required; the schema does not trim whitespace\
+    \ |\n| `backend` | `api`, `chatgpt-web`, `gemini-web`, or `auto` | Effective `QRGS_BACKEND` configuration\
+    \ when omitted |\n| `n` | Integer from `1` through `4` | `1` |\n| `size` | String | API sends `auto`\
+    \ when omitted or empty; the QRGS schema does not enumerate provider-supported sizes |\n| `quality`\
+    \ | `low`, `medium`, `high`, or `auto` | API sends `auto` when omitted |\n| `output_format` | `png`,\
+    \ `jpeg`, or `webp` | `png` for API requests |\n| `reference_images` | Array of at most 10 nonempty\
+    \ file-path strings | No reference images |\n| `conversation_mode` | `new` or `continue` | `new` |\n\
+    | `conversation_url` | String | No explicit conversation; leading/trailing whitespace is trimmed and\
+    \ an empty value is treated as omitted |\n| `return_images` | `inline` or `none` | `inline` |\n| `timeout_seconds`\
+    \ | Integer from `30` through `1800` | `420` |\n\nExample arguments for a configured API backend:\n\
+    \n```json\n{\n  \"prompt\": \"A small red cube on a white tabletop\",\n  \"backend\": \"api\",\n \
+    \ \"n\": 1,\n  \"output_format\": \"png\",\n  \"return_images\": \"none\"\n}\n```\n\n### Backend-specific\
+    \ behavior\n\n| Setting or behavior | API | ChatGPT and Gemini web |\n| --- | --- | --- |\n| `n` |\
+    \ Number requested from the provider | Maximum number of generated images saved from the reply |\n\
+    | `size`, `quality`, `output_format` | Sent to the API | Ignored; explicitly supplied values are named\
+    \ in `warnings` |\n| Reference images | Uses the image-edit endpoint when any references are present\
+    \ | Uploads the files to the conversation |\n| Conversation settings | Ignored, with a warning when\
+    \ a URL or `continue` is supplied | Select the conversation to use |\n| Output format | Labels and\
+    \ saves the response according to the requested format | Preserves the downloaded image format |\n\
+    \nUse absolute reference-image paths visible to the QRGS process. The implementation also accepts\
+    \ relative paths and resolves them from the server's working directory. Each path must identify an\
+    \ existing file with a case-insensitive `.png`, `.jpg`, `.jpeg`, or `.webp` extension and a size no\
+    \ greater than 52,428,800 bytes (50 MiB). The shared validation checks the extension, file existence,\
+    \ and size; provider acceptance is a separate step. An empty reference array behaves like an omitted\
+    \ array.\n\nAn explicit web `conversation_url` takes precedence over `conversation_mode`. Use the\
+    \ URL returned by the matching backend. ChatGPT conversation paths contain `/c/`; Gemini conversation\
+    \ paths use `/app/` followed by an identifier. A Gemini URL requires `backend: \"gemini-web\"`; `auto`\
+    \ selects between API and ChatGPT only. The API branch discards conversation settings rather than\
+    \ continuing a web chat.\n\nWithout a URL, `conversation_mode: \"continue\"` uses the current or last\
+    \ conversation remembered by that web client. If no previous conversation is available, the backend\
+    \ starts a new one and returns a warning. See [Continue a conversation and collect results](../how-to/continue-and-collect.md)\
+    \ for the task sequence.\n\n`auto` attempts API generation first. It falls back to ChatGPT only when\
+    \ the API throws `BackendUnavailableError`; the API's current implementation uses that error when\
+    \ its API key is absent. Authentication failures, rate limits, provider errors, timeouts, and ordinary\
+    \ network errors do not trigger this fallback.\n\n### Timing and cancellation\n\nWeb backends use\
+    \ the call limit while starting, waiting for sign-in, waiting for a queued call, and generating. The\
+    \ client can cancel the MCP call; QRGS propagates its abort signal. Work already submitted to a provider\
+    \ may still produce a result in the provider's conversation.\n\nFor the API backend, `timeout_seconds`\
+    \ configures the OpenAI SDK request timeout and retries are disabled. If the provider returns an image\
+    \ URL, the later download uses a separate `fetch` without that request's timeout or abort signal.\
+    \ The implementation therefore does not enforce one deadline across every API download and disk-write\
+    \ step.\n\nDuring generation, QRGS sends progress notifications every five seconds when the request\
+    \ includes an MCP progress token. `progress` reports elapsed seconds, not a percentage or estimate\
+    \ of completion. A separate client tool timeout can end the call earlier than QRGS's configured limit.\n\
+    \n### Successful result\n\nThe MCP result includes a JSON summary in both `structuredContent` and\
+    \ its first text content block. With `return_images: \"inline\"`, additional MCP image content blocks\
+    \ contain the saved images as base64 data with their MIME types. With `none`, files are still saved\
+    \ and the result contains the summary only.\n\n| Summary field | Meaning |\n| --- | --- |\n| `status`\
+    \ | `saved` |\n| `requested_backend` | Explicit selection or effective configured selection, including\
+    \ `auto` |\n| `backend` | Backend that produced the result |\n| `fallback_from` | `api` after automatic\
+    \ fallback; otherwise absent in serialized JSON |\n| `prompt` | Prompt associated with this result\
+    \ |\n| `output_dir` | Directory containing saved image files and metadata |\n| `image_path` | Path\
+    \ of the first saved image |\n| `images` | Records containing `path` and `mimeType`; ChatGPT records\
+    \ also include image dimensions |\n| `conversation_url` | Web conversation URL when the backend supplies\
+    \ one; absent for API output |\n| `warnings` | Array of backend and ignored-parameter messages; empty\
+    \ when none apply |\n| `metadata` | Backend-specific result details |\n\nThe tool's `metadata` field\
+    \ is not a uniform copy of the saved `metadata.json`. See [Output files and metadata](output-files.md)\
+    \ for each backend's persisted fields.\n\n### Errors\n\nInvalid argument types or bounds are rejected\
+    \ by the input schema. Operational failures caught by the generation handler return `isError: true`\
+    \ and a text message. The handler appends configuration warnings to that error text when warnings\
+    \ exist.\n\nFailures include missing or unsupported reference files, a missing API key, invalid conversation\
+    \ URLs, a provider reply without images, sign-in requirements, timeouts, cancellation, and a conversation\
+    \ already in use. An error does not promise that no provider request was sent. Some ChatGPT timeouts\
+    \ include a conversation URL and a diagnostic screenshot path; use the collection guide to recover\
+    \ a completed image when possible.\n\n## backend_status\n\n| Argument | Type | Default |\n| --- |\
+    \ --- | --- |\n| `backend` | `api`, `chatgpt-web`, `gemini-web`, or `auto` | Effective configured\
+    \ backend |\n\nExample arguments:\n\n```json\n{\"backend\": \"api\"}\n```\n\nThe result contains `selected_backend`,\
+    \ `default_backend`, `server_version`, configuration `warnings`, and a `statuses` array. Each status\
+    \ has `backend`, `configured`, `ready`, and optional `message` and `details` fields. Selecting `auto`\
+    \ returns API and ChatGPT statuses, in that order. It does not include Gemini.\n\n| Backend | Meaning\
+    \ of `configured` and `ready` | Details |\n| --- | --- | --- |\n| API | Both are true when a nonempty\
+    \ API key is configured. No request validates the key, account, endpoint, or model. | `model`, `output_root`\
+    \ |\n| ChatGPT | `configured` is true. `ready` reflects an open browser with a ready signed-in chat\
+    \ page. An existing idle page may be rechecked. | Effective profile and output paths, window preference,\
+    \ login timeout, and a `session` record |\n| Gemini | `configured` reports whether the dedicated profile\
+    \ exists. `ready` requires a successful sign-in result in this process and no active call. | Effective\
+    \ profile/output paths and last conversation URL |\n\nA newly started Gemini process can report a\
+    \ profile as configured while readiness remains false until the session is checked on use. API readiness\
+    \ does not establish that the configured model name is currently available to the account.\n\n## browser_visibility\n\
+    \nThis tool controls the ChatGPT web window, regardless of the default backend. It does not control\
+    \ Gemini's headless browser.\n\n| Argument | Type and values | Default |\n| --- | --- | --- |\n| `action`\
+    \ | `show`, `hide`, `toggle`, or `status` | `status` |\n| `start_browser` | Boolean | `false` |\n\n\
+    `start_browser: true` permits starting the ChatGPT session. The call returns after opening the window;\
+    \ sign-in can still be pending. Starting the window waits up to 30 seconds for profile access. A hide\
+    \ request leaves the window visible while sign-in or verification needs attention. A show/hide preference\
+    \ applies to the current browser session; the next browser start restores the configured default.\n\
+    \nThe structured response includes `backend`, `mode`, `supported`, `requested_action`, optional `applied_action`,\
+    \ `default_hide_window`, `hide_window`, `browser_open`, `chat_ready`, `hide_ready`, `hidden`, `visible`,\
+    \ `hide_attempted`, and `message`. Window-operation details such as `hide_method`, `hide_error`, `show_method`,\
+    \ `show_error`, and `current_url` appear when available. Inspect the returned state because a requested\
+    \ window action can fail.\n\n## collect_images\n\n| Argument | Type and values | Default or requirement\
+    \ |\n| --- | --- | --- |\n| `conversation_url` | Conversation URL returned by ChatGPT or Gemini |\
+    \ Required |\n| `n` | Integer from `1` through `4` | `1` |\n| `return_images` | `inline` or `none`\
+    \ | `inline` |\n| `timeout_seconds` | Integer from `30` through `1800` | `180` |\n\nThe URL selects\
+    \ the backend; this tool has no `backend` argument. QRGS opens the conversation and saves up to `n`\
+    \ images without sending another prompt.\n\nFor ChatGPT, it waits for an active reply to finish, then\
+    \ saves the most recent generated images available. If the latest reply has no image but an earlier\
+    \ reply does, the result contains that earlier image and a warning. Gemini requires images in the\
+    \ latest reply; a text-only latest reply returns an error.\n\nSuccessful results use the same summary\
+    \ and image-block format as `generate_image`, with the selected web backend as `requested_backend`.\
+    \ The stored conversation mode is `collect`, and the prompt describes the collection operation. Each\
+    \ collection writes a new output directory. Operational failures return `isError: true` with text.\
+    \ Progress notifications use the same five-second interval when requested by the client.\n\n## list_generations\n\
+    \n| Argument | Type | Default |\n| --- | --- | --- |\n| `limit` | Integer from `1` through `100` |\
+    \ `10` |\n\nThe response contains `output_root` and `generations`. Each generation includes `output_dir`,\
+    \ `prompt`, `backend`, `created_at`, an `images` array of paths, and `conversation_url` when stored.\n\
+    \nOnly immediate child directories of the configured output root are inspected. Directories without\
+    \ readable, parseable `metadata.json` are skipped. Entries are ordered by directory name descending,\
+    \ which normally places timestamp-named directories newest first; the implementation does not sort\
+    \ `created_at` values. An unreadable or absent output root produces an empty list. The tool reads\
+    \ saved paths from metadata and does not verify that every image file still exists.\n\n## Related\
+    \ reference\n\nUse [Configuration](configuration.md) for environment defaults, [Output files and metadata](output-files.md)\
+    \ for persisted records, and [Choose a backend](../how-to/choose-backend.md) for a task-oriented decision.\n"
+- id: configuration
+  title: Configuration reference
+  type: reference
+  summary: Environment variables, precedence, profile locations, and configuration validation in QRGS.
+  audience:
+  - MCP client users
+  - maintainers
+  status: verified
+  sources:
+  - src/config.ts
+  - src/index.ts
+  - src/backends/api.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/geminiWorker.ts
+  - src/importChromeCookies.ts
+  - package.json
+  - scripts/smoke-test.mjs
+  related:
+  - mcp-tools
+  - output-files
+  - command-line
+  - connect-client
+  - choose-backend
+  path: reference/configuration.md
+  html_path: reference/configuration.html
+  source_sha256: 1674bf4fdb5cbf98b7e9a1fff6750c474fd9b3f9b0f862ebb177dbb281d16d7c
+  headings:
+  - level: 1
+    text: Configuration reference
+    id: configuration-reference
+  - level: 2
+    text: Core settings
+    id: core-settings
+  - level: 3
+    text: Legacy aliases and empty values
+    id: legacy-aliases-and-empty-values
+  - level: 2
+    text: ChatGPT browser settings
+    id: chatgpt-browser-settings
+  - level: 2
+    text: Gemini profile and browser
+    id: gemini-profile-and-browser
+  - level: 2
+    text: Default data locations
+    id: default-data-locations
+  - level: 2
+    text: Optional Chrome sign-in import setting
+    id: optional-chrome-sign-in-import-setting
+  - level: 2
+    text: Inspect effective configuration
+    id: inspect-effective-configuration
+  body_markdown: '# Configuration reference
+
+
+    QRGS reads environment variables when the server starts. Configure them in the MCP client''s server
+    entry or the environment that launches the process. Restart the server after changing a setting. The
+    current implementation has no separate QRGS configuration-file loader.
+
+
+    ## Core settings
+
+
+    | Variable | Accepted value | Default | Behavior |
+
+    | --- | --- | --- | --- |
+
+    | `QRGS_BACKEND` | `api`, `chatgpt-web`, `gemini-web`, or `auto` | `api` | Selection used when a tool
+    omits `backend` |
+
+    | `QRGS_MODEL` | Model-name string | `gpt-image-2` | Passed to the API backend only |
+
+    | `QRGS_OUTPUT_DIR` | Directory path | Platform-specific output root below | Root for saved generations
+    and `list_generations` |
+
+    | `OPENAI_API_KEY` | API credential in the server environment | Unset | Required for API generation;
+    never include an actual credential in documentation or committed client configuration |
+
+    | `OPENAI_BASE_URL` | Endpoint base URL understood by the OpenAI SDK | SDK default | Consumed by the
+    OpenAI SDK; the offline smoke suite sets it to a local mock endpoint |
+
+
+    `gpt-image-2` is the repository''s configured default string. The source does not establish current
+    provider availability, account eligibility, or which sizes a provider accepts. `backend_status` reports
+    the configured model and whether a key is present without validating them against a provider.
+
+
+    `auto` tries the API backend and falls back to ChatGPT only for an unavailable API backend. In this
+    version, the API raises that specific condition for a missing key. Gemini is selected explicitly.
+
+
+    ### Legacy aliases and empty values
+
+
+    | Primary variable | Legacy fallback |
+
+    | --- | --- |
+
+    | `QRGS_BACKEND` | `GPT_IMAGE_BACKEND` |
+
+    | `QRGS_MODEL` | `GPT_IMAGE_MODEL` |
+
+    | `QRGS_OUTPUT_DIR` | `GPT_IMAGE_OUTPUT_DIR` |
+
+
+    A legacy value applies only when the corresponding primary variable is absent. An explicitly empty
+    primary value suppresses its legacy alias, then uses the built-in default for that setting. Model
+    names and output paths are not trimmed; provide the intended value without incidental spaces.
+
+
+    Backend names are case-sensitive. An unsupported nonempty name produces a configuration warning and
+    selects `api`. A tool-level backend override is validated separately and rejects unsupported values.
+
+
+    ## ChatGPT browser settings
+
+
+    | Variable | Default | Accepted values and effect |
+
+    | --- | --- | --- |
+
+    | `CHATGPT_WEB_PROFILE_DIR` | `<app-data-root>/profile` | Directory for the dedicated ChatGPT browser
+    profile |
+
+    | `CHATGPT_WEB_LOGIN_TIMEOUT_SECONDS` | `900` | Whole seconds from `1` through `2147483`; maximum
+    wait for a started browser to reach sign-in readiness |
+
+    | `CHATGPT_HIDE_WINDOW` | `true` | Boolean; hide the ready ChatGPT window after sign-in or verification
+    has finished |
+
+    | `CHATGPT_WEB_EAGER_START` | `false` | Boolean; start the browser at server startup when the configured
+    default backend is exactly `chatgpt-web` |
+
+    | `CHATGPT_WEB_IDLE_CLOSE_SECONDS` | `600` | Whole seconds from `0` through `2147483`; `0` disables
+    idle closing |
+
+    | `CHROME_PATH` | Unset | Executable path considered by the ChatGPT fallback browser launcher |
+
+
+    Accepted true values are `1`, `true`, `yes`, and `on`. Accepted false values are `0`, `false`, `no`,
+    and `off`. Boolean parsing trims whitespace and ignores letter case. Blank numeric or boolean values
+    use their defaults. Invalid values produce warnings and use defaults. Integer values must contain
+    whole decimal digits after trimming; fractions, signs, units such as `10m`, and values outside the
+    bounds are invalid.
+
+
+    The per-call `timeout_seconds` can expire before the browser''s login limit. An eager-start setting
+    does not launch a browser when the default is `api`, `auto`, or `gemini-web`.
+
+
+    ChatGPT first attempts the normal installed Chrome channel. If that launch fails for a reason other
+    than an already-owned profile, its fallback considers `CHROME_PATH`, standard Windows Chrome locations,
+    and standard Windows Edge locations. `CHROME_PATH` does not unconditionally override a successful
+    Chrome-channel launch.
+
+
+    The `browser_visibility` tool can temporarily change the show/hide preference. The next browser start
+    restores `CHATGPT_HIDE_WINDOW`. Sign-in and verification pages remain visible when interaction is
+    required.
+
+
+    ## Gemini profile and browser
+
+
+    Gemini uses `<app-data-root>/gemini-profile`. This version provides no separate environment variable
+    for overriding that profile path. It is independent of `CHATGPT_WEB_PROFILE_DIR`.
+
+
+    The Gemini worker launches the installed Google Chrome channel in headless mode. It does not use `CHROME_PATH`
+    or the ChatGPT browser settings. Its browser closes when the final active job finishes; `CHATGPT_WEB_IDLE_CLOSE_SECONDS`
+    applies only to ChatGPT.
+
+
+    Use `backend_status` with `backend: "gemini-web"` to obtain the effective `profile_dir`. A profile
+    directory on disk does not prove that its session is signed in.
+
+
+    ## Default data locations
+
+
+    The application-data root depends on the operating system and its environment:
+
+
+    | Platform | Root for a new installation |
+
+    | --- | --- |
+
+    | Windows | `%LOCALAPPDATA%/qrgs`, falling back to `%APPDATA%/qrgs`, then the current user''s `AppData/Local/qrgs`
+    |
+
+    | macOS | `~/Library/Application Support/qrgs` |
+
+    | Linux and other platforms | `$XDG_DATA_HOME/qrgs`, falling back to `~/.local/share/qrgs` |
+
+
+    Under a new root, output files use `output/images`, the ChatGPT profile uses `profile`, and the Gemini
+    profile uses `gemini-profile`. Here `~` means the home directory returned by Node''s operating-system
+    API.
+
+
+    If a sibling `gpt-image-2-mcp` directory exists and the `qrgs` directory does not, QRGS reuses that
+    legacy application-data root. Its output path is then `output/chatgpt-images`; profiles remain below
+    the reused root. This selection happens independently in each new server process.
+
+
+    `QRGS_OUTPUT_DIR` and `CHATGPT_WEB_PROFILE_DIR` are resolved to absolute paths. Relative values are
+    interpreted from the server''s working directory. Use absolute paths in client configuration for predictable
+    results. Set `XDG_DATA_HOME` to an absolute location when using it for a custom Linux data root.
+
+
+    Changing `QRGS_OUTPUT_DIR` changes the directory read by `list_generations`. It does not move earlier
+    files into the new location.
+
+
+    ## Optional Chrome sign-in import setting
+
+
+    `CHROME_USER_DATA_DIR` selects the source Chrome user-data directory for the optional `import-chrome-cookies`
+    command. It does not select the QRGS destination profile. When omitted, the command uses the standard
+    Google Chrome user-data location for the platform.
+
+
+    The command is intended for importing the user''s own approved browser sign-in into the dedicated
+    ChatGPT profile. It requires Chrome''s consent flow and Node.js 22 or newer. See the [Command line
+    reference](command-line.md) for its scope. Regular browser sign-in remains available through the ChatGPT
+    workflow.
+
+
+    ## Inspect effective configuration
+
+
+    Call `backend_status` for the backend in question. Its top-level `warnings` array reports invalid
+    configuration values; the server also writes those warnings to standard error at startup.
+
+
+    Status details contain the effective model or profile and output paths. No status result returns the
+    API credential. API `ready: true` indicates a configured key, ChatGPT readiness reflects its browser
+    page, and Gemini readiness reflects the most recent sign-in check in that process. Their meanings
+    are described in the [MCP tool reference](mcp-tools.md).
+
+    '
+- id: output-files
+  title: Output files and metadata
+  type: reference
+  summary: Generation directory naming, image records, metadata files, and the differences between saved
+    and returned data.
+  audience:
+  - MCP client users
+  - agent authors
+  - maintainers
+  status: verified
+  sources:
+  - src/output.ts
+  - src/config.ts
+  - src/index.ts
+  - src/backends/api.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/geminiWeb.ts
+  - src/backends/types.ts
+  - scripts/smoke-test.mjs
+  related:
+  - mcp-tools
+  - configuration
+  - continue-and-collect
+  path: reference/output-files.md
+  html_path: reference/output-files.html
+  source_sha256: f2078b1bad429a356b584599af9905b7808addebd7ce402819221bc50ae591c3
+  headings:
+  - level: 1
+    text: Output files and metadata
+    id: output-files-and-metadata
+  - level: 2
+    text: Directory and image names
+    id: directory-and-image-names
+  - level: 2
+    text: Common metadata
+    id: common-metadata
+  - level: 2
+    text: API metadata
+    id: api-metadata
+  - level: 2
+    text: ChatGPT metadata
+    id: chatgpt-metadata
+  - level: 2
+    text: Gemini metadata
+    id: gemini-metadata
+  - level: 2
+    text: Collection and repeated calls
+    id: collection-and-repeated-calls
+  - level: 2
+    text: Failures and incomplete output
+    id: failures-and-incomplete-output
+  - level: 2
+    text: Related tasks
+    id: related-tasks
+  body_markdown: '# Output files and metadata
+
+
+    A saved generation or collection produces an output directory with numbered image files and a `metadata.json`
+    record. `return_images: "none"` changes the MCP response size; it does not disable file saving.
+
+
+    ## Directory and image names
+
+
+    The configured output root is reported by `backend_status` and `list_generations`. Platform defaults
+    and overrides are listed in [Configuration](configuration.md).
+
+
+    Generation directory names have the form `YYYYMMDD-HHMMSS-<prompt-slug>`. The timestamp uses the server''s
+    local time. The slug replaces runs of non-ASCII-alphanumeric characters with hyphens, removes leading
+    and trailing hyphens, lowercases the result, and limits it to 42 characters. An empty result becomes
+    `image`.
+
+
+    If that directory already exists, QRGS tries suffixes `-2`, `-3`, and so on. It creates a new directory
+    rather than replacing a previous generation. ChatGPT collection uses the slug `collected`; Gemini
+    collection derives its slug from `Collected Gemini images`.
+
+
+    | Image media type | File extension | First image name |
+
+    | --- | --- | --- |
+
+    | PNG | `.png` | `image-01.png` |
+
+    | JPEG | `.jpg` | `image-01.jpg` |
+
+    | WebP | `.webp` | `image-01.webp` |
+
+
+    Numbering starts at one and is padded to at least two digits. The API branch chooses the MIME type
+    from `output_format`; web branches save the fetched or downloaded format. Gemini checks that its download
+    has a recognized JPEG, PNG, or WebP signature. The shared file writer selects `.png` for any MIME
+    type it does not map explicitly.
+
+
+    Each image record contains `path` and `mimeType`. ChatGPT also records the browser image''s natural
+    `width` and `height`. API and Gemini output records currently contain no dimensions. Paths identify
+    files on the machine running QRGS; a remote MCP client does not gain direct filesystem access from
+    a returned path.
+
+
+    ## Common metadata
+
+
+    All successful backends write these fields to `metadata.json`:
+
+
+    | Field | Stored value |
+
+    | --- | --- |
+
+    | `backend` | `api`, `chatgpt-web`, or `gemini-web` |
+
+    | `prompt` | Original generation prompt or a description of a collection operation |
+
+    | `created_at` | UTC ISO timestamp written when the metadata is prepared |
+
+    | `images` | Saved image records |
+
+
+    The UTC `created_at` timestamp and the local-time directory name serve different purposes. Use `created_at`
+    when a consumer needs a recorded UTC time. `list_generations` orders directory names; it does not
+    sort this field.
+
+
+    ## API metadata
+
+
+    The saved API record additionally contains:
+
+
+    | Field | Meaning |
+
+    | --- | --- |
+
+    | `model` | Configured API model string |
+
+    | `request.n` | Requested image count |
+
+    | `request.size` | Size sent to the provider, including `auto` when defaulted |
+
+    | `request.quality` | Quality sent to the provider, including `auto` when defaulted |
+
+    | `request.output_format` | Requested `png`, `jpeg`, or `webp` format |
+
+    | `request.reference_images` | Array of resolved reference-image paths |
+
+    | `revised_prompts` | Nonempty revised prompts supplied by response items |
+
+    | `openai_created` | Provider response timestamp when present |
+
+    | `usage` | Provider usage data when present |
+
+
+    The tool response''s `metadata` object contains only `model`, `openai_created`, and `usage`. Other
+    saved API fields remain in the disk record. Fields whose values are undefined are omitted by JSON
+    serialization.
+
+
+    The implementation writes provider bytes to the selected output format''s file extension. It does
+    not perform an additional image conversion step.
+
+
+    ## ChatGPT metadata
+
+
+    The saved ChatGPT record additionally contains:
+
+
+    | Field | Meaning |
+
+    | --- | --- |
+
+    | `mode` | `direct-typescript-browser` |
+
+    | `conversation_mode` | Effective `new`, `continue`, or `collect` mode |
+
+    | `conversation_url` | Conversation containing the saved image |
+
+    | `reference_images` | Reference-image paths, or an empty array for collection |
+
+    | `warnings` | Warnings produced by the web backend while selecting or collecting the result |
+
+
+    The tool response''s `metadata` contains `mode`, `conversation_mode`, and `conversation_url`. The
+    prompt and image records are available in the response''s top-level summary.
+
+
+    When ChatGPT collection saves an earlier image because the latest reply has none, its saved warning
+    records that distinction. A generation''s ignored API-only parameter warnings are added by the MCP
+    handler after the backend writes `metadata.json`; read the response''s top-level `warnings` array
+    for those messages.
+
+
+    ## Gemini metadata
+
+
+    The saved Gemini record additionally contains `conversation_url`, effective `conversation_mode`, and
+    `reference_images`. The returned `metadata` object is that same Gemini record.
+
+
+    Gemini''s warnings are returned separately. For example, continuing without a remembered conversation
+    produces a warning that a new chat was started. That warning and the MCP handler''s ignored-parameter
+    warnings are not added to the saved Gemini metadata record.
+
+
+    ## Collection and repeated calls
+
+
+    `collect_images` writes a new directory even when it collects an image that was saved previously.
+    ChatGPT''s stored prompt identifies the source conversation, while Gemini uses `Collected Gemini images`.
+    Both record `conversation_mode: "collect"` and an empty reference-image array.
+
+
+    `generate_image` and `collect_images` return `image_path` for the first image and an `images` array
+    for the whole saved set. With inline return enabled, the MCP handler rereads those local files and
+    adds image content blocks to the response.
+
+
+    The tool response and a disk record can therefore differ without being inconsistent: the response
+    contains call-level fields such as `requested_backend` and `fallback_from`, while the disk record
+    holds backend-specific persisted details. The current disk schema does not store the original `auto`
+    selection or its fallback field.
+
+
+    ## Failures and incomplete output
+
+
+    Successful results have `status: "saved"`. An API image-download/write failure inside its image loop
+    removes that attempt''s output directory. A later API metadata-write failure can leave image files
+    without a usable metadata record. Gemini removes its output directory if saving or metadata creation
+    fails. ChatGPT removes the directory when exporting its images fails; a later metadata-write failure
+    can leave files behind.
+
+
+    The ChatGPT image-wait timeout path attempts to save `diagnostic-timeout.png` in a new directory and
+    returns its path in the error. That attempt does not create normal generation metadata, and screenshot
+    capture itself can fail. Other timeout paths do not necessarily create a screenshot.
+
+
+    `list_generations` skips directories without readable, parseable `metadata.json`, including a diagnostic-only
+    directory. It returns saved image paths from the metadata without checking that the files still exist.
+    Inspect the returned error and the actual files when recovering from an interrupted call.
+
+
+    ## Related tasks
+
+
+    See [Continue a conversation and collect results](../how-to/continue-and-collect.md) for recovering
+    an image after a timeout and [MCP tool reference](mcp-tools.md) for return fields and argument limits.
+
+    '
+- id: command-line
+  title: Command line and package reference
+  type: reference
+  summary: QRGS executable behavior, package scripts, runtime requirements, and the optional sign-in import
+    command.
+  audience:
+  - MCP client users
+  - maintainers
+  status: verified
+  sources:
+  - package.json
+  - src/index.ts
+  - src/importChromeCookies.ts
+  - src/config.ts
+  - scripts/live-web-test.mjs
+  related:
+  - configuration
+  - connect-client
+  - development
+  - local-walkthrough
+  path: reference/command-line.md
+  html_path: reference/command-line.html
+  source_sha256: 8b735f9ec09a46cb1478765004d0f4091fcb3bda5aa19e22f1cb8a382edfa510
+  headings:
+  - level: 1
+    text: Command line and package reference
+    id: command-line-and-package-reference
+  - level: 2
+    text: Server entry point
+    id: server-entry-point
+  - level: 2
+    text: Package scripts
+    id: package-scripts
+  - level: 2
+    text: Optional sign-in import command
+    id: optional-sign-in-import-command
+  - level: 2
+    text: Related reference
+    id: related-reference
+  body_markdown: '# Command line and package reference
+
+
+    The package name and executable name are `qrgs`. The checked package version is `1.0.2`, and its declared
+    application runtime requirement is Node.js 20 or newer. The optional Chrome sign-in import command
+    requires Node.js 22 or newer.
+
+
+    ## Server entry point
+
+
+    After building the checkout, the server entry point is:
+
+
+    ```sh
+
+    node dist/index.js
+
+    ```
+
+
+    An MCP client should normally launch that process and manage its standard input and output. The server
+    uses MCP stdio transport. Startup messages, configuration warnings, and diagnostics are written to
+    standard error. Running it in an ordinary terminal starts the MCP server; it does not provide an interactive
+    command prompt or a web server.
+
+
+    The package''s executable mapping points `qrgs` to `dist/index.js`. When a built checkout is installed
+    globally, an MCP client can launch `qrgs` with no arguments. Client configuration based on an absolute
+    path to `dist/index.js` avoids depending on a global executable lookup.
+
+
+    The entry point recognizes `import-chrome-cookies` as a special first positional argument. It does
+    not implement a general command parser or standalone `--help` and `--version` modes; other arguments
+    enter the normal MCP-server startup path.
+
+
+    On `SIGINT`, `SIGTERM`, or closure of standard input, the server asks its web clients to close and
+    exits. Startup failure writes a fatal-error message and exits with status `1`.
+
+
+    ## Package scripts
+
+
+    Run these commands from the repository root:
+
+
+    | Command | Declared behavior |
+
+    | --- | --- |
+
+    | `npm run build` | Compile TypeScript with `tsc -p tsconfig.json` |
+
+    | `npm run typecheck` | Check TypeScript with the same project and `--noEmit` |
+
+    | `npm run start` | Run the existing `dist/index.js`; this command does not build first |
+
+    | `npm test` | Build, then run smoke, ChatGPT page-fixture, ChatGPT session-fixture, and Gemini fixture
+    suites in sequence |
+
+    | `npm run test:live` | Build, then run the live ChatGPT test script |
+
+    | `npm run prepack` | Build; npm also invokes this lifecycle script when packing the package |
+
+
+    The fixture suites use local test pages. The browser fixture suites require Google Chrome. The live
+    test script sends real prompts using a signed-in ChatGPT profile, so it is a separate operation from
+    offline verification. See [Development and testing](../how-to/development.md) for commands appropriate
+    to each environment.
+
+
+    The package allowlist includes `dist`, the QRGS SVG asset, `README.md`, and `mcp_config.example.json`.
+    The repository documentation folder is maintained with the checkout and is not included by the current
+    package allowlist.
+
+
+    ## Optional sign-in import command
+
+
+    The supported command name is:
+
+
+    ```sh
+
+    node dist/index.js import-chrome-cookies
+
+    ```
+
+
+    It imports the user''s own approved Chrome sign-in into the dedicated QRGS ChatGPT profile. The operation
+    requires a Chrome session that supports user-approved remote debugging and the user''s acceptance
+    of Chrome''s connection prompt. Node.js 22 or newer supplies the global WebSocket used by this command.
+
+
+    `CHROME_USER_DATA_DIR` selects the user''s source Chrome directory when it differs from the platform
+    default. `CHATGPT_WEB_PROFILE_DIR` selects the QRGS destination through normal configuration. The
+    operation copies only cookies for the ChatGPT and OpenAI domains and then checks whether the imported
+    session is signed in. Its console report distinguishes a verified sign-in from an import whose sign-in
+    could not be verified.
+
+
+    The command exits with status `0` after its import procedure completes, including when it cannot verify
+    the resulting sign-in. An import error is written to standard error and exits with status `1`. A browser
+    window requiring sign-in can also be opened through the normal ChatGPT workflow without using this
+    import command.
+
+
+    This reference describes the command''s implemented scope. No personal browser session or credential
+    was used to verify these documentation changes.
+
+
+    ## Related reference
+
+
+    Use [Configuration](configuration.md) for environment variables and profile paths, [Connect an MCP
+    client](../how-to/connect-client.md) for client setup, and the [Local walkthrough](../tutorials/local-walkthrough.md)
+    for a guided first check.
+
+    '
+- id: architecture
+  title: How the server and browser workers fit together
+  type: explanation
+  summary: Understand backend selection, shared browser profiles, per-client state, and the path from
+    an MCP request to local files.
+  audience:
+  - maintainers
+  - agent authors
+  - operators
+  status: verified
+  sources:
+  - src/index.ts
+  - src/config.ts
+  - src/output.ts
+  - src/backends/types.ts
+  - src/backends/resolve.ts
+  - src/backends/api.ts
+  - src/backends/chatgptClient.ts
+  - src/backends/chatgptWorker.ts
+  - src/backends/chatgptWeb.ts
+  - src/backends/geminiClient.ts
+  - src/backends/geminiWorker.ts
+  - src/backends/geminiWeb.ts
+  related:
+  - choose-backend
+  - mcp-tools
+  - configuration
+  - output-files
+  - chatgpt-workflow
+  - gemini-workflow
+  - continue-and-collect
+  - development
+  path: explanation/architecture.md
+  html_path: explanation/architecture.html
+  source_sha256: 150795e24ebe79db2cfbdf4ffdbd5e92ac87b693d8bb2b1efa264f3da8651360
+  headings:
+  - level: 1
+    text: How the server and browser workers fit together
+    id: how-the-server-and-browser-workers-fit-together
+  - level: 2
+    text: The request and result boundaries
+    id: the-request-and-result-boundaries
+  - level: 2
+    text: Backend selection is explicit and limited
+    id: backend-selection-is-explicit-and-limited
+  - level: 2
+    text: A shared profile does not mean shared client state
+    id: a-shared-profile-does-not-mean-shared-client-state
+  - level: 2
+    text: Browser lifetime and visibility differ
+    id: browser-lifetime-and-visibility-differ
+  - level: 2
+    text: Image selection and persistence
+    id: image-selection-and-persistence
+  - level: 2
+    text: Cancellation and verification limits
+    id: cancellation-and-verification-limits
+  body_markdown: '# How the server and browser workers fit together
+
+
+    QRGS presents one MCP interface over three execution routes. The server validates requests and returns
+    a common result shape, while each backend handles the provider-specific work. This account describes
+    the version 1.0.2 source structure. It does not establish live provider compatibility or claim an
+    undocumented reason for a design choice.
+
+
+    ## The request and result boundaries
+
+
+    `src/index.ts` registers five tools on a stdio MCP server. Zod schemas define their public arguments.
+    Generation validates any reference-file paths, selects a backend, passes cancellation to that backend,
+    and formats the result for the MCP client.
+
+
+    | Component | Responsibility |
+
+    | --- | --- |
+
+    | `src/index.ts` | MCP registration, argument validation, progress notifications, output response
+    formatting, and shutdown |
+
+    | `src/config.ts` | Environment settings, platform app-data locations, legacy-directory selection,
+    and configuration warnings |
+
+    | `src/backends/resolve.ts` | Construct backends and choose the requested route |
+
+    | `src/backends/api.ts` | Call the image generation or edit API and save returned images |
+
+    | ChatGPT client, worker, and browser modules | Coordinate a dedicated profile and interact with ChatGPT
+    pages |
+
+    | Gemini client, worker, and page module | Coordinate a dedicated headless Chrome profile and download
+    Gemini results |
+
+    | `src/output.ts` | Name output directories, write numbered images, and write JSON metadata |
+
+
+    The client receives a text summary and structured content. With `return_images: "inline"`, the server
+    also reads the saved files and adds MCP image content. The files are saved in either return mode;
+    suppressing inline images changes the response size, not whether an artifact exists.
+
+
+    ## Backend selection is explicit and limited
+
+
+    A per-call backend takes precedence over the configured default. `api`, `chatgpt-web`, and `gemini-web`
+    each choose one route. `auto` first calls the API route and catches only `BackendUnavailableError`
+    before selecting ChatGPT. In the current API implementation, the missing-key condition raises that
+    error. A rejected provider request or a request timeout does not trigger this fallback. Gemini is
+    selected explicitly.
+
+
+    This distinction matters because readiness means something different for each route:
+
+
+    | Backend | Meaning of reported readiness |
+
+    | --- | --- |
+
+    | API | A nonempty API key value is configured. No provider request verifies it during `status`. |
+
+    | ChatGPT | This client''s browser session has an open page with a signed-in session and a usable
+    composer. |
+
+    | Gemini | A previous call in this client succeeded, and this client is not currently busy. Profile
+    existence is reported separately. |
+
+
+    The status tools help diagnose local setup, but their fields are not interchangeable evidence of current
+    provider access.
+
+
+    ## A shared profile does not mean shared client state
+
+
+    Both web routes use a local worker associated with a dedicated profile. Separate MCP server processes
+    can reach that worker. A profile holds the website sign-in, while the client retains the output settings
+    and its selected or remembered conversation.
+
+
+    ChatGPT uses a persistent connection to its worker. The worker creates a browser-session controller
+    per connected client. Controllers sharing a profile can share an active browser and use extra tabs
+    for overlapping calls from different clients. Each controller queues its own generation and collection
+    operations. The deadline starts before that queue wait, so a queued call has less time left for page
+    work.
+
+
+    Gemini permits one active operation per client object and rejects another as busy. The worker can
+    process jobs from separate clients in separate tabs. It reserves selected conversation URLs so two
+    jobs cannot act on the same conversation simultaneously. Its Chrome context closes when the last active
+    job completes.
+
+
+    The practical consequence is that concurrency across clients should use separate conversations. An
+    explicit URL makes the target conversation clear. `conversation_mode: "continue"` without a URL depends
+    on the state remembered by that particular client, and that state is not a durable cross-client registry.
+
+
+    ## Browser lifetime and visibility differ
+
+
+    ChatGPT uses a visible browser for sign-in and can hide it after the page is ready. Verification can
+    make it visible again. Its idle timer defaults to 600 seconds, and active tabs or startup postpone
+    closing. A requested exclusive handoff waits until the current QRGS owner can release the profile.
+    The profile remains on disk after the browser closes.
+
+
+    Gemini''s normal worker runs headless and expects sign-in to have been completed beforehand in a separate
+    window using its dedicated profile. `browser_visibility` does not control that worker. Its browser
+    closes after active work, while the profile preserves the sign-in for a later launch.
+
+
+    These browser policies are separate from the MCP server process. Closing a client aborts its running
+    operations and releases its worker connection. Other active clients can finish their own work. The
+    worker coordinates browser ownership so a browser needed by active work is not closed merely because
+    another client exits.
+
+
+    ## Image selection and persistence
+
+
+    The API route sends `n` to the provider. The website routes use `n` as the maximum number of images
+    to save from page results. Their page adapters determine when a reply has completed and which displayed
+    images belong to it.
+
+
+    ChatGPT distinguishes fresh image sources from those visible before a prompt. It normally waits for
+    the reply to finish, but may save a visible image at the deadline with a preview warning. Collection
+    can select an older generated image when the latest reply has none and includes a warning about that
+    choice.
+
+
+    Gemini waits for the latest response and downloads its images through the interface. A completed text-only
+    latest response is an error. This difference is why a recovery agent must inspect the backend and
+    warnings instead of assuming collection has identical semantics everywhere.
+
+
+    Successful operations save numbered images and a `metadata.json` file in a timestamped, prompt-derived
+    directory. The common tool result exposes paths and selected metadata; the on-disk record contains
+    additional backend-specific details. `list_generations` reads those local records, so it can retrieve
+    earlier artifact information without asking a provider to generate again.
+
+
+    ## Cancellation and verification limits
+
+
+    An MCP cancellation is passed through the local transport and backend controllers. It interrupts local
+    waiting, page work, or the API request where supported. The implementation does not promise that cancelling
+    local automation reverses a prompt already accepted by a remote website.
+
+
+    The repository''s offline suites use a mock API and fixture pages to exercise contracts and page behavior.
+    Those fixtures can establish expected local behavior but cannot prove that today''s live sign-in flow,
+    account entitlements, provider limits, or website selectors still match. See [Development checks](../how-to/development.md)
+    for the available test routes and their scope.
+
+    '

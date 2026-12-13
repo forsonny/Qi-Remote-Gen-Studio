@@ -6,3 +6,5 @@ dist/
 output/
 *.tsbuildinfo
 chatgpt-image.txt
+.venv-docs/
+docs/_tooling/__pycache__/

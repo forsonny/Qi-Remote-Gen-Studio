@@ -1,0 +1,20 @@
+schema_version: "1.0"
+project:
+  name: "Qi Remote Gen Studio"
+  description: "Documentation for QRGS 1.0.2: local MCP image workflows, exact interfaces, and backend architecture."
+pages:
+  - index.md
+  - tutorials/local-walkthrough.md
+  - how-to/connect-client.md
+  - how-to/choose-backend.md
+  - how-to/chatgpt-workflow.md
+  - how-to/gemini-workflow.md
+  - how-to/continue-and-collect.md
+  - how-to/troubleshooting.md
+  - how-to/development.md
+  - how-to/docs-maintenance.md
+  - reference/mcp-tools.md
+  - reference/configuration.md
+  - reference/output-files.md
+  - reference/command-line.md
+  - explanation/architecture.md
