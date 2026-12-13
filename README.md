@@ -4,7 +4,6 @@
 [![GitHub Packages](https://img.shields.io/badge/GitHub_Packages-%40forsonny%2Fqrgs-24292f)](https://github.com/forsonny/Qi-Remote-Gen-Studio/packages)
 [![Node.js 20 or newer](https://img.shields.io/badge/Node.js-20%2B-417e38)](https://nodejs.org/en/download)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
-[![Contributors](https://img.shields.io/github/contributors/forsonny/Qi-Remote-Gen-Studio)](https://github.com/forsonny/Qi-Remote-Gen-Studio/graphs/contributors)
 
 ![Qi Remote Gen Studio (QRGS)](./assets/qrgs.svg)
 
