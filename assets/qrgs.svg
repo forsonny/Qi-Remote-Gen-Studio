@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" width="1000" height="210" role="img" aria-labelledby="title">
+  <title id="title">Qi Remote Gen Studio (QRGS)</title>
+  <rect width="1000" height="210" rx="22" fill="#101926"/>
+  <g fill="none" stroke-linecap="round" stroke-width="14">
+    <circle cx="110" cy="103" r="55" stroke="#68e5c1"/>
+    <path d="M110 103l57 57" stroke="#68e5c1"/>
+    <path d="M88 103a22 22 0 0 1 22-22" stroke="#edf6f6"/>
+  </g>
+  <circle cx="159" cy="54" r="12" fill="#ff9566" stroke="#101926" stroke-width="6"/>
+  <text x="216" y="91" font-family="Arial, sans-serif" font-weight="700" font-size="54" fill="#edf6f6">Qi Remote Gen Studio</text>
+  <text x="218" y="144" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="4" fill="#68e5c1">QRGS</text>
+  <path d="M335 123v24" stroke="#566676" stroke-width="2"/>
+  <text x="359" y="144" font-family="Arial, sans-serif" font-size="25" fill="#c0cede">Image generation and editing over MCP</text>
+</svg>

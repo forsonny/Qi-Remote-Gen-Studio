@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.chatgpt-image-mcp/
+.playwright-cli/
+.playwright-mcp/
+output/
+*.tsbuildinfo
+chatgpt-image.txt

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "qrgs-api": {
+      "command": "node",
+      "args": [
+        "/path/to/qrgs/dist/index.js"
+      ],
+      "env": {
+        "QRGS_BACKEND": "api",
+        "OPENAI_API_KEY": "YOUR_OPENAI_API_KEY"
+      }
+    },
+    "qrgs-chatgpt-web": {
+      "command": "node",
+      "args": [
+        "/path/to/qrgs/dist/index.js"
+      ],
+      "env": {
+        "QRGS_BACKEND": "chatgpt-web"
+      }
+    }
+  }
+}
