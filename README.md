@@ -17,7 +17,7 @@ The `docs/` folder includes Markdown sources, equivalent JSON/YAML indexes and f
 
 ## Quick Start
 
-Use Node.js 20 or newer. Download the `qrgs-*.tgz` file from the [latest release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/latest). From the download directory, run `npm install -g ./qrgs-1.0.3.tgz` with the filename you downloaded. Set your MCP client's command to `qrgs` with no arguments.
+Use Node.js 20 or newer. Download the `qrgs-*.tgz` file from the [latest release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/latest). From the download directory, run `npm install -g ./qrgs-1.0.4.tgz` with the filename you downloaded. Set your MCP client's command to `qrgs` with no arguments.
 
 For a source installation, clone the repository and build the server.
 

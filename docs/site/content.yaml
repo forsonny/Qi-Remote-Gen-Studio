@@ -294,7 +294,7 @@ pages:
   - troubleshooting
   path: how-to/connect-client.md
   html_path: how-to/connect-client.html
-  source_sha256: c1fc7f31b8f4b6b4cc11f86a9f087418247a45b4625821bb773051c5dc0fab29
+  source_sha256: 334996650ef9a6308be9b192a62d8addf7656e6cb54ae230deaf3a1b6786266a
   headings:
   - level: 1
     text: Connect an MCP client
@@ -327,10 +327,10 @@ pages:
     \ that supports local stdio servers. Confirm the runtime with `node --version`. Browser-backed generation\
     \ also needs the browser and account setup described in the relevant backend guide.\n\n## Install\
     \ the release\n\nTo install the compiled server globally, run this command from any directory with\
-    \ write access to npm's global installation location.\n\n```sh\nnpm install -g https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/download/v1.0.3/qrgs-1.0.3.tgz\n\
+    \ write access to npm's global installation location.\n\n```sh\nnpm install -g https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/download/v1.0.4/qrgs-1.0.4.tgz\n\
     ```\n\nFor a manual checksum check, download the archive and its `.sha256` file from the [release\
-    \ page](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3) first. Compare the archive's\
-    \ SHA-256 digest with the file. If they match, run `npm install -g ./qrgs-1.0.3.tgz` in the download\
+    \ page](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.4) first. Compare the archive's\
+    \ SHA-256 digest with the file. If they match, run `npm install -g ./qrgs-1.0.4.tgz` in the download\
     \ directory instead of using the URL.\n\nSkip the checkout step and continue with step 2. The MCP\
     \ client needs npm's global executable directory on its search path.\n\n## 1. Build the checkout\n\
     \nFor a source installation, use Git to clone the repository and build QRGS.\n\n```sh\ngit clone https://github.com/forsonny/Qi-Remote-Gen-Studio.git\
@@ -2147,7 +2147,7 @@ pages:
   - local-walkthrough
   path: reference/command-line.md
   html_path: reference/command-line.html
-  source_sha256: 01fa3d0db341771954bbddfa53e73789adf59559bb5a3307463c94b428751493
+  source_sha256: 38d96bca66f87310bb44363f61d813efc30359250528e089b1727c8b6b48e539
   headings:
   - level: 1
     text: Command line and package reference
@@ -2211,8 +2211,8 @@ pages:
     ## Distribution
 
 
-    The [v1.0.3 release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3) provides
-    the compiled npm archive `qrgs-1.0.3.tgz` and its SHA-256 checksum. See [Connect an MCP client](../how-to/connect-client.md)
+    The [v1.0.4 release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.4) provides
+    the compiled npm archive `qrgs-1.0.4.tgz` and its SHA-256 checksum. See [Connect an MCP client](../how-to/connect-client.md)
     for installation and registration.
 
 

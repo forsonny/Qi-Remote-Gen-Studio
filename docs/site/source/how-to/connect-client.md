@@ -22,10 +22,10 @@ Use Node.js 20 or newer, npm, and an MCP client that supports local stdio server
 To install the compiled server globally, run this command from any directory with write access to npm's global installation location.
 
 ```sh
-npm install -g https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/download/v1.0.3/qrgs-1.0.3.tgz
+npm install -g https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/download/v1.0.4/qrgs-1.0.4.tgz
 ```
 
-For a manual checksum check, download the archive and its `.sha256` file from the [release page](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3) first. Compare the archive's SHA-256 digest with the file. If they match, run `npm install -g ./qrgs-1.0.3.tgz` in the download directory instead of using the URL.
+For a manual checksum check, download the archive and its `.sha256` file from the [release page](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.4) first. Compare the archive's SHA-256 digest with the file. If they match, run `npm install -g ./qrgs-1.0.4.tgz` in the download directory instead of using the URL.
 
 Skip the checkout step and continue with step 2. The MCP client needs npm's global executable directory on its search path.
 

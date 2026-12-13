@@ -27,7 +27,7 @@
 <p>The entry point recognizes <code>import-chrome-cookies</code> as a special first positional argument. It does not implement a general command parser or standalone <code>--help</code> and <code>--version</code> modes; other arguments enter the normal MCP-server startup path.</p>
 <p>On <code>SIGINT</code>, <code>SIGTERM</code>, or closure of standard input, the server asks its web clients to close and exits. Startup failure writes a fatal-error message and exits with status <code>1</code>.</p>
 <h2 id="distribution">Distribution</h2>
-<p>The <a href="https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3">v1.0.3 release</a> provides the compiled npm archive <code>qrgs-1.0.3.tgz</code> and its SHA-256 checksum. See <a href="../how-to/connect-client.html">Connect an MCP client</a> for installation and registration.</p>
+<p>The <a href="https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.4">v1.0.4 release</a> provides the compiled npm archive <code>qrgs-1.0.4.tgz</code> and its SHA-256 checksum. See <a href="../how-to/connect-client.html">Connect an MCP client</a> for installation and registration.</p>
 <p>Publishing a GitHub release triggers the package workflow. It checks that the tag matches <code>v</code> followed by the package version, runs <code>npm ci</code>, sets the package name to <code>@forsonny/qrgs</code> on the runner, publishes to <a href="https://github.com/forsonny/Qi-Remote-Gen-Studio/pkgs/npm/qrgs">GitHub Packages</a>, and queries that version with <code>npm view</code>. The registry is <code>https://npm.pkg.github.com</code>.</p>
 <h2 id="package-scripts">Package scripts</h2>
 <p>Run these commands from the repository root:</p>

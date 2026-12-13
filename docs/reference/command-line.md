@@ -31,7 +31,7 @@ On `SIGINT`, `SIGTERM`, or closure of standard input, the server asks its web cl
 
 ## Distribution
 
-The [v1.0.3 release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.3) provides the compiled npm archive `qrgs-1.0.3.tgz` and its SHA-256 checksum. See [Connect an MCP client](../how-to/connect-client.md) for installation and registration.
+The [v1.0.4 release](https://github.com/forsonny/Qi-Remote-Gen-Studio/releases/tag/v1.0.4) provides the compiled npm archive `qrgs-1.0.4.tgz` and its SHA-256 checksum. See [Connect an MCP client](../how-to/connect-client.md) for installation and registration.
 
 Publishing a GitHub release triggers the package workflow. It checks that the tag matches `v` followed by the package version, runs `npm ci`, sets the package name to `@forsonny/qrgs` on the runner, publishes to [GitHub Packages](https://github.com/forsonny/Qi-Remote-Gen-Studio/pkgs/npm/qrgs), and queries that version with `npm view`. The registry is `https://npm.pkg.github.com`.
 

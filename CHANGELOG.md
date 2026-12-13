@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-13
+
 ### Added
 
 - The README and npm metadata credit Low Nam Lee as the creator of the upstream gpt-image-2-mcp project.
