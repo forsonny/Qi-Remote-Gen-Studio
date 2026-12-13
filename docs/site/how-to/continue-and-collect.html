@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Refine an earlier image, recover a completed web result, and locate saved generations without unnecessary new prompts.">
+<title>Continue a conversation or collect its images | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html" aria-current="page">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><p class="status" role="note">Documentation status: needs-review. Review the stated limitations before relying on this page.</p><h1 id="continue-a-conversation-or-collect-its-images">Continue a conversation or collect its images</h1>
+<p>Use a returned conversation URL to select an existing web conversation. Use <code>collect_images</code> when the provider has already received the prompt and you only need to save its image. The source behavior below is reviewed for version 1.0.2; live signed-in continuation and collection remain unverified in this documentation update.</p>
+<h2 id="find-the-previous-result">Find the previous result</h2>
+<p>Call <code>list_generations</code> with:</p>
+<pre><code class="language-json">{
+  &quot;limit&quot;: 10
+}
+</code></pre>
+<p>The result lists saved outputs in the current <code>output_root</code>, including their image paths and any recorded <code>conversation_url</code>. It reads local metadata and does not ask a provider to generate another image. The list is limited to the configured output directory, which can differ between clients.</p>
+<p>An unsuccessful generation might not have a saved metadata record. For a timed-out ChatGPT call, check the error for a conversation URL and inspect <code>statuses[0].details.session.last_conversation_url</code> from <code>backend_status</code> with <code>&quot;backend&quot;: &quot;chatgpt-web&quot;</code>. Gemini status uses <code>statuses[0].details.last_conversation_url</code>, when one has been recorded. Preserve a returned URL with the work that uses it.</p>
+<h2 id="send-a-follow-up-in-a-chosen-conversation">Send a follow-up in a chosen conversation</h2>
+<p>Call <code>generate_image</code> with the original web backend, the new prompt, and <code>conversation_url</code> set to the exact URL returned earlier. An explicit URL selects that conversation even when <code>conversation_mode</code> is omitted or is <code>new</code>.</p>
+<p>For example, after a successful ChatGPT call in the same client, the following argument object requests a refinement of its current or last conversation:</p>
+<pre><code class="language-json">{
+  &quot;prompt&quot;: &quot;Keep the composition and make the cup green.&quot;,
+  &quot;backend&quot;: &quot;chatgpt-web&quot;,
+  &quot;conversation_mode&quot;: &quot;continue&quot;,
+  &quot;return_images&quot;: &quot;none&quot;,
+  &quot;timeout_seconds&quot;: 420
+}
+</code></pre>
+<p>Use <code>&quot;backend&quot;: &quot;gemini-web&quot;</code> for the equivalent Gemini call. To select a particular earlier conversation rather than the client's remembered one, add its actual <code>conversation_url</code> to the argument object. Use a URL from the matching provider. Do not pass a Gemini URL to <code>auto</code>, which validates web conversation URLs for ChatGPT.</p>
+<p>Without an explicit URL, <code>continue</code> uses the current or last conversation known to this web client. If none is available, the backend starts a new conversation and returns a warning. This remembered state is separate for each MCP client and backend. Do not rely on it surviving a client process restart.</p>
+<p>ChatGPT waits for an earlier reply to finish before sending a follow-up. If that reply is still generating when the call's deadline expires, QRGS returns an error stating that the new prompt was not sent. Collect the earlier result before trying another follow-up.</p>
+<h2 id="edit-a-saved-image-through-the-api">Edit a saved image through the API</h2>
+<p>The API backend does not continue website conversations. Pass the saved local image path in <code>reference_images</code>, together with a new prompt and <code>&quot;backend&quot;: &quot;api&quot;</code>. The implementation then uses the API image-edit route. Conversation settings on an API call are ignored with a warning.</p>
+<p>The same <code>reference_images</code> option can provide local files to either website backend. The paths must be accessible on the server's computer. See <a href="../reference/mcp-tools.html">MCP tool reference</a> for accepted formats and limits.</p>
+<h2 id="save-images-without-sending-another-prompt">Save images without sending another prompt</h2>
+<p>Call <code>collect_images</code> with the following fields:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Value for this task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conversation_url</code></td>
+<td>The exact URL returned by the earlier web call or included in its error</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Maximum number of images to save, from 1 to 4; default 1</td>
+</tr>
+<tr>
+<td><code>return_images</code></td>
+<td><code>none</code> for paths and metadata, or <code>inline</code> for those fields plus image content</td>
+</tr>
+<tr>
+<td><code>timeout_seconds</code></td>
+<td>Time allowed for this operation, from 30 to 1800 seconds; default 180</td>
+</tr>
+</tbody>
+</table>
+<p>There is no <code>backend</code> argument for collection. The URL selects Gemini or ChatGPT. Collection opens the chosen conversation and saves images to a new output directory without submitting a prompt.</p>
+<table>
+<thead>
+<tr>
+<th>Conversation state</th>
+<th>ChatGPT collection</th>
+<th>Gemini collection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest reply has images</td>
+<td>Saves the most recent available generated images, up to <code>n</code></td>
+<td>Downloads up to <code>n</code> images from the latest reply</td>
+</tr>
+<tr>
+<td>Latest reply is still generating</td>
+<td>Waits; if it remains unfinished at the deadline, returns an error asking you to collect later</td>
+<td>Waits for the latest reply to finish within the operation deadline</td>
+</tr>
+<tr>
+<td>Latest completed reply has no image</td>
+<td>May save the most recent earlier generated image and returns a warning</td>
+<td>Returns an error when the latest reply contains text without an image</td>
+</tr>
+<tr>
+<td>No generated image is available</td>
+<td>Returns an error</td>
+<td>Cannot produce a saved result</td>
+</tr>
+</tbody>
+</table>
+<p>Always inspect <code>warnings</code> to determine whether ChatGPT collected an older image. Repeating collection can create another local copy; it is not a request for a new generation.</p>
+<h2 id="recover-after-a-timeout-or-cancellation">Recover after a timeout or cancellation</h2>
+<p>Keep any available conversation URL and inspect the existing conversation before sending the prompt again. Cancelling a QRGS call stops its local work; the code does not establish that a provider has stopped a prompt already submitted to the website.</p>
+<p>If ChatGPT saved an image with a preview warning, collect again after the reply finishes to obtain the later result. A ChatGPT timeout without an available image can create a diagnostic directory containing <code>diagnostic-timeout.png</code>; that directory is not a successful saved generation. For access, profile conflicts, and client timeout settings, use <a href="troubleshooting.html">Troubleshoot a call</a>.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/index.ts</code></li><li><code>src/backends/chatgptWeb.ts</code></li><li><code>src/backends/geminiWeb.ts</code></li><li><code>src/backends/geminiWorker.ts</code></li><li><code>src/backends/resolve.ts</code></li><li><code>scripts/web-fixture-test.mjs</code></li><li><code>scripts/gemini-fixture-test.mjs</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/continue-and-collect.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

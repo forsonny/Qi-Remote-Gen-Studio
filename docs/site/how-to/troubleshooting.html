@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use backend status, returned warnings, and specific error messages to choose a recovery step.">
+<title>Troubleshoot a call | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html" aria-current="page">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><p class="status" role="note">Documentation status: needs-review. Review the stated limitations before relying on this page.</p><h1 id="troubleshoot-a-call">Troubleshoot a call</h1>
+<p>Start with the selected backend, its status, and the exact returned error. These recovery steps follow version 1.0.2 code. Live provider sign-in and browser recovery have not been exercised in this documentation update.</p>
+<h2 id="establish-which-backend-handled-the-request">Establish which backend handled the request</h2>
+<p>Call <code>backend_status</code> with the backend you intended to use. Inspect <code>selected_backend</code>, <code>default_backend</code>, <code>server_version</code>, top-level configuration <code>warnings</code>, and the individual <code>statuses</code> entries. A successful generation also reports <code>requested_backend</code> and the actual <code>backend</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Check and action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An unexpected backend is selected</td>
+<td>A per-call <code>backend</code> overrides the configured default. Check <code>QRGS_BACKEND</code>, its legacy fallback, and any configuration warning. Restart the MCP server after changing its environment.</td>
+</tr>
+<tr>
+<td><code>auto</code> returns an API error instead of using ChatGPT</td>
+<td>Fallback happens only for <code>BackendUnavailableError</code>. The implemented API route raises that error when no API key is configured. Provider errors, timeouts, and rejected requests propagate without automatic fallback.</td>
+</tr>
+<tr>
+<td>API status is ready but a request fails</td>
+<td>API readiness only checks that a key value is configured. It does not authenticate the key, check model access, or perform a generation. Review the returned provider error.</td>
+</tr>
+<tr>
+<td>Gemini status says the profile is present but is not ready</td>
+<td>Profile existence is not a sign-in check. Complete <a href="gemini-workflow.html">Gemini setup</a>, close the manual window, and try the intended call.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not share API keys, profile contents, or browser session data when reporting a problem. Supply the version, backend, non-secret settings, and the relevant error text.</p>
+<h2 id="resolve-browser-startup-and-sign-in-failures">Resolve browser startup and sign-in failures</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT reports that Chrome or Edge was not found</td>
+<td>Install a browser the code can locate, or set <code>CHROME_PATH</code> to its executable. Restart the MCP server. ChatGPT first tries the Chrome channel, then its executable fallback.</td>
+</tr>
+<tr>
+<td>Gemini reports that it cannot start</td>
+<td>Install Google Chrome and close other windows using the dedicated Gemini profile. Gemini uses the Chrome channel; the ChatGPT <code>CHROME_PATH</code> fallback does not apply.</td>
+</tr>
+<tr>
+<td>ChatGPT is not signed in or requests verification</td>
+<td>Call <code>browser_visibility</code> with <code>&quot;action&quot;: &quot;show&quot;</code> and <code>&quot;start_browser&quot;: true</code>, complete the required step manually, then inspect <code>backend_status</code> again.</td>
+</tr>
+<tr>
+<td>ChatGPT reports no usable composer</td>
+<td>Inspect the visible page for sign-in, verification, or a changed page state. A signed-in page can still lack the composer required for readiness.</td>
+</tr>
+<tr>
+<td>Gemini says sign-in is required</td>
+<td>Use the exact <code>profile_dir</code> reported for Gemini to open a separate Chrome window, sign in, then close that window before retrying.</td>
+</tr>
+<tr>
+<td><code>browser_visibility</code> does not affect Gemini</td>
+<td>That tool controls only the ChatGPT browser. Use the dedicated-profile sign-in procedure for Gemini.</td>
+</tr>
+<tr>
+<td>ChatGPT visibility action reports an error</td>
+<td>Inspect <code>hide_error</code>, <code>show_error</code>, and the returned visibility fields. A requested change is not proof the window changed state.</td>
+</tr>
+</tbody>
+</table>
+<p>For complete setup instructions, follow the <a href="chatgpt-workflow.html">ChatGPT</a> or <a href="gemini-workflow.html">Gemini</a> guide.</p>
+<h2 id="resolve-busy-profiles-and-conversations">Resolve busy profiles and conversations</h2>
+<table>
+<thead>
+<tr>
+<th>Error or situation</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A conversation is already in use</td>
+<td>Wait for the other call targeting that URL to finish, or choose a separate conversation for concurrent work. Both website workers protect selected active conversations.</td>
+</tr>
+<tr>
+<td>This Gemini client is busy</td>
+<td>Let the current call finish. This client rejects overlapping operations instead of queuing them.</td>
+</tr>
+<tr>
+<td>Timed out waiting for another image generation in this session</td>
+<td>ChatGPT queues work within a client, and queue time consumes the operation deadline. Submit the next call after the earlier one finishes or adjust the permitted timeout.</td>
+</tr>
+<tr>
+<td>A ChatGPT profile handoff is waiting</td>
+<td>An active QRGS owner releases the profile after its active tabs finish. Allow those calls to finish; a session waiting only for sign-in can release sooner.</td>
+</tr>
+<tr>
+<td>The program holding the profile did not answer the QRGS handoff request</td>
+<td>Close the other program using the dedicated profile. If an older QRGS server is holding it, restart that client. The handoff code reports this when it has no acknowledgement after about 10 seconds.</td>
+</tr>
+</tbody>
+</table>
+<p>Use ordinary client shutdown or close the identified browser window. Do not remove an active profile or its lock files as a shortcut. <code>browser_visibility</code> with <code>start_browser</code> has its own opening/handoff deadline of 30 seconds.</p>
+<h2 id="resolve-timeouts-and-image-free-replies">Resolve timeouts and image-free replies</h2>
+<p><code>generate_image</code> defaults to 420 seconds and <code>collect_images</code> to 180 seconds; both accept 30 through 1800. The MCP client's own timeout must also allow the operation to finish. A shorter client timeout can cancel the QRGS call first. Progress notifications are sent every five seconds only when the client requests progress.</p>
+<p>If a website received the prompt, save the conversation URL from the response, error, or available backend status. Use <a href="continue-and-collect.html">Continue a conversation or collect its images</a> before sending the same prompt again.</p>
+<p>ChatGPT reports the provider's completed text-only reply, including detected refusal or usage-limit wording, instead of treating it as an image. Gemini reports an error when the latest completed reply contains text without an image. Read that reply and address its stated requirement or limit. Increasing the timeout does not change a completed text-only response into an image.</p>
+<p>When ChatGPT saves an image at the deadline while the response is still generating, its warning says the saved image may be a preview. Collect after completion if you need the final result. When no image is available at that deadline, QRGS attempts a diagnostic screenshot and includes its location in the error.</p>
+<h2 id="resolve-input-and-output-problems">Resolve input and output problems</h2>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Check and action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A reference image is rejected</td>
+<td>Use a real PNG, JPG, JPEG, or WebP file accessible to the QRGS process. The per-file limit is 50 MiB and the list limit is 10. Use absolute paths to avoid ambiguity about the server working directory.</td>
+</tr>
+<tr>
+<td>A conversation URL is rejected</td>
+<td>Reuse the exact returned URL and select the matching web backend. Gemini's accepted URL has an HTTPS Gemini app path with no appended query or fragment. <code>collect_images</code> selects its backend from the URL.</td>
+</tr>
+<tr>
+<td>Requested size, quality, or format did not apply</td>
+<td>Those settings are API options. The website routes return warnings for them and preserve the saved image's actual format.</td>
+</tr>
+<tr>
+<td>Image files are not on the MCP client's computer</td>
+<td>Returned paths belong to the machine running QRGS. Check the effective <code>output_root</code> and <a href="../reference/output-files.html">output-file reference</a>.</td>
+</tr>
+<tr>
+<td><code>list_generations</code> omits a directory</td>
+<td>The tool reads directories with parseable <code>metadata.json</code> under the current output root. A timeout diagnostic directory is not a successful generation record.</td>
+</tr>
+<tr>
+<td>No inline image appears in the tool response</td>
+<td>Check <code>return_images</code>. The value <code>none</code> deliberately returns paths and metadata without image content.</td>
+</tr>
+</tbody>
+</table>
+<p>If the issue remains, preserve a sanitized error and the affected version, then use the repository's <a href="development.html">development checks</a> to separate an application regression from a live website change.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/index.ts</code></li><li><code>src/config.ts</code></li><li><code>src/backends/api.ts</code></li><li><code>src/backends/resolve.ts</code></li><li><code>src/backends/chatgptWeb.ts</code></li><li><code>src/backends/chatgptClient.ts</code></li><li><code>src/backends/geminiWeb.ts</code></li><li><code>src/backends/geminiWorker.ts</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/troubleshooting.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

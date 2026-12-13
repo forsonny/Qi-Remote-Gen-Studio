@@ -4,6 +4,12 @@
 
 Generate and edit images from an MCP client using the OpenAI API, ChatGPT web, or Gemini Images. QRGS saves the files locally and returns their paths and metadata.
 
+## Documentation
+
+Start with the [project documentation](docs/index.md) for a local tutorial, task guides, complete tool and configuration references, and an explanation of the backend architecture.
+
+The `docs/` folder includes Markdown sources, equivalent JSON/YAML indexes and full-content exports, and a generated HTML site. Open `docs/site/index.html` locally to browse the site. See [documentation maintenance](docs/how-to/docs-maintenance.md) for rebuild commands and review status.
+
 ## Quick Start
 
 Use Node.js 20 or newer. For a new installation, clone the repository and build the server.

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Environment variables, precedence, profile locations, and configuration validation in QRGS.">
+<title>Configuration reference | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html" aria-current="page">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">Reference</p><h1 id="configuration-reference">Configuration reference</h1>
+<p>QRGS reads environment variables when the server starts. Configure them in the MCP client's server entry or the environment that launches the process. Restart the server after changing a setting. The current implementation has no separate QRGS configuration-file loader.</p>
+<h2 id="core-settings">Core settings</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Accepted value</th>
+<th>Default</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QRGS_BACKEND</code></td>
+<td><code>api</code>, <code>chatgpt-web</code>, <code>gemini-web</code>, or <code>auto</code></td>
+<td><code>api</code></td>
+<td>Selection used when a tool omits <code>backend</code></td>
+</tr>
+<tr>
+<td><code>QRGS_MODEL</code></td>
+<td>Model-name string</td>
+<td><code>gpt-image-2</code></td>
+<td>Passed to the API backend only</td>
+</tr>
+<tr>
+<td><code>QRGS_OUTPUT_DIR</code></td>
+<td>Directory path</td>
+<td>Platform-specific output root below</td>
+<td>Root for saved generations and <code>list_generations</code></td>
+</tr>
+<tr>
+<td><code>OPENAI_API_KEY</code></td>
+<td>API credential in the server environment</td>
+<td>Unset</td>
+<td>Required for API generation; never include an actual credential in documentation or committed client configuration</td>
+</tr>
+<tr>
+<td><code>OPENAI_BASE_URL</code></td>
+<td>Endpoint base URL understood by the OpenAI SDK</td>
+<td>SDK default</td>
+<td>Consumed by the OpenAI SDK; the offline smoke suite sets it to a local mock endpoint</td>
+</tr>
+</tbody>
+</table>
+<p><code>gpt-image-2</code> is the repository's configured default string. The source does not establish current provider availability, account eligibility, or which sizes a provider accepts. <code>backend_status</code> reports the configured model and whether a key is present without validating them against a provider.</p>
+<p><code>auto</code> tries the API backend and falls back to ChatGPT only for an unavailable API backend. In this version, the API raises that specific condition for a missing key. Gemini is selected explicitly.</p>
+<h3 id="legacy-aliases-and-empty-values">Legacy aliases and empty values</h3>
+<table>
+<thead>
+<tr>
+<th>Primary variable</th>
+<th>Legacy fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QRGS_BACKEND</code></td>
+<td><code>GPT_IMAGE_BACKEND</code></td>
+</tr>
+<tr>
+<td><code>QRGS_MODEL</code></td>
+<td><code>GPT_IMAGE_MODEL</code></td>
+</tr>
+<tr>
+<td><code>QRGS_OUTPUT_DIR</code></td>
+<td><code>GPT_IMAGE_OUTPUT_DIR</code></td>
+</tr>
+</tbody>
+</table>
+<p>A legacy value applies only when the corresponding primary variable is absent. An explicitly empty primary value suppresses its legacy alias, then uses the built-in default for that setting. Model names and output paths are not trimmed; provide the intended value without incidental spaces.</p>
+<p>Backend names are case-sensitive. An unsupported nonempty name produces a configuration warning and selects <code>api</code>. A tool-level backend override is validated separately and rejects unsupported values.</p>
+<h2 id="chatgpt-browser-settings">ChatGPT browser settings</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Accepted values and effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CHATGPT_WEB_PROFILE_DIR</code></td>
+<td><code>&lt;app-data-root&gt;/profile</code></td>
+<td>Directory for the dedicated ChatGPT browser profile</td>
+</tr>
+<tr>
+<td><code>CHATGPT_WEB_LOGIN_TIMEOUT_SECONDS</code></td>
+<td><code>900</code></td>
+<td>Whole seconds from <code>1</code> through <code>2147483</code>; maximum wait for a started browser to reach sign-in readiness</td>
+</tr>
+<tr>
+<td><code>CHATGPT_HIDE_WINDOW</code></td>
+<td><code>true</code></td>
+<td>Boolean; hide the ready ChatGPT window after sign-in or verification has finished</td>
+</tr>
+<tr>
+<td><code>CHATGPT_WEB_EAGER_START</code></td>
+<td><code>false</code></td>
+<td>Boolean; start the browser at server startup when the configured default backend is exactly <code>chatgpt-web</code></td>
+</tr>
+<tr>
+<td><code>CHATGPT_WEB_IDLE_CLOSE_SECONDS</code></td>
+<td><code>600</code></td>
+<td>Whole seconds from <code>0</code> through <code>2147483</code>; <code>0</code> disables idle closing</td>
+</tr>
+<tr>
+<td><code>CHROME_PATH</code></td>
+<td>Unset</td>
+<td>Executable path considered by the ChatGPT fallback browser launcher</td>
+</tr>
+</tbody>
+</table>
+<p>Accepted true values are <code>1</code>, <code>true</code>, <code>yes</code>, and <code>on</code>. Accepted false values are <code>0</code>, <code>false</code>, <code>no</code>, and <code>off</code>. Boolean parsing trims whitespace and ignores letter case. Blank numeric or boolean values use their defaults. Invalid values produce warnings and use defaults. Integer values must contain whole decimal digits after trimming; fractions, signs, units such as <code>10m</code>, and values outside the bounds are invalid.</p>
+<p>The per-call <code>timeout_seconds</code> can expire before the browser's login limit. An eager-start setting does not launch a browser when the default is <code>api</code>, <code>auto</code>, or <code>gemini-web</code>.</p>
+<p>ChatGPT first attempts the normal installed Chrome channel. If that launch fails for a reason other than an already-owned profile, its fallback considers <code>CHROME_PATH</code>, standard Windows Chrome locations, and standard Windows Edge locations. <code>CHROME_PATH</code> does not unconditionally override a successful Chrome-channel launch.</p>
+<p>The <code>browser_visibility</code> tool can temporarily change the show/hide preference. The next browser start restores <code>CHATGPT_HIDE_WINDOW</code>. Sign-in and verification pages remain visible when interaction is required.</p>
+<h2 id="gemini-profile-and-browser">Gemini profile and browser</h2>
+<p>Gemini uses <code>&lt;app-data-root&gt;/gemini-profile</code>. This version provides no separate environment variable for overriding that profile path. It is independent of <code>CHATGPT_WEB_PROFILE_DIR</code>.</p>
+<p>The Gemini worker launches the installed Google Chrome channel in headless mode. It does not use <code>CHROME_PATH</code> or the ChatGPT browser settings. Its browser closes when the final active job finishes; <code>CHATGPT_WEB_IDLE_CLOSE_SECONDS</code> applies only to ChatGPT.</p>
+<p>Use <code>backend_status</code> with <code>backend: &quot;gemini-web&quot;</code> to obtain the effective <code>profile_dir</code>. A profile directory on disk does not prove that its session is signed in.</p>
+<h2 id="default-data-locations">Default data locations</h2>
+<p>The application-data root depends on the operating system and its environment:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Root for a new installation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%/qrgs</code>, falling back to <code>%APPDATA%/qrgs</code>, then the current user's <code>AppData/Local/qrgs</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/qrgs</code></td>
+</tr>
+<tr>
+<td>Linux and other platforms</td>
+<td><code>$XDG_DATA_HOME/qrgs</code>, falling back to <code>~/.local/share/qrgs</code></td>
+</tr>
+</tbody>
+</table>
+<p>Under a new root, output files use <code>output/images</code>, the ChatGPT profile uses <code>profile</code>, and the Gemini profile uses <code>gemini-profile</code>. Here <code>~</code> means the home directory returned by Node's operating-system API.</p>
+<p>If a sibling <code>gpt-image-2-mcp</code> directory exists and the <code>qrgs</code> directory does not, QRGS reuses that legacy application-data root. Its output path is then <code>output/chatgpt-images</code>; profiles remain below the reused root. This selection happens independently in each new server process.</p>
+<p><code>QRGS_OUTPUT_DIR</code> and <code>CHATGPT_WEB_PROFILE_DIR</code> are resolved to absolute paths. Relative values are interpreted from the server's working directory. Use absolute paths in client configuration for predictable results. Set <code>XDG_DATA_HOME</code> to an absolute location when using it for a custom Linux data root.</p>
+<p>Changing <code>QRGS_OUTPUT_DIR</code> changes the directory read by <code>list_generations</code>. It does not move earlier files into the new location.</p>
+<h2 id="optional-chrome-sign-in-import-setting">Optional Chrome sign-in import setting</h2>
+<p><code>CHROME_USER_DATA_DIR</code> selects the source Chrome user-data directory for the optional <code>import-chrome-cookies</code> command. It does not select the QRGS destination profile. When omitted, the command uses the standard Google Chrome user-data location for the platform.</p>
+<p>The command is intended for importing the user's own approved browser sign-in into the dedicated ChatGPT profile. It requires Chrome's consent flow and Node.js 22 or newer. See the <a href="command-line.html">Command line reference</a> for its scope. Regular browser sign-in remains available through the ChatGPT workflow.</p>
+<h2 id="inspect-effective-configuration">Inspect effective configuration</h2>
+<p>Call <code>backend_status</code> for the backend in question. Its top-level <code>warnings</code> array reports invalid configuration values; the server also writes those warnings to standard error at startup.</p>
+<p>Status details contain the effective model or profile and output paths. No status result returns the API credential. API <code>ready: true</code> indicates a configured key, ChatGPT readiness reflects its browser page, and Gemini readiness reflects the most recent sign-in check in that process. Their meanings are described in the <a href="mcp-tools.html">MCP tool reference</a>.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/config.ts</code></li><li><code>src/index.ts</code></li><li><code>src/backends/api.ts</code></li><li><code>src/backends/chatgptWeb.ts</code></li><li><code>src/backends/geminiWorker.ts</code></li><li><code>src/importChromeCookies.ts</code></li><li><code>package.json</code></li><li><code>scripts/smoke-test.mjs</code></li></ul></details></article>
+<footer><p><a href="../source/reference/configuration.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

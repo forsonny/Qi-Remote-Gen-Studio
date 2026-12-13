@@ -1,0 +1,1048 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Qi Remote Gen Studio",
+    "description": "Documentation for QRGS 1.0.2: local MCP image workflows, exact interfaces, and backend architecture."
+  },
+  "pages": [
+    {
+      "id": "home",
+      "title": "Qi Remote Gen Studio documentation",
+      "type": "index",
+      "summary": "Learn QRGS, complete image workflows, look up its MCP contract, and understand its backend design.",
+      "audience": [
+        "users",
+        "agent authors",
+        "maintainers"
+      ],
+      "status": "verified",
+      "sources": [
+        "package.json",
+        "src/index.ts",
+        "src/config.ts",
+        "src/importChromeCookies.ts",
+        "src/backends/resolve.ts"
+      ],
+      "related": [
+        "local-walkthrough",
+        "connect-client",
+        "choose-backend",
+        "mcp-tools",
+        "configuration",
+        "output-files",
+        "architecture",
+        "docs-maintenance"
+      ],
+      "path": "index.md",
+      "html_path": "index.html",
+      "source_sha256": "d84d183971c7e3af818f1a4df42d058392434bb68e06984d3127a40ad6e7ed3b",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Qi Remote Gen Studio documentation",
+          "id": "qi-remote-gen-studio-documentation"
+        },
+        {
+          "level": 2,
+          "text": "Start with your goal",
+          "id": "start-with-your-goal"
+        },
+        {
+          "level": 2,
+          "text": "Look up the contract",
+          "id": "look-up-the-contract"
+        },
+        {
+          "level": 2,
+          "text": "Understand and maintain QRGS",
+          "id": "understand-and-maintain-qrgs"
+        },
+        {
+          "level": 2,
+          "text": "Review and execution status",
+          "id": "review-and-execution-status"
+        },
+        {
+          "level": 2,
+          "text": "Read as an agent",
+          "id": "read-as-an-agent"
+        },
+        {
+          "level": 2,
+          "text": "Read in a browser",
+          "id": "read-in-a-browser"
+        }
+      ]
+    },
+    {
+      "id": "local-walkthrough",
+      "title": "Explore QRGS through a local MCP client",
+      "type": "tutorial",
+      "summary": "Build QRGS, discover its tools, observe readiness and errors, and verify image saving with the local mock.",
+      "audience": [
+        "first-time users",
+        "contributors"
+      ],
+      "status": "verified",
+      "sources": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/index.ts",
+        "src/config.ts",
+        "src/backends/api.ts",
+        "scripts/smoke-test.mjs"
+      ],
+      "related": [
+        "connect-client",
+        "choose-backend",
+        "mcp-tools",
+        "output-files",
+        "development"
+      ],
+      "path": "tutorials/local-walkthrough.md",
+      "html_path": "tutorials/local-walkthrough.html",
+      "source_sha256": "293fc4ced70ae40ca5ff33465a09ea735bc6cb2c27cbb822365da3bb47bf771b",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Explore QRGS through a local MCP client",
+          "id": "explore-qrgs-through-a-local-mcp-client"
+        },
+        {
+          "level": 2,
+          "text": "Before you begin",
+          "id": "before-you-begin"
+        },
+        {
+          "level": 2,
+          "text": "1. Build the server",
+          "id": "1-build-the-server"
+        },
+        {
+          "level": 2,
+          "text": "2. Create a small client",
+          "id": "2-create-a-small-client"
+        },
+        {
+          "level": 2,
+          "text": "3. Observe the tool boundary",
+          "id": "3-observe-the-tool-boundary"
+        },
+        {
+          "level": 2,
+          "text": "4. Exercise successful image saving locally",
+          "id": "4-exercise-successful-image-saving-locally"
+        },
+        {
+          "level": 2,
+          "text": "Check the result",
+          "id": "check-the-result"
+        }
+      ]
+    },
+    {
+      "id": "connect-client",
+      "title": "Connect an MCP client",
+      "type": "how-to",
+      "summary": "Build QRGS and register its stdio entry point with an MCP client.",
+      "audience": [
+        "users",
+        "maintainers"
+      ],
+      "status": "needs-review",
+      "sources": [
+        "package.json",
+        "package-lock.json",
+        "mcp_config.example.json",
+        "src/index.ts",
+        "src/config.ts"
+      ],
+      "related": [
+        "local-walkthrough",
+        "choose-backend",
+        "chatgpt-workflow",
+        "gemini-workflow",
+        "configuration",
+        "troubleshooting"
+      ],
+      "path": "how-to/connect-client.md",
+      "html_path": "how-to/connect-client.html",
+      "source_sha256": "7ad3b6a9046d5c18a6dabac13bdd9f7d6eccbd849f3f8b4ef24b82a094e30675",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Connect an MCP client",
+          "id": "connect-an-mcp-client"
+        },
+        {
+          "level": 2,
+          "text": "Before you begin",
+          "id": "before-you-begin"
+        },
+        {
+          "level": 2,
+          "text": "1. Build the checkout",
+          "id": "1-build-the-checkout"
+        },
+        {
+          "level": 2,
+          "text": "2. Register the server",
+          "id": "2-register-the-server"
+        },
+        {
+          "level": 2,
+          "text": "3. Check discovery before generating",
+          "id": "3-check-discovery-before-generating"
+        },
+        {
+          "level": 2,
+          "text": "4. Set the client's tool deadline",
+          "id": "4-set-the-clients-tool-deadline"
+        },
+        {
+          "level": 2,
+          "text": "Optional: use the package executable",
+          "id": "optional-use-the-package-executable"
+        }
+      ]
+    },
+    {
+      "id": "choose-backend",
+      "title": "Choose a backend",
+      "type": "how-to",
+      "summary": "Select API, ChatGPT, Gemini, or API-first fallback based on the request you need to run.",
+      "audience": [
+        "users",
+        "agent authors"
+      ],
+      "status": "verified",
+      "sources": [
+        "src/config.ts",
+        "src/index.ts",
+        "src/backends/resolve.ts",
+        "src/backends/api.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/geminiWeb.ts"
+      ],
+      "related": [
+        "connect-client",
+        "configuration",
+        "mcp-tools",
+        "chatgpt-workflow",
+        "gemini-workflow",
+        "architecture"
+      ],
+      "path": "how-to/choose-backend.md",
+      "html_path": "how-to/choose-backend.html",
+      "source_sha256": "13626574d73ed743124b0255433c1d2de7cded7760e0329e101337f98302fcd7",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Choose a backend",
+          "id": "choose-a-backend"
+        },
+        {
+          "level": 2,
+          "text": "Select the execution path",
+          "id": "select-the-execution-path"
+        },
+        {
+          "level": 2,
+          "text": "Use the API for explicit image parameters",
+          "id": "use-the-api-for-explicit-image-parameters"
+        },
+        {
+          "level": 2,
+          "text": "Use a web backend for a website conversation",
+          "id": "use-a-web-backend-for-a-website-conversation"
+        },
+        {
+          "level": 2,
+          "text": "Understand the auto boundary",
+          "id": "understand-the-auto-boundary"
+        },
+        {
+          "level": 2,
+          "text": "Interpret readiness in context",
+          "id": "interpret-readiness-in-context"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-workflow",
+      "title": "Generate an image through ChatGPT",
+      "type": "how-to",
+      "summary": "Start the dedicated ChatGPT browser, complete sign-in, generate an image, and inspect the saved result.",
+      "audience": [
+        "MCP users",
+        "operators"
+      ],
+      "status": "needs-review",
+      "sources": [
+        "src/index.ts",
+        "src/config.ts",
+        "src/backends/chatgptClient.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/chatgptWorker.ts",
+        "scripts/web-session-test.mjs"
+      ],
+      "related": [
+        "connect-client",
+        "configuration",
+        "mcp-tools",
+        "continue-and-collect",
+        "troubleshooting",
+        "architecture"
+      ],
+      "path": "how-to/chatgpt-workflow.md",
+      "html_path": "how-to/chatgpt-workflow.html",
+      "source_sha256": "017ac955c87354835317a44e81090fe5f99b414bec89b3ef1b0c63b6d3269d50",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Generate an image through ChatGPT",
+          "id": "generate-an-image-through-chatgpt"
+        },
+        {
+          "level": 2,
+          "text": "Before you begin",
+          "id": "before-you-begin"
+        },
+        {
+          "level": 2,
+          "text": "1. Inspect the profile and output location",
+          "id": "1-inspect-the-profile-and-output-location"
+        },
+        {
+          "level": 2,
+          "text": "2. Open the sign-in window",
+          "id": "2-open-the-sign-in-window"
+        },
+        {
+          "level": 2,
+          "text": "3. Request the image",
+          "id": "3-request-the-image"
+        },
+        {
+          "level": 2,
+          "text": "4. Check the saved result",
+          "id": "4-check-the-saved-result"
+        },
+        {
+          "level": 2,
+          "text": "After the call",
+          "id": "after-the-call"
+        }
+      ]
+    },
+    {
+      "id": "gemini-workflow",
+      "title": "Generate an image through Gemini",
+      "type": "how-to",
+      "summary": "Sign in to the dedicated Gemini profile, select the Gemini backend, and verify downloaded images.",
+      "audience": [
+        "MCP users",
+        "operators"
+      ],
+      "status": "needs-review",
+      "sources": [
+        "src/index.ts",
+        "src/config.ts",
+        "src/backends/geminiWeb.ts",
+        "src/backends/geminiClient.ts",
+        "src/backends/geminiWorker.ts",
+        "scripts/gemini-fixture-test.mjs",
+        "README.md"
+      ],
+      "related": [
+        "connect-client",
+        "configuration",
+        "choose-backend",
+        "mcp-tools",
+        "continue-and-collect",
+        "troubleshooting",
+        "architecture"
+      ],
+      "path": "how-to/gemini-workflow.md",
+      "html_path": "how-to/gemini-workflow.html",
+      "source_sha256": "53f41a0e6d52f967d8772da8049f01dd27c8391e47703355f2180a53df58fb9a",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Generate an image through Gemini",
+          "id": "generate-an-image-through-gemini"
+        },
+        {
+          "level": 2,
+          "text": "Before you begin",
+          "id": "before-you-begin"
+        },
+        {
+          "level": 2,
+          "text": "1. Obtain the correct profile path",
+          "id": "1-obtain-the-correct-profile-path"
+        },
+        {
+          "level": 2,
+          "text": "2. Sign in manually",
+          "id": "2-sign-in-manually"
+        },
+        {
+          "level": 2,
+          "text": "3. Generate and download an image",
+          "id": "3-generate-and-download-an-image"
+        },
+        {
+          "level": 2,
+          "text": "4. Verify the result",
+          "id": "4-verify-the-result"
+        },
+        {
+          "level": 2,
+          "text": "Concurrency and failures",
+          "id": "concurrency-and-failures"
+        }
+      ]
+    },
+    {
+      "id": "continue-and-collect",
+      "title": "Continue a conversation or collect its images",
+      "type": "how-to",
+      "summary": "Refine an earlier image, recover a completed web result, and locate saved generations without unnecessary new prompts.",
+      "audience": [
+        "MCP users",
+        "agent authors"
+      ],
+      "status": "needs-review",
+      "sources": [
+        "src/index.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/geminiWeb.ts",
+        "src/backends/geminiWorker.ts",
+        "src/backends/resolve.ts",
+        "scripts/web-fixture-test.mjs",
+        "scripts/gemini-fixture-test.mjs"
+      ],
+      "related": [
+        "mcp-tools",
+        "output-files",
+        "chatgpt-workflow",
+        "gemini-workflow",
+        "troubleshooting",
+        "architecture"
+      ],
+      "path": "how-to/continue-and-collect.md",
+      "html_path": "how-to/continue-and-collect.html",
+      "source_sha256": "4bcb92e73590a1ac2f7cde5d795cbb593b51f8337a37eb927cf77ef8f589fbc1",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Continue a conversation or collect its images",
+          "id": "continue-a-conversation-or-collect-its-images"
+        },
+        {
+          "level": 2,
+          "text": "Find the previous result",
+          "id": "find-the-previous-result"
+        },
+        {
+          "level": 2,
+          "text": "Send a follow-up in a chosen conversation",
+          "id": "send-a-follow-up-in-a-chosen-conversation"
+        },
+        {
+          "level": 2,
+          "text": "Edit a saved image through the API",
+          "id": "edit-a-saved-image-through-the-api"
+        },
+        {
+          "level": 2,
+          "text": "Save images without sending another prompt",
+          "id": "save-images-without-sending-another-prompt"
+        },
+        {
+          "level": 2,
+          "text": "Recover after a timeout or cancellation",
+          "id": "recover-after-a-timeout-or-cancellation"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshoot a call",
+      "type": "how-to",
+      "summary": "Use backend status, returned warnings, and specific error messages to choose a recovery step.",
+      "audience": [
+        "MCP users",
+        "operators",
+        "maintainers"
+      ],
+      "status": "needs-review",
+      "sources": [
+        "src/index.ts",
+        "src/config.ts",
+        "src/backends/api.ts",
+        "src/backends/resolve.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/chatgptClient.ts",
+        "src/backends/geminiWeb.ts",
+        "src/backends/geminiWorker.ts"
+      ],
+      "related": [
+        "configuration",
+        "mcp-tools",
+        "output-files",
+        "chatgpt-workflow",
+        "gemini-workflow",
+        "continue-and-collect",
+        "development"
+      ],
+      "path": "how-to/troubleshooting.md",
+      "html_path": "how-to/troubleshooting.html",
+      "source_sha256": "1b14a4c97fee55c9833ee1f68d741ca563227d98198fa39f2948335a8aa2e599",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Troubleshoot a call",
+          "id": "troubleshoot-a-call"
+        },
+        {
+          "level": 2,
+          "text": "Establish which backend handled the request",
+          "id": "establish-which-backend-handled-the-request"
+        },
+        {
+          "level": 2,
+          "text": "Resolve browser startup and sign-in failures",
+          "id": "resolve-browser-startup-and-sign-in-failures"
+        },
+        {
+          "level": 2,
+          "text": "Resolve busy profiles and conversations",
+          "id": "resolve-busy-profiles-and-conversations"
+        },
+        {
+          "level": 2,
+          "text": "Resolve timeouts and image-free replies",
+          "id": "resolve-timeouts-and-image-free-replies"
+        },
+        {
+          "level": 2,
+          "text": "Resolve input and output problems",
+          "id": "resolve-input-and-output-problems"
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "title": "Build and test a project change",
+      "type": "how-to",
+      "summary": "Choose the checks for a QRGS change and distinguish local mock tests, browser fixtures, and live provider tests.",
+      "audience": [
+        "contributors",
+        "maintainers"
+      ],
+      "status": "verified",
+      "sources": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "scripts/smoke-test.mjs",
+        "scripts/web-fixture-test.mjs",
+        "scripts/web-session-test.mjs",
+        "scripts/gemini-fixture-test.mjs",
+        "scripts/fixture/chatgpt-fixture.mjs",
+        "scripts/fixture/preload.mjs",
+        "scripts/fixture/gemini.mjs",
+        "scripts/live-web-test.mjs",
+        "src/index.ts"
+      ],
+      "related": [
+        "local-walkthrough",
+        "architecture",
+        "mcp-tools",
+        "configuration",
+        "docs-maintenance"
+      ],
+      "path": "how-to/development.md",
+      "html_path": "how-to/development.html",
+      "source_sha256": "8cf8c9b23eee7f3ad3036c9d0a4aee4b183269f48a99004a4296c796e5561259",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Build and test a project change",
+          "id": "build-and-test-a-project-change"
+        },
+        {
+          "level": 2,
+          "text": "Install and compile",
+          "id": "install-and-compile"
+        },
+        {
+          "level": 2,
+          "text": "Run the checks available without Chrome",
+          "id": "run-the-checks-available-without-chrome"
+        },
+        {
+          "level": 2,
+          "text": "Run browser fixtures when Chrome is available",
+          "id": "run-browser-fixtures-when-chrome-is-available"
+        },
+        {
+          "level": 2,
+          "text": "Select live checks deliberately",
+          "id": "select-live-checks-deliberately"
+        },
+        {
+          "level": 2,
+          "text": "Review the documentation impact",
+          "id": "review-the-documentation-impact"
+        },
+        {
+          "level": 2,
+          "text": "Verification recorded for these docs",
+          "id": "verification-recorded-for-these-docs"
+        }
+      ]
+    },
+    {
+      "id": "docs-maintenance",
+      "title": "Update and rebuild the documentation",
+      "type": "how-to",
+      "summary": "Edit canonical Markdown, regenerate the machine exports and static website, and check the result.",
+      "audience": [
+        "maintainers",
+        "agents"
+      ],
+      "status": "verified",
+      "sources": [
+        "docs/_tooling/docs.py",
+        "docs/_tooling/requirements.txt",
+        "docs/_tooling/schemas/page.schema.json",
+        "docs/_tooling/schemas/manifest.schema.json",
+        "docs/_tooling/schemas/content.schema.json"
+      ],
+      "related": [
+        "development",
+        "architecture",
+        "home"
+      ],
+      "path": "how-to/docs-maintenance.md",
+      "html_path": "how-to/docs-maintenance.html",
+      "source_sha256": "d37eb9938322f2598419176dd74a3e8763a786898c002e3aedbee383d46ed0b1",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Update and rebuild the documentation",
+          "id": "update-and-rebuild-the-documentation"
+        },
+        {
+          "level": 2,
+          "text": "1. Set up the documentation environment",
+          "id": "1-set-up-the-documentation-environment"
+        },
+        {
+          "level": 2,
+          "text": "2. Edit the canonical page",
+          "id": "2-edit-the-canonical-page"
+        },
+        {
+          "level": 2,
+          "text": "3. Record the review status honestly",
+          "id": "3-record-the-review-status-honestly"
+        },
+        {
+          "level": 2,
+          "text": "4. Validate, build, and check freshness",
+          "id": "4-validate-build-and-check-freshness"
+        },
+        {
+          "level": 2,
+          "text": "5. Review the result",
+          "id": "5-review-the-result"
+        },
+        {
+          "level": 2,
+          "text": "Recover from an overwrite warning",
+          "id": "recover-from-an-overwrite-warning"
+        }
+      ]
+    },
+    {
+      "id": "mcp-tools",
+      "title": "MCP tool reference",
+      "type": "reference",
+      "summary": "Arguments, defaults, results, and limits for the five QRGS MCP tools.",
+      "audience": [
+        "MCP client users",
+        "agent authors",
+        "maintainers"
+      ],
+      "status": "verified",
+      "sources": [
+        "src/index.ts",
+        "src/config.ts",
+        "src/backends/types.ts",
+        "src/backends/resolve.ts",
+        "src/backends/api.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/chatgptClient.ts",
+        "src/backends/geminiWeb.ts",
+        "scripts/smoke-test.mjs"
+      ],
+      "related": [
+        "configuration",
+        "output-files",
+        "connect-client",
+        "choose-backend",
+        "continue-and-collect"
+      ],
+      "path": "reference/mcp-tools.md",
+      "html_path": "reference/mcp-tools.html",
+      "source_sha256": "2c3c6eca3d05827d3a007ab1b9691c220ba6bb853546168c1199297fb54152b6",
+      "headings": [
+        {
+          "level": 1,
+          "text": "MCP tool reference",
+          "id": "mcp-tool-reference"
+        },
+        {
+          "level": 2,
+          "text": "generate_image",
+          "id": "generate_image"
+        },
+        {
+          "level": 3,
+          "text": "Arguments",
+          "id": "arguments"
+        },
+        {
+          "level": 3,
+          "text": "Backend-specific behavior",
+          "id": "backend-specific-behavior"
+        },
+        {
+          "level": 3,
+          "text": "Timing and cancellation",
+          "id": "timing-and-cancellation"
+        },
+        {
+          "level": 3,
+          "text": "Successful result",
+          "id": "successful-result"
+        },
+        {
+          "level": 3,
+          "text": "Errors",
+          "id": "errors"
+        },
+        {
+          "level": 2,
+          "text": "backend_status",
+          "id": "backend_status"
+        },
+        {
+          "level": 2,
+          "text": "browser_visibility",
+          "id": "browser_visibility"
+        },
+        {
+          "level": 2,
+          "text": "collect_images",
+          "id": "collect_images"
+        },
+        {
+          "level": 2,
+          "text": "list_generations",
+          "id": "list_generations"
+        },
+        {
+          "level": 2,
+          "text": "Related reference",
+          "id": "related-reference"
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration reference",
+      "type": "reference",
+      "summary": "Environment variables, precedence, profile locations, and configuration validation in QRGS.",
+      "audience": [
+        "MCP client users",
+        "maintainers"
+      ],
+      "status": "verified",
+      "sources": [
+        "src/config.ts",
+        "src/index.ts",
+        "src/backends/api.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/geminiWorker.ts",
+        "src/importChromeCookies.ts",
+        "package.json",
+        "scripts/smoke-test.mjs"
+      ],
+      "related": [
+        "mcp-tools",
+        "output-files",
+        "command-line",
+        "connect-client",
+        "choose-backend"
+      ],
+      "path": "reference/configuration.md",
+      "html_path": "reference/configuration.html",
+      "source_sha256": "1674bf4fdb5cbf98b7e9a1fff6750c474fd9b3f9b0f862ebb177dbb281d16d7c",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Configuration reference",
+          "id": "configuration-reference"
+        },
+        {
+          "level": 2,
+          "text": "Core settings",
+          "id": "core-settings"
+        },
+        {
+          "level": 3,
+          "text": "Legacy aliases and empty values",
+          "id": "legacy-aliases-and-empty-values"
+        },
+        {
+          "level": 2,
+          "text": "ChatGPT browser settings",
+          "id": "chatgpt-browser-settings"
+        },
+        {
+          "level": 2,
+          "text": "Gemini profile and browser",
+          "id": "gemini-profile-and-browser"
+        },
+        {
+          "level": 2,
+          "text": "Default data locations",
+          "id": "default-data-locations"
+        },
+        {
+          "level": 2,
+          "text": "Optional Chrome sign-in import setting",
+          "id": "optional-chrome-sign-in-import-setting"
+        },
+        {
+          "level": 2,
+          "text": "Inspect effective configuration",
+          "id": "inspect-effective-configuration"
+        }
+      ]
+    },
+    {
+      "id": "output-files",
+      "title": "Output files and metadata",
+      "type": "reference",
+      "summary": "Generation directory naming, image records, metadata files, and the differences between saved and returned data.",
+      "audience": [
+        "MCP client users",
+        "agent authors",
+        "maintainers"
+      ],
+      "status": "verified",
+      "sources": [
+        "src/output.ts",
+        "src/config.ts",
+        "src/index.ts",
+        "src/backends/api.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/geminiWeb.ts",
+        "src/backends/types.ts",
+        "scripts/smoke-test.mjs"
+      ],
+      "related": [
+        "mcp-tools",
+        "configuration",
+        "continue-and-collect"
+      ],
+      "path": "reference/output-files.md",
+      "html_path": "reference/output-files.html",
+      "source_sha256": "f2078b1bad429a356b584599af9905b7808addebd7ce402819221bc50ae591c3",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Output files and metadata",
+          "id": "output-files-and-metadata"
+        },
+        {
+          "level": 2,
+          "text": "Directory and image names",
+          "id": "directory-and-image-names"
+        },
+        {
+          "level": 2,
+          "text": "Common metadata",
+          "id": "common-metadata"
+        },
+        {
+          "level": 2,
+          "text": "API metadata",
+          "id": "api-metadata"
+        },
+        {
+          "level": 2,
+          "text": "ChatGPT metadata",
+          "id": "chatgpt-metadata"
+        },
+        {
+          "level": 2,
+          "text": "Gemini metadata",
+          "id": "gemini-metadata"
+        },
+        {
+          "level": 2,
+          "text": "Collection and repeated calls",
+          "id": "collection-and-repeated-calls"
+        },
+        {
+          "level": 2,
+          "text": "Failures and incomplete output",
+          "id": "failures-and-incomplete-output"
+        },
+        {
+          "level": 2,
+          "text": "Related tasks",
+          "id": "related-tasks"
+        }
+      ]
+    },
+    {
+      "id": "command-line",
+      "title": "Command line and package reference",
+      "type": "reference",
+      "summary": "QRGS executable behavior, package scripts, runtime requirements, and the optional sign-in import command.",
+      "audience": [
+        "MCP client users",
+        "maintainers"
+      ],
+      "status": "verified",
+      "sources": [
+        "package.json",
+        "src/index.ts",
+        "src/importChromeCookies.ts",
+        "src/config.ts",
+        "scripts/live-web-test.mjs"
+      ],
+      "related": [
+        "configuration",
+        "connect-client",
+        "development",
+        "local-walkthrough"
+      ],
+      "path": "reference/command-line.md",
+      "html_path": "reference/command-line.html",
+      "source_sha256": "8b735f9ec09a46cb1478765004d0f4091fcb3bda5aa19e22f1cb8a382edfa510",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Command line and package reference",
+          "id": "command-line-and-package-reference"
+        },
+        {
+          "level": 2,
+          "text": "Server entry point",
+          "id": "server-entry-point"
+        },
+        {
+          "level": 2,
+          "text": "Package scripts",
+          "id": "package-scripts"
+        },
+        {
+          "level": 2,
+          "text": "Optional sign-in import command",
+          "id": "optional-sign-in-import-command"
+        },
+        {
+          "level": 2,
+          "text": "Related reference",
+          "id": "related-reference"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "How the server and browser workers fit together",
+      "type": "explanation",
+      "summary": "Understand backend selection, shared browser profiles, per-client state, and the path from an MCP request to local files.",
+      "audience": [
+        "maintainers",
+        "agent authors",
+        "operators"
+      ],
+      "status": "verified",
+      "sources": [
+        "src/index.ts",
+        "src/config.ts",
+        "src/output.ts",
+        "src/backends/types.ts",
+        "src/backends/resolve.ts",
+        "src/backends/api.ts",
+        "src/backends/chatgptClient.ts",
+        "src/backends/chatgptWorker.ts",
+        "src/backends/chatgptWeb.ts",
+        "src/backends/geminiClient.ts",
+        "src/backends/geminiWorker.ts",
+        "src/backends/geminiWeb.ts"
+      ],
+      "related": [
+        "choose-backend",
+        "mcp-tools",
+        "configuration",
+        "output-files",
+        "chatgpt-workflow",
+        "gemini-workflow",
+        "continue-and-collect",
+        "development"
+      ],
+      "path": "explanation/architecture.md",
+      "html_path": "explanation/architecture.html",
+      "source_sha256": "150795e24ebe79db2cfbdf4ffdbd5e92ac87b693d8bb2b1efa264f3da8651360",
+      "headings": [
+        {
+          "level": 1,
+          "text": "How the server and browser workers fit together",
+          "id": "how-the-server-and-browser-workers-fit-together"
+        },
+        {
+          "level": 2,
+          "text": "The request and result boundaries",
+          "id": "the-request-and-result-boundaries"
+        },
+        {
+          "level": 2,
+          "text": "Backend selection is explicit and limited",
+          "id": "backend-selection-is-explicit-and-limited"
+        },
+        {
+          "level": 2,
+          "text": "A shared profile does not mean shared client state",
+          "id": "a-shared-profile-does-not-mean-shared-client-state"
+        },
+        {
+          "level": 2,
+          "text": "Browser lifetime and visibility differ",
+          "id": "browser-lifetime-and-visibility-differ"
+        },
+        {
+          "level": 2,
+          "text": "Image selection and persistence",
+          "id": "image-selection-and-persistence"
+        },
+        {
+          "level": 2,
+          "text": "Cancellation and verification limits",
+          "id": "cancellation-and-verification-limits"
+        }
+      ]
+    }
+  ]
+}

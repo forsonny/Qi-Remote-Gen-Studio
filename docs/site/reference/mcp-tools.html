@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Arguments, defaults, results, and limits for the five QRGS MCP tools.">
+<title>MCP tool reference | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html" aria-current="page">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">Reference</p><h1 id="mcp-tool-reference">MCP tool reference</h1>
+<p>QRGS 1.0.2 exposes five tools through MCP over standard input and output. This reference describes the checked repository implementation. Live provider availability and website compatibility require separate checks.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Relevant side effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_image</code></td>
+<td>Generate or edit images through the selected backend</td>
+<td>Sends a provider request and writes output files</td>
+</tr>
+<tr>
+<td><code>backend_status</code></td>
+<td>Inspect effective configuration and backend readiness</td>
+<td>May contact the existing ChatGPT session to refresh its state</td>
+</tr>
+<tr>
+<td><code>browser_visibility</code></td>
+<td>Inspect or change the ChatGPT browser window</td>
+<td>May open or change a browser window</td>
+</tr>
+<tr>
+<td><code>collect_images</code></td>
+<td>Save images from a web conversation</td>
+<td>Opens the conversation and writes output files; sends no prompt</td>
+</tr>
+<tr>
+<td><code>list_generations</code></td>
+<td>Read earlier saved-generation metadata</td>
+<td>Reads the configured output directory</td>
+</tr>
+</tbody>
+</table>
+<p>Client calls provide the tool name and its JSON arguments. The argument examples below are the tool arguments, rather than a complete MCP protocol envelope.</p>
+<h2 id="generate_image">generate_image</h2>
+<h3 id="arguments">Arguments</h3>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type and accepted values</th>
+<th>Default or requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prompt</code></td>
+<td>String with at least one character</td>
+<td>Required; the schema does not trim whitespace</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td><code>api</code>, <code>chatgpt-web</code>, <code>gemini-web</code>, or <code>auto</code></td>
+<td>Effective <code>QRGS_BACKEND</code> configuration when omitted</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Integer from <code>1</code> through <code>4</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>String</td>
+<td>API sends <code>auto</code> when omitted or empty; the QRGS schema does not enumerate provider-supported sizes</td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td><code>low</code>, <code>medium</code>, <code>high</code>, or <code>auto</code></td>
+<td>API sends <code>auto</code> when omitted</td>
+</tr>
+<tr>
+<td><code>output_format</code></td>
+<td><code>png</code>, <code>jpeg</code>, or <code>webp</code></td>
+<td><code>png</code> for API requests</td>
+</tr>
+<tr>
+<td><code>reference_images</code></td>
+<td>Array of at most 10 nonempty file-path strings</td>
+<td>No reference images</td>
+</tr>
+<tr>
+<td><code>conversation_mode</code></td>
+<td><code>new</code> or <code>continue</code></td>
+<td><code>new</code></td>
+</tr>
+<tr>
+<td><code>conversation_url</code></td>
+<td>String</td>
+<td>No explicit conversation; leading/trailing whitespace is trimmed and an empty value is treated as omitted</td>
+</tr>
+<tr>
+<td><code>return_images</code></td>
+<td><code>inline</code> or <code>none</code></td>
+<td><code>inline</code></td>
+</tr>
+<tr>
+<td><code>timeout_seconds</code></td>
+<td>Integer from <code>30</code> through <code>1800</code></td>
+<td><code>420</code></td>
+</tr>
+</tbody>
+</table>
+<p>Example arguments for a configured API backend:</p>
+<pre><code class="language-json">{
+  &quot;prompt&quot;: &quot;A small red cube on a white tabletop&quot;,
+  &quot;backend&quot;: &quot;api&quot;,
+  &quot;n&quot;: 1,
+  &quot;output_format&quot;: &quot;png&quot;,
+  &quot;return_images&quot;: &quot;none&quot;
+}
+</code></pre>
+<h3 id="backend-specific-behavior">Backend-specific behavior</h3>
+<table>
+<thead>
+<tr>
+<th>Setting or behavior</th>
+<th>API</th>
+<th>ChatGPT and Gemini web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>Number requested from the provider</td>
+<td>Maximum number of generated images saved from the reply</td>
+</tr>
+<tr>
+<td><code>size</code>, <code>quality</code>, <code>output_format</code></td>
+<td>Sent to the API</td>
+<td>Ignored; explicitly supplied values are named in <code>warnings</code></td>
+</tr>
+<tr>
+<td>Reference images</td>
+<td>Uses the image-edit endpoint when any references are present</td>
+<td>Uploads the files to the conversation</td>
+</tr>
+<tr>
+<td>Conversation settings</td>
+<td>Ignored, with a warning when a URL or <code>continue</code> is supplied</td>
+<td>Select the conversation to use</td>
+</tr>
+<tr>
+<td>Output format</td>
+<td>Labels and saves the response according to the requested format</td>
+<td>Preserves the downloaded image format</td>
+</tr>
+</tbody>
+</table>
+<p>Use absolute reference-image paths visible to the QRGS process. The implementation also accepts relative paths and resolves them from the server's working directory. Each path must identify an existing file with a case-insensitive <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, or <code>.webp</code> extension and a size no greater than 52,428,800 bytes (50 MiB). The shared validation checks the extension, file existence, and size; provider acceptance is a separate step. An empty reference array behaves like an omitted array.</p>
+<p>An explicit web <code>conversation_url</code> takes precedence over <code>conversation_mode</code>. Use the URL returned by the matching backend. ChatGPT conversation paths contain <code>/c/</code>; Gemini conversation paths use <code>/app/</code> followed by an identifier. A Gemini URL requires <code>backend: &quot;gemini-web&quot;</code>; <code>auto</code> selects between API and ChatGPT only. The API branch discards conversation settings rather than continuing a web chat.</p>
+<p>Without a URL, <code>conversation_mode: &quot;continue&quot;</code> uses the current or last conversation remembered by that web client. If no previous conversation is available, the backend starts a new one and returns a warning. See <a href="../how-to/continue-and-collect.html">Continue a conversation and collect results</a> for the task sequence.</p>
+<p><code>auto</code> attempts API generation first. It falls back to ChatGPT only when the API throws <code>BackendUnavailableError</code>; the API's current implementation uses that error when its API key is absent. Authentication failures, rate limits, provider errors, timeouts, and ordinary network errors do not trigger this fallback.</p>
+<h3 id="timing-and-cancellation">Timing and cancellation</h3>
+<p>Web backends use the call limit while starting, waiting for sign-in, waiting for a queued call, and generating. The client can cancel the MCP call; QRGS propagates its abort signal. Work already submitted to a provider may still produce a result in the provider's conversation.</p>
+<p>For the API backend, <code>timeout_seconds</code> configures the OpenAI SDK request timeout and retries are disabled. If the provider returns an image URL, the later download uses a separate <code>fetch</code> without that request's timeout or abort signal. The implementation therefore does not enforce one deadline across every API download and disk-write step.</p>
+<p>During generation, QRGS sends progress notifications every five seconds when the request includes an MCP progress token. <code>progress</code> reports elapsed seconds, not a percentage or estimate of completion. A separate client tool timeout can end the call earlier than QRGS's configured limit.</p>
+<h3 id="successful-result">Successful result</h3>
+<p>The MCP result includes a JSON summary in both <code>structuredContent</code> and its first text content block. With <code>return_images: &quot;inline&quot;</code>, additional MCP image content blocks contain the saved images as base64 data with their MIME types. With <code>none</code>, files are still saved and the result contains the summary only.</p>
+<table>
+<thead>
+<tr>
+<th>Summary field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><code>saved</code></td>
+</tr>
+<tr>
+<td><code>requested_backend</code></td>
+<td>Explicit selection or effective configured selection, including <code>auto</code></td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td>Backend that produced the result</td>
+</tr>
+<tr>
+<td><code>fallback_from</code></td>
+<td><code>api</code> after automatic fallback; otherwise absent in serialized JSON</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>Prompt associated with this result</td>
+</tr>
+<tr>
+<td><code>output_dir</code></td>
+<td>Directory containing saved image files and metadata</td>
+</tr>
+<tr>
+<td><code>image_path</code></td>
+<td>Path of the first saved image</td>
+</tr>
+<tr>
+<td><code>images</code></td>
+<td>Records containing <code>path</code> and <code>mimeType</code>; ChatGPT records also include image dimensions</td>
+</tr>
+<tr>
+<td><code>conversation_url</code></td>
+<td>Web conversation URL when the backend supplies one; absent for API output</td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>Array of backend and ignored-parameter messages; empty when none apply</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>Backend-specific result details</td>
+</tr>
+</tbody>
+</table>
+<p>The tool's <code>metadata</code> field is not a uniform copy of the saved <code>metadata.json</code>. See <a href="output-files.html">Output files and metadata</a> for each backend's persisted fields.</p>
+<h3 id="errors">Errors</h3>
+<p>Invalid argument types or bounds are rejected by the input schema. Operational failures caught by the generation handler return <code>isError: true</code> and a text message. The handler appends configuration warnings to that error text when warnings exist.</p>
+<p>Failures include missing or unsupported reference files, a missing API key, invalid conversation URLs, a provider reply without images, sign-in requirements, timeouts, cancellation, and a conversation already in use. An error does not promise that no provider request was sent. Some ChatGPT timeouts include a conversation URL and a diagnostic screenshot path; use the collection guide to recover a completed image when possible.</p>
+<h2 id="backend_status">backend_status</h2>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend</code></td>
+<td><code>api</code>, <code>chatgpt-web</code>, <code>gemini-web</code>, or <code>auto</code></td>
+<td>Effective configured backend</td>
+</tr>
+</tbody>
+</table>
+<p>Example arguments:</p>
+<pre><code class="language-json">{&quot;backend&quot;: &quot;api&quot;}
+</code></pre>
+<p>The result contains <code>selected_backend</code>, <code>default_backend</code>, <code>server_version</code>, configuration <code>warnings</code>, and a <code>statuses</code> array. Each status has <code>backend</code>, <code>configured</code>, <code>ready</code>, and optional <code>message</code> and <code>details</code> fields. Selecting <code>auto</code> returns API and ChatGPT statuses, in that order. It does not include Gemini.</p>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Meaning of <code>configured</code> and <code>ready</code></th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API</td>
+<td>Both are true when a nonempty API key is configured. No request validates the key, account, endpoint, or model.</td>
+<td><code>model</code>, <code>output_root</code></td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td><code>configured</code> is true. <code>ready</code> reflects an open browser with a ready signed-in chat page. An existing idle page may be rechecked.</td>
+<td>Effective profile and output paths, window preference, login timeout, and a <code>session</code> record</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td><code>configured</code> reports whether the dedicated profile exists. <code>ready</code> requires a successful sign-in result in this process and no active call.</td>
+<td>Effective profile/output paths and last conversation URL</td>
+</tr>
+</tbody>
+</table>
+<p>A newly started Gemini process can report a profile as configured while readiness remains false until the session is checked on use. API readiness does not establish that the configured model name is currently available to the account.</p>
+<h2 id="browser_visibility">browser_visibility</h2>
+<p>This tool controls the ChatGPT web window, regardless of the default backend. It does not control Gemini's headless browser.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type and values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>action</code></td>
+<td><code>show</code>, <code>hide</code>, <code>toggle</code>, or <code>status</code></td>
+<td><code>status</code></td>
+</tr>
+<tr>
+<td><code>start_browser</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>start_browser: true</code> permits starting the ChatGPT session. The call returns after opening the window; sign-in can still be pending. Starting the window waits up to 30 seconds for profile access. A hide request leaves the window visible while sign-in or verification needs attention. A show/hide preference applies to the current browser session; the next browser start restores the configured default.</p>
+<p>The structured response includes <code>backend</code>, <code>mode</code>, <code>supported</code>, <code>requested_action</code>, optional <code>applied_action</code>, <code>default_hide_window</code>, <code>hide_window</code>, <code>browser_open</code>, <code>chat_ready</code>, <code>hide_ready</code>, <code>hidden</code>, <code>visible</code>, <code>hide_attempted</code>, and <code>message</code>. Window-operation details such as <code>hide_method</code>, <code>hide_error</code>, <code>show_method</code>, <code>show_error</code>, and <code>current_url</code> appear when available. Inspect the returned state because a requested window action can fail.</p>
+<h2 id="collect_images">collect_images</h2>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type and values</th>
+<th>Default or requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conversation_url</code></td>
+<td>Conversation URL returned by ChatGPT or Gemini</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Integer from <code>1</code> through <code>4</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>return_images</code></td>
+<td><code>inline</code> or <code>none</code></td>
+<td><code>inline</code></td>
+</tr>
+<tr>
+<td><code>timeout_seconds</code></td>
+<td>Integer from <code>30</code> through <code>1800</code></td>
+<td><code>180</code></td>
+</tr>
+</tbody>
+</table>
+<p>The URL selects the backend; this tool has no <code>backend</code> argument. QRGS opens the conversation and saves up to <code>n</code> images without sending another prompt.</p>
+<p>For ChatGPT, it waits for an active reply to finish, then saves the most recent generated images available. If the latest reply has no image but an earlier reply does, the result contains that earlier image and a warning. Gemini requires images in the latest reply; a text-only latest reply returns an error.</p>
+<p>Successful results use the same summary and image-block format as <code>generate_image</code>, with the selected web backend as <code>requested_backend</code>. The stored conversation mode is <code>collect</code>, and the prompt describes the collection operation. Each collection writes a new output directory. Operational failures return <code>isError: true</code> with text. Progress notifications use the same five-second interval when requested by the client.</p>
+<h2 id="list_generations">list_generations</h2>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limit</code></td>
+<td>Integer from <code>1</code> through <code>100</code></td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table>
+<p>The response contains <code>output_root</code> and <code>generations</code>. Each generation includes <code>output_dir</code>, <code>prompt</code>, <code>backend</code>, <code>created_at</code>, an <code>images</code> array of paths, and <code>conversation_url</code> when stored.</p>
+<p>Only immediate child directories of the configured output root are inspected. Directories without readable, parseable <code>metadata.json</code> are skipped. Entries are ordered by directory name descending, which normally places timestamp-named directories newest first; the implementation does not sort <code>created_at</code> values. An unreadable or absent output root produces an empty list. The tool reads saved paths from metadata and does not verify that every image file still exists.</p>
+<h2 id="related-reference">Related reference</h2>
+<p>Use <a href="configuration.html">Configuration</a> for environment defaults, <a href="output-files.html">Output files and metadata</a> for persisted records, and <a href="../how-to/choose-backend.html">Choose a backend</a> for a task-oriented decision.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/index.ts</code></li><li><code>src/config.ts</code></li><li><code>src/backends/types.ts</code></li><li><code>src/backends/resolve.ts</code></li><li><code>src/backends/api.ts</code></li><li><code>src/backends/chatgptWeb.ts</code></li><li><code>src/backends/chatgptClient.ts</code></li><li><code>src/backends/geminiWeb.ts</code></li><li><code>scripts/smoke-test.mjs</code></li></ul></details></article>
+<footer><p><a href="../source/reference/mcp-tools.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>

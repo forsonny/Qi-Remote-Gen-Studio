@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sign in to the dedicated Gemini profile, select the Gemini backend, and verify downloaded images.">
+<title>Generate an image through Gemini | Qi Remote Gen Studio</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search-data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="brand" href="../index.html">Qi Remote Gen Studio</a><span>Documentation</span></header>
+<div class="layout">
+<aside><nav aria-label="Documentation"><section class="nav-group"><h2>Home</h2><ul><li><a href="../index.html">Qi Remote Gen Studio documentation</a></li></ul></section><section class="nav-group"><h2>Tutorials</h2><ul><li><a href="../tutorials/local-walkthrough.html">Explore QRGS through a local MCP client</a></li></ul></section><section class="nav-group"><h2>How-to guides</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../how-to/chatgpt-workflow.html">Generate an image through ChatGPT</a></li><li><a href="../how-to/gemini-workflow.html" aria-current="page">Generate an image through Gemini</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../how-to/development.html">Build and test a project change</a></li><li><a href="../how-to/docs-maintenance.html">Update and rebuild the documentation</a></li></ul></section><section class="nav-group"><h2>Reference</h2><ul><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../reference/output-files.html">Output files and metadata</a></li><li><a href="../reference/command-line.html">Command line and package reference</a></li></ul></section><section class="nav-group"><h2>Explanation</h2><ul><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section></nav></aside>
+<main id="main-content" tabindex="-1">
+<section class="search" aria-label="Search documentation"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" placeholder="Search titles and content" autocomplete="off"><p id="search-status" role="status" aria-live="polite"></p><ul id="search-results" hidden></ul><noscript><p>Use the navigation to browse every page. Search requires JavaScript.</p></noscript></section>
+<article><p class="eyebrow">How-to guides</p><p class="status" role="note">Documentation status: needs-review. Review the stated limitations before relying on this page.</p><h1 id="generate-an-image-through-gemini">Generate an image through Gemini</h1>
+<p>Use this guide to prepare the dedicated Gemini profile and save images through <code>gemini-web</code>. These instructions are reviewed against version 1.0.2 source. The live signed-in workflow has not been exercised for this documentation update.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>Complete <a href="connect-client.html">Connect an MCP client</a> and install Google Chrome on the computer running QRGS. The Gemini worker launches the Chrome channel in headless mode. It does not use the ChatGPT window controls or the ChatGPT <code>CHROME_PATH</code> fallback.</p>
+<p>Select Gemini explicitly with <code>QRGS_BACKEND=gemini-web</code>, or pass <code>&quot;backend&quot;: &quot;gemini-web&quot;</code> to <code>generate_image</code>. <code>auto</code> selects between the API and ChatGPT routes and does not select Gemini.</p>
+<h2 id="1-obtain-the-correct-profile-path">1. Obtain the correct profile path</h2>
+<p>Call <code>backend_status</code> with:</p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;gemini-web&quot;
+}
+</code></pre>
+<p>Copy <code>statuses[0].details.profile_dir</code>. The profile is derived from the QRGS app-data location and is separate from the ChatGPT profile. Changing <code>CHATGPT_WEB_PROFILE_DIR</code> does not move it.</p>
+<p>The status has limited scope: <code>configured</code> reports whether the profile directory exists. Before a successful call in this server process, <code>ready</code> can remain false even after you sign in manually. The first operation checks the page; a directory on disk does not establish authentication.</p>
+<h2 id="2-sign-in-manually">2. Sign in manually</h2>
+<p>Open Google Chrome in a separate window with <code>--user-data-dir</code> set to the exact path from the status response. Open the Gemini image page in that window:</p>
+<p>https://gemini.google.com/image</p>
+<p>On Windows with Chrome installed in the standard <code>Program Files</code> location, this PowerShell example prompts for the observed profile directory:</p>
+<pre><code class="language-powershell">$profileDir = Read-Host &quot;Gemini profile directory from backend_status&quot;
+&amp; &quot;$env:ProgramFiles\Google\Chrome\Application\chrome.exe&quot; &quot;--user-data-dir=$profileDir&quot; --no-first-run --no-default-browser-check
+</code></pre>
+<p>On other systems, use the installed Chrome executable with the same <code>--user-data-dir</code> option. Complete sign-in in that window, then close the window before calling QRGS so the worker can open the profile. Repeat this step if a later call reports that sign-in is required.</p>
+<p>The automation targets English interface labels such as the composer and download menu. This is a requirement of the current selectors, not a guarantee that every future Gemini interface revision will work.</p>
+<h2 id="3-generate-and-download-an-image">3. Generate and download an image</h2>
+<p>Call <code>generate_image</code> with the following argument object:</p>
+<pre><code class="language-json">{
+  &quot;prompt&quot;: &quot;Create an image of a yellow teapot on a pale blue table.&quot;,
+  &quot;backend&quot;: &quot;gemini-web&quot;,
+  &quot;conversation_mode&quot;: &quot;new&quot;,
+  &quot;n&quot;: 1,
+  &quot;return_images&quot;: &quot;none&quot;,
+  &quot;timeout_seconds&quot;: 420
+}
+</code></pre>
+<p>This sends the prompt to the signed-in Gemini account. The worker opens a headless tab and downloads images from the new response. QRGS preserves a downloaded JPEG, PNG, or WebP file; <code>size</code>, <code>quality</code>, and <code>output_format</code> are ignored with warnings. <code>n</code> caps the number of images saved from that response.</p>
+<p>For image editing, add <code>reference_images</code> containing existing local PNG, JPEG, or WebP paths on the QRGS computer. Each file must be at most 50 MiB, with up to 10 files per call. The server uploads those references to the provider.</p>
+<h2 id="4-verify-the-result">4. Verify the result</h2>
+<p>A saved response includes <code>status: &quot;saved&quot;</code>, <code>backend: &quot;gemini-web&quot;</code>, <code>image_path</code>, <code>images</code>, <code>output_dir</code>, and the conversation URL. Check that the listed local files exist and inspect any warnings.</p>
+<p>The conversation URL is an HTTPS Gemini app URL. Reuse the returned value exactly in a later call, or use <code>conversation_mode: &quot;continue&quot;</code> in the same MCP server process. An explicit URL is the dependable way to select a conversation after restarting the client. See <a href="continue-and-collect.html">Continue a conversation or collect its images</a>.</p>
+<p>After a successful call, <code>backend_status</code> records that sign-in succeeded on that call. It is not a fresh network sign-in check. When the client is busy, <code>ready</code> is false.</p>
+<h2 id="concurrency-and-failures">Concurrency and failures</h2>
+<p>Use one active Gemini operation per MCP client. A second operation in that client is rejected as busy. Separate clients can share the profile through the worker and run in separate tabs, while retaining their own output directory and last conversation.</p>
+<p>Do not target one conversation from overlapping calls. The worker rejects the second active call using the same conversation URL. Its browser closes after the final active call finishes, while the signed-in profile remains on disk.</p>
+<p>If the latest reply contains only text, the call fails instead of selecting an image from an older Gemini reply. If Chrome cannot start, check the installed Chrome channel and close any window still holding the dedicated profile. Use <a href="troubleshooting.html">Troubleshoot a call</a> for the supported recovery steps.</p>
+<section class="related"><h2>Related pages</h2><ul><li><a href="../how-to/connect-client.html">Connect an MCP client</a></li><li><a href="../reference/configuration.html">Configuration reference</a></li><li><a href="../how-to/choose-backend.html">Choose a backend</a></li><li><a href="../reference/mcp-tools.html">MCP tool reference</a></li><li><a href="../how-to/continue-and-collect.html">Continue a conversation or collect its images</a></li><li><a href="../how-to/troubleshooting.html">Troubleshoot a call</a></li><li><a href="../explanation/architecture.html">How the server and browser workers fit together</a></li></ul></section><details class="provenance"><summary>Repository evidence</summary><p>These are source locations reviewed by the author. The build checks that files exist; it does not establish the accuracy of the page.</p><ul><li><code>src/index.ts</code></li><li><code>src/config.ts</code></li><li><code>src/backends/geminiWeb.ts</code></li><li><code>src/backends/geminiClient.ts</code></li><li><code>src/backends/geminiWorker.ts</code></li><li><code>scripts/gemini-fixture-test.mjs</code></li><li><code>README.md</code></li></ul></details></article>
+<footer><p><a href="../source/how-to/gemini-workflow.md" download>Markdown source</a> <span aria-hidden="true">·</span> <a href="../content.json" download>Full JSON</a> <span aria-hidden="true">·</span> <a href="../content.yaml" download>Full YAML</a></p><p>Generated from canonical Markdown. Edit the source, then rebuild.</p></footer>
+</main></div>
+</body>
+</html>
